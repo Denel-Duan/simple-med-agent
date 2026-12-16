@@ -6,6 +6,7 @@
 - `models/pdi_neighbor.joblib`：最终 k=5 近邻估计。
 - `models/pdi_regression.joblib`：最终 CatBoost 独立回归。
 - `evidence/`：完整 OOF、内外层分组、每次选参、指标与风险计数、环境和验证。
+- `evidence/inverse_family_pdi_support.csv`：事后描述当前逆向系列的 PDI 标签覆盖，未用于调参或选择样本。
 - `generated_candidate_neighbor.csv`、`generated_candidate_regression.csv`：两个已有库外计算候选的推理示例，未实测。
 - `pdi_oof.png/pdf`、`pdi_risk_coverage.png/pdf`：内部验证图，不能作为实验成功率。
 

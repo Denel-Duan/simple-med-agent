@@ -101,6 +101,15 @@ def main():
             '| 方法 | MAE | R² |', '|---|---:|---:|']
     for _,r in summary[summary.scope=='without_flagged_228'].iterrows():
         lines.append(f'| {r.route} | {r.MAE_mean:.4f} | {r.R2_mean:.3f} |')
+    support_path=dest/'evidence/inverse_family_pdi_support.csv'
+    if support_path.exists():
+        support=pd.read_csv(support_path)
+        lines+=['', '## 当前逆向搜索系列的 PDI 支持（事后诊断）', '',
+                '该表只描述已测标签覆盖，没有据此重新训练或调参。Size 的多文献支持不代表 PDI 有相同支持。', '',
+                '| 系列 | Size 参考文献数 | PDI 已测参考记录 | PDI 参考文献数 |',
+                '|---|---:|---:|---:|']
+        for r in support[support.default_multi_paper_size_family].itertuples():
+            lines.append(f'| {r.family_id} | {r.size_reference_papers} | {r.pdi_labeled_reference_records} | {r.pdi_reference_papers} |')
     lines+=['', '## 交付与限制', '',
             '原始逐条预测、所有划分、选参、阈值规则、最终模型及环境文件保存在：', '',
             f'`{source.resolve()}`', '',
