@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all_229_measured_labels_retained_and_metrics_recomputed",
+    "identical_v1_outer_groups_and_disjoint_inner_paper_partitions",
+    "inner_rmse_selection_and_empirical_margin_recomputed",
+    "risk_counts_and_empty_acceptance_denominators_recomputed",
+    "all_final_outputs_and_ids_ignored_by_feature_extraction",
+    "neighbor_distance_finite_and_seven_distinct_papers_per_query",
+    "saved_final_model_and_generated_candidate_output_reproduce",
+    "frozen_size_shape_and_data_asset_bytes_unchanged"
+  ],
+  "distinct_records": 229,
+  "distinct_papers": 74,
+  "development_reused_validation": true,
+  "external_validation": false,
+  "prospective_experiments": 0
+}

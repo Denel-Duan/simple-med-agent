@@ -1,0 +1,3 @@
+predicted_pdi,empirical_screening_upper,route,model_version,status,requested_pdi_max,passes_empirical_screen
+0.22463359668739052,0.37058468214822593,OptimizedPDI,rhdl-pdi-optimization-20261217,research_only_not_experimentally_validated,0.2,False
+0.22463359668739052,0.37058468214822593,OptimizedPDI,rhdl-pdi-optimization-20261217,research_only_not_experimentally_validated,0.2,False

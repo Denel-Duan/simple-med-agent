@@ -1,0 +1,15 @@
+{
+  "checkpoint": "tabpfn-v3.5-fast-20260909.safetensors",
+  "model_version": "V3_5_FAST",
+  "n_estimators": 4,
+  "random_state": 17,
+  "device": "cpu",
+  "threads": 4,
+  "feature_view": "compact",
+  "min_coverage": 0.2,
+  "hyperparameter_selection": false,
+  "empirical_margin90": null,
+  "development_reused_validation": true,
+  "external_validation": false,
+  "numeric_dtype": "float64_for_all_declared_numeric_features"
+}

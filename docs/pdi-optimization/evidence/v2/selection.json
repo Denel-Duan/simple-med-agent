@@ -1,0 +1,4317 @@
+[
+  {
+    "seed": 17,
+    "outer_fold": 1,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13383507969552022,
+        "inner_MAE": 0.09110342074143886,
+        "margin90": 0.1632825622988111
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12258234206433465,
+        "inner_MAE": 0.08289386027577757,
+        "margin90": 0.129188143947633
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.1292113758728211,
+        "inner_MAE": 0.08997226524214794,
+        "margin90": 0.13192152666893248
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12499705409444611,
+        "inner_MAE": 0.08616628879549469,
+        "margin90": 0.12841425291466121
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12100476031291636,
+        "inner_MAE": 0.07951806801682886,
+        "margin90": 0.12430391640093075
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12058204904593127,
+        "inner_MAE": 0.0795536022774834,
+        "margin90": 0.1311506138719879
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12605201588298703,
+        "inner_MAE": 0.08556280562738154,
+        "margin90": 0.13887041804739947
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12196577527534162,
+        "inner_MAE": 0.08147722192538559,
+        "margin90": 0.11408018499185452
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1342760737090523,
+        "inner_MAE": 0.09239787435006677,
+        "margin90": 0.14491334695832214
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12188887717227002,
+        "inner_MAE": 0.08224645812036999,
+        "margin90": 0.11217512683965553
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.13557030530902672,
+        "inner_MAE": 0.09574936024071597,
+        "margin90": 0.14545364268068922
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.12140808931590458,
+        "inner_MAE": 0.08144392847776387,
+        "margin90": 0.12238922278849612
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.12254989319763951,
+        "inner_MAE": 0.08288213702394892,
+        "margin90": 0.1263628394767291
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1208670869285313,
+        "inner_MAE": 0.08053227888643502,
+        "margin90": 0.13465683973532788
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12241111983947246,
+        "inner_MAE": 0.0816271065341525,
+        "margin90": 0.12792857698934584
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1261264351652258,
+        "inner_MAE": 0.08365884027812252,
+        "margin90": 0.14584905478503413
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11846463035804733,
+        "inner_MAE": 0.07616147110614446,
+        "margin90": 0.12410057164150998
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12029050502527658,
+        "inner_MAE": 0.07995983792590067,
+        "margin90": 0.13255706491937244
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12678527052959165,
+        "inner_MAE": 0.08527241648786586,
+        "margin90": 0.14124118589590437
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12258234206433465,
+        "inner_MAE": 0.08289386027577757,
+        "margin90": 0.129188143947633
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12058204904593127,
+        "inner_MAE": 0.0795536022774834,
+        "margin90": 0.1311506138719879
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11846463035804733,
+        "inner_MAE": 0.07616147110614446,
+        "margin90": 0.12410057164150998
+      },
+      "OverallSelection": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11846463035804733,
+        "inner_MAE": 0.07616147110614446,
+        "margin90": 0.12410057164150998
+      }
+    }
+  },
+  {
+    "seed": 17,
+    "outer_fold": 2,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.19314497433003175,
+        "inner_MAE": 0.1280602434376653,
+        "margin90": 0.16813431625541164
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.15479085795801967,
+        "inner_MAE": 0.10560091250900495,
+        "margin90": 0.14779137328111178
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.15583443110384856,
+        "inner_MAE": 0.10781416204048423,
+        "margin90": 0.13994810517312922
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.14679248569871944,
+        "inner_MAE": 0.10103219142568277,
+        "margin90": 0.13796367362119039
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13859252102434655,
+        "inner_MAE": 0.09105764881451872,
+        "margin90": 0.16280808236216077
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13822527709841287,
+        "inner_MAE": 0.09059374740781755,
+        "margin90": 0.14563689788122777
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1411822772826086,
+        "inner_MAE": 0.09563317160961958,
+        "margin90": 0.14269130253382367
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1420541930709569,
+        "inner_MAE": 0.09494659412880668,
+        "margin90": 0.10866189319134362
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.15367069267131422,
+        "inner_MAE": 0.10629194556605234,
+        "margin90": 0.15602056116941074
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14395823347880465,
+        "inner_MAE": 0.09737585678042415,
+        "margin90": 0.11838428199360407
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.15884857908183433,
+        "inner_MAE": 0.11410925446381658,
+        "margin90": 0.16575269167478218
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.14026281892837625,
+        "inner_MAE": 0.0955975628714278,
+        "margin90": 0.1457828170101519
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.1396290011850585,
+        "inner_MAE": 0.09340235806666063,
+        "margin90": 0.14546978585819198
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1376986309792773,
+        "inner_MAE": 0.09150430310462458,
+        "margin90": 0.13992596791973444
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13894729248088747,
+        "inner_MAE": 0.09290438361530579,
+        "margin90": 0.14511896426511012
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.14073062080270665,
+        "inner_MAE": 0.09295321724722147,
+        "margin90": 0.1564571650600691
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1351604593972966,
+        "inner_MAE": 0.08848898599912264,
+        "margin90": 0.1458752658304467
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1396276170250879,
+        "inner_MAE": 0.09337224741935704,
+        "margin90": 0.13559390463568943
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1420026517763271,
+        "inner_MAE": 0.09559197460101192,
+        "margin90": 0.17042627418777528
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.14679248569871944,
+        "inner_MAE": 0.10103219142568277,
+        "margin90": 0.13796367362119039
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13822527709841287,
+        "inner_MAE": 0.09059374740781755,
+        "margin90": 0.14563689788122777
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1351604593972966,
+        "inner_MAE": 0.08848898599912264,
+        "margin90": 0.1458752658304467
+      },
+      "OverallSelection": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1351604593972966,
+        "inner_MAE": 0.08848898599912264,
+        "margin90": 0.1458752658304467
+      }
+    }
+  },
+  {
+    "seed": 17,
+    "outer_fold": 3,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.17188467592810722,
+        "inner_MAE": 0.10798679741202286,
+        "margin90": 0.11815743229919853
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.14201115653114127,
+        "inner_MAE": 0.09725555532885535,
+        "margin90": 0.14198284120215915
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.14557232507043766,
+        "inner_MAE": 0.09929827623613392,
+        "margin90": 0.15232787039660362
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13981887256474093,
+        "inner_MAE": 0.09542536830038235,
+        "margin90": 0.14954876482488055
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14028011944418517,
+        "inner_MAE": 0.09188134878389904,
+        "margin90": 0.13465274315761505
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13934512575643132,
+        "inner_MAE": 0.08953707925223503,
+        "margin90": 0.13961863343060207
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14303614101493828,
+        "inner_MAE": 0.10076266248611573,
+        "margin90": 0.1329467414963471
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1417057605782016,
+        "inner_MAE": 0.09494001692556675,
+        "margin90": 0.11139623729355397
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.17222669098043425,
+        "inner_MAE": 0.12006514306966069,
+        "margin90": 0.13378562442361097
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14362242051016225,
+        "inner_MAE": 0.09833244427659524,
+        "margin90": 0.09635271497552733
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.15977830744631707,
+        "inner_MAE": 0.11643098395868745,
+        "margin90": 0.16950128405249076
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.14249097623337056,
+        "inner_MAE": 0.10063292989940366,
+        "margin90": 0.15106974894993722
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.1417600551312754,
+        "inner_MAE": 0.09554527696387471,
+        "margin90": 0.15933865693062407
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1390312733776098,
+        "inner_MAE": 0.09087618826166867,
+        "margin90": 0.15848022092404063
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1406279107334236,
+        "inner_MAE": 0.09238357652400196,
+        "margin90": 0.16989268122897172
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1389837607800612,
+        "inner_MAE": 0.08846172718886436,
+        "margin90": 0.1469144761593618
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13862799916820825,
+        "inner_MAE": 0.09188513747674232,
+        "margin90": 0.14355724667477907
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13776614353456676,
+        "inner_MAE": 0.09317289834889202,
+        "margin90": 0.15917848655502692
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.14132343640894224,
+        "inner_MAE": 0.094065642382595,
+        "margin90": 0.1459693435577165
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13981887256474093,
+        "inner_MAE": 0.09542536830038235,
+        "margin90": 0.14954876482488055
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13934512575643132,
+        "inner_MAE": 0.08953707925223503,
+        "margin90": 0.13961863343060207
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13776614353456676,
+        "inner_MAE": 0.09317289834889202,
+        "margin90": 0.15917848655502692
+      },
+      "OverallSelection": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13776614353456676,
+        "inner_MAE": 0.09317289834889202,
+        "margin90": 0.15917848655502692
+      }
+    }
+  },
+  {
+    "seed": 17,
+    "outer_fold": 4,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.16885894997637346,
+        "inner_MAE": 0.10438696348062752,
+        "margin90": 0.1370951859079881
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13991150548801173,
+        "inner_MAE": 0.08996932141263335,
+        "margin90": 0.1203506863342784
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.14670774299653178,
+        "inner_MAE": 0.09789988352744752,
+        "margin90": 0.1288146805312971
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.1386143088627637,
+        "inner_MAE": 0.09101074424167267,
+        "margin90": 0.12459890659881906
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13388918583370812,
+        "inner_MAE": 0.08321543998335343,
+        "margin90": 0.1323657719635175
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13307556809880647,
+        "inner_MAE": 0.08166986564184651,
+        "margin90": 0.1356743340753679
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14325899210717177,
+        "inner_MAE": 0.09418852663791795,
+        "margin90": 0.15311953571526993
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13500194856069347,
+        "inner_MAE": 0.08571471067718561,
+        "margin90": 0.11600691059474705
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.16527018479270866,
+        "inner_MAE": 0.1164551839331948,
+        "margin90": 0.1540638798152425
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13373125467859345,
+        "inner_MAE": 0.0859782900241245,
+        "margin90": 0.11124636137387789
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.1470441404398841,
+        "inner_MAE": 0.100090435097934,
+        "margin90": 0.15098803792737667
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.13169234215725498,
+        "inner_MAE": 0.08374679066014501,
+        "margin90": 0.11544971461778608
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13256183956815876,
+        "inner_MAE": 0.08336293893551483,
+        "margin90": 0.12039332862578783
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1341464606100708,
+        "inner_MAE": 0.08493743235990833,
+        "margin90": 0.12202391641147864
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13464645567123035,
+        "inner_MAE": 0.08449632389311736,
+        "margin90": 0.11316322687630942
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1322985490887554,
+        "inner_MAE": 0.08290421066736531,
+        "margin90": 0.13302104096962453
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1285495926586662,
+        "inner_MAE": 0.07811070592165686,
+        "margin90": 0.12756844009595739
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1414495579770633,
+        "inner_MAE": 0.0904753200226334,
+        "margin90": 0.13366306606915948
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13288295981294537,
+        "inner_MAE": 0.08391928338007884,
+        "margin90": 0.14374877478208234
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.1386143088627637,
+        "inner_MAE": 0.09101074424167267,
+        "margin90": 0.12459890659881906
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.13169234215725498,
+        "inner_MAE": 0.08374679066014501,
+        "margin90": 0.11544971461778608
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1285495926586662,
+        "inner_MAE": 0.07811070592165686,
+        "margin90": 0.12756844009595739
+      },
+      "OverallSelection": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1285495926586662,
+        "inner_MAE": 0.07811070592165686,
+        "margin90": 0.12756844009595739
+      }
+    }
+  },
+  {
+    "seed": 17,
+    "outer_fold": 5,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13688016583005833,
+        "inner_MAE": 0.09932423242461857,
+        "margin90": 0.1411770177523266
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11873100638720503,
+        "inner_MAE": 0.08619565423456549,
+        "margin90": 0.13566169809383408
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.12080187615136011,
+        "inner_MAE": 0.08831389558337492,
+        "margin90": 0.14739261799048692
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11602748472674498,
+        "inner_MAE": 0.08378151473022308,
+        "margin90": 0.1376439394097989
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11986665582157255,
+        "inner_MAE": 0.0846242905176007,
+        "margin90": 0.14853536110703805
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11330492381974566,
+        "inner_MAE": 0.07989591052409636,
+        "margin90": 0.13081360412657736
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13252127328090135,
+        "inner_MAE": 0.09895149997560668,
+        "margin90": 0.17374606165923695
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1144619728086883,
+        "inner_MAE": 0.08200788921719335,
+        "margin90": 0.11685824687049973
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13637886765467924,
+        "inner_MAE": 0.10359462070035143,
+        "margin90": 0.1580194333163864
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11428796921686102,
+        "inner_MAE": 0.08224810397296528,
+        "margin90": 0.1108796800725887
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.14918263911783375,
+        "inner_MAE": 0.10940885356538305,
+        "margin90": 0.19570242071028937
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.12480185297530444,
+        "inner_MAE": 0.09011568444169546,
+        "margin90": 0.15204059691410432
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.11510485300038402,
+        "inner_MAE": 0.08169633320463408,
+        "margin90": 0.13469609182096492
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11516004144420075,
+        "inner_MAE": 0.08155756252891327,
+        "margin90": 0.13613721867073758
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11546661691748061,
+        "inner_MAE": 0.08240510987878562,
+        "margin90": 0.1375681395535207
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12425348727659216,
+        "inner_MAE": 0.08962990335749323,
+        "margin90": 0.16960464733162087
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12055276594413293,
+        "inner_MAE": 0.08644718587148975,
+        "margin90": 0.15243631889213655
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.11653842430020848,
+        "inner_MAE": 0.0821780648191358,
+        "margin90": 0.13720653431038754
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12547279303155134,
+        "inner_MAE": 0.09168639731615677,
+        "margin90": 0.1657876492855745
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11602748472674498,
+        "inner_MAE": 0.08378151473022308,
+        "margin90": 0.1376439394097989
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11330492381974566,
+        "inner_MAE": 0.07989591052409636,
+        "margin90": 0.13081360412657736
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11516004144420075,
+        "inner_MAE": 0.08155756252891327,
+        "margin90": 0.13613721867073758
+      },
+      "OverallSelection": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11330492381974566,
+        "inner_MAE": 0.07989591052409636,
+        "margin90": 0.13081360412657736
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "outer_fold": 1,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.1529354678923896,
+        "inner_MAE": 0.10892083761943884,
+        "margin90": 0.11790702345178114
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12836616098778542,
+        "inner_MAE": 0.09106731894850867,
+        "margin90": 0.11469161248522758
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13244203564539436,
+        "inner_MAE": 0.09921960489797718,
+        "margin90": 0.13879672431890167
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12841270856311787,
+        "inner_MAE": 0.09194166347838538,
+        "margin90": 0.1429419299103667
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13015427372297642,
+        "inner_MAE": 0.08322380411235875,
+        "margin90": 0.11896401157260139
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13149560061193705,
+        "inner_MAE": 0.08200641707192412,
+        "margin90": 0.13752465677945452
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12845018477556228,
+        "inner_MAE": 0.08886225903564508,
+        "margin90": 0.10553926314031273
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12747519829765483,
+        "inner_MAE": 0.08578427293032961,
+        "margin90": 0.106023296605599
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14292888765395148,
+        "inner_MAE": 0.10201422966964864,
+        "margin90": 0.11686534002497412
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12768369716209388,
+        "inner_MAE": 0.08633398145269026,
+        "margin90": 0.10742381640939869
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.13103353447525348,
+        "inner_MAE": 0.09467495183127811,
+        "margin90": 0.156863682078317
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.12354095162468884,
+        "inner_MAE": 0.08278658504330635,
+        "margin90": 0.13562055681375168
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13109546689332682,
+        "inner_MAE": 0.08344259246538326,
+        "margin90": 0.1329128734533911
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12921176006337,
+        "inner_MAE": 0.07992316657793776,
+        "margin90": 0.13892038536873919
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12892898236993244,
+        "inner_MAE": 0.08115959882745331,
+        "margin90": 0.13606136222326115
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13209334760331376,
+        "inner_MAE": 0.08479093761906895,
+        "margin90": 0.13955529485925527
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12650328717577203,
+        "inner_MAE": 0.07899385051762481,
+        "margin90": 0.13601233516628247
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13853110556971857,
+        "inner_MAE": 0.0901719274718924,
+        "margin90": 0.12476972229612959
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12634873629107493,
+        "inner_MAE": 0.08208152620859212,
+        "margin90": 0.12935289024433777
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12836616098778542,
+        "inner_MAE": 0.09106731894850867,
+        "margin90": 0.11469161248522758
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.12354095162468884,
+        "inner_MAE": 0.08278658504330635,
+        "margin90": 0.13562055681375168
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12634873629107493,
+        "inner_MAE": 0.08208152620859212,
+        "margin90": 0.12935289024433777
+      },
+      "OverallSelection": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.12354095162468884,
+        "inner_MAE": 0.08278658504330635,
+        "margin90": 0.13562055681375168
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "outer_fold": 2,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.14125781520483421,
+        "inner_MAE": 0.10238151107540651,
+        "margin90": 0.13400667440530478
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12784970253832134,
+        "inner_MAE": 0.0909814294653148,
+        "margin90": 0.14288750868630978
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.1297794843190673,
+        "inner_MAE": 0.09280158476242012,
+        "margin90": 0.14793959404970683
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.1279403525083818,
+        "inner_MAE": 0.08913174053463624,
+        "margin90": 0.14093004284365188
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13436831087253995,
+        "inner_MAE": 0.08506992049492226,
+        "margin90": 0.14381092161611952
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13501759928024873,
+        "inner_MAE": 0.08605816449315655,
+        "margin90": 0.15061046292693725
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13283566173501343,
+        "inner_MAE": 0.0949564465552434,
+        "margin90": 0.14923300785289773
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13157253895724177,
+        "inner_MAE": 0.08976398900868852,
+        "margin90": 0.1206718197758958
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1386825539810931,
+        "inner_MAE": 0.10315605414842792,
+        "margin90": 0.14239217029542273
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13120907076123658,
+        "inner_MAE": 0.09084747985207646,
+        "margin90": 0.11152392482620987
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.14318267794970654,
+        "inner_MAE": 0.10476025137745144,
+        "margin90": 0.15647442979460557
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.1326970806866943,
+        "inner_MAE": 0.0892434142491529,
+        "margin90": 0.13805906733373532
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13547477487293638,
+        "inner_MAE": 0.08857282890549797,
+        "margin90": 0.13472776551112758
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13604350234436435,
+        "inner_MAE": 0.08808659953697312,
+        "margin90": 0.12718102141380716
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13566726853791078,
+        "inner_MAE": 0.08821765581961039,
+        "margin90": 0.1297703175233646
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13547693734568192,
+        "inner_MAE": 0.08480529374398235,
+        "margin90": 0.14951997418623764
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13233831127998008,
+        "inner_MAE": 0.08358971829959297,
+        "margin90": 0.14543255099772728
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13002163366020586,
+        "inner_MAE": 0.08392999789218142,
+        "margin90": 0.1399607364006933
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1317329633710599,
+        "inner_MAE": 0.08618010815479825,
+        "margin90": 0.14014651460591665
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12784970253832134,
+        "inner_MAE": 0.0909814294653148,
+        "margin90": 0.14288750868630978
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13120907076123658,
+        "inner_MAE": 0.09084747985207646,
+        "margin90": 0.11152392482620987
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13002163366020586,
+        "inner_MAE": 0.08392999789218142,
+        "margin90": 0.1399607364006933
+      },
+      "OverallSelection": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12784970253832134,
+        "inner_MAE": 0.0909814294653148,
+        "margin90": 0.14288750868630978
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "outer_fold": 3,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13283329866681587,
+        "inner_MAE": 0.09724156651772688,
+        "margin90": 0.14974523856539787
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12627673225006084,
+        "inner_MAE": 0.08872454530198243,
+        "margin90": 0.13348386127127354
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13195439598724437,
+        "inner_MAE": 0.09547239945065794,
+        "margin90": 0.13940665855914533
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12982854541498628,
+        "inner_MAE": 0.09131298234317174,
+        "margin90": 0.13108320229561238
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13637468794586932,
+        "inner_MAE": 0.08864836989372511,
+        "margin90": 0.12646713005155735
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13278288376663092,
+        "inner_MAE": 0.08430382335988103,
+        "margin90": 0.1295561855463311
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1368803820670598,
+        "inner_MAE": 0.09353412632833213,
+        "margin90": 0.13760216647280793
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1298823783087831,
+        "inner_MAE": 0.08636409055892805,
+        "margin90": 0.11345835588078912
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.150853604233298,
+        "inner_MAE": 0.10493265599707353,
+        "margin90": 0.16490875347103923
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12964850174768103,
+        "inner_MAE": 0.08737646041118526,
+        "margin90": 0.103709317866507
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.15015539154828147,
+        "inner_MAE": 0.10571807934659815,
+        "margin90": 0.14731714794358047
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.1357980839137655,
+        "inner_MAE": 0.09458499985404872,
+        "margin90": 0.12171330937925845
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13399292870830562,
+        "inner_MAE": 0.08845768896738845,
+        "margin90": 0.12767554180170027
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13621257493932726,
+        "inner_MAE": 0.09121451345223214,
+        "margin90": 0.13594081779870773
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13490871366987603,
+        "inner_MAE": 0.08981793966943467,
+        "margin90": 0.12995766979151557
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1371177190347438,
+        "inner_MAE": 0.09145343181147823,
+        "margin90": 0.13886008508259928
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1362958811765103,
+        "inner_MAE": 0.08746946886682165,
+        "margin90": 0.13929101715299383
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1341009426198782,
+        "inner_MAE": 0.08805296814373645,
+        "margin90": 0.13699792426387283
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13102518536339713,
+        "inner_MAE": 0.08700394752720113,
+        "margin90": 0.12981080596700253
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12627673225006084,
+        "inner_MAE": 0.08872454530198243,
+        "margin90": 0.13348386127127354
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12964850174768103,
+        "inner_MAE": 0.08737646041118526,
+        "margin90": 0.103709317866507
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13102518536339713,
+        "inner_MAE": 0.08700394752720113,
+        "margin90": 0.12981080596700253
+      },
+      "OverallSelection": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12627673225006084,
+        "inner_MAE": 0.08872454530198243,
+        "margin90": 0.13348386127127354
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "outer_fold": 4,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.12097637764209346,
+        "inner_MAE": 0.09173271420821083,
+        "margin90": 0.15575035893008576
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11021835446713425,
+        "inner_MAE": 0.08171293014351956,
+        "margin90": 0.1417338892638706
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.11281308841045375,
+        "inner_MAE": 0.08269569418576561,
+        "margin90": 0.141747217545592
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11032323806247553,
+        "inner_MAE": 0.07972971057946443,
+        "margin90": 0.12912445529994848
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11273905055837136,
+        "inner_MAE": 0.08113257487180879,
+        "margin90": 0.12755575172797756
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11057399647526735,
+        "inner_MAE": 0.07859006623673276,
+        "margin90": 0.13312250482621513
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11869317665636757,
+        "inner_MAE": 0.08741256525328046,
+        "margin90": 0.13119449134921335
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10958329229719048,
+        "inner_MAE": 0.07724690134724113,
+        "margin90": 0.11837357272625648
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12584630811942574,
+        "inner_MAE": 0.09350077552322865,
+        "margin90": 0.1378118731499085
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10808407827640742,
+        "inner_MAE": 0.0767775178549623,
+        "margin90": 0.11214542669624589
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.12103637163927404,
+        "inner_MAE": 0.09205889182697725,
+        "margin90": 0.14707345367864544
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.1105355424432972,
+        "inner_MAE": 0.0803343318818046,
+        "margin90": 0.1245538424215614
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.11125804252756175,
+        "inner_MAE": 0.07917615530660826,
+        "margin90": 0.11613100721979847
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11074904253300621,
+        "inner_MAE": 0.0779614327295422,
+        "margin90": 0.12543222748855673
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11053661858832428,
+        "inner_MAE": 0.07896050095964945,
+        "margin90": 0.13365258000478886
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11586141628314847,
+        "inner_MAE": 0.08537278140703028,
+        "margin90": 0.14875442509987452
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11200053312192046,
+        "inner_MAE": 0.08233774283966905,
+        "margin90": 0.14121427080833548
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.11326512523985571,
+        "inner_MAE": 0.08244341845957286,
+        "margin90": 0.14510407864015515
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.11845644796371227,
+        "inner_MAE": 0.08598611642799989,
+        "margin90": 0.1511743633756218
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11021835446713425,
+        "inner_MAE": 0.08171293014351956,
+        "margin90": 0.1417338892638706
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10808407827640742,
+        "inner_MAE": 0.0767775178549623,
+        "margin90": 0.11214542669624589
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.11053661858832428,
+        "inner_MAE": 0.07896050095964945,
+        "margin90": 0.13365258000478886
+      },
+      "OverallSelection": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10808407827640742,
+        "inner_MAE": 0.0767775178549623,
+        "margin90": 0.11214542669624589
+      }
+    }
+  },
+  {
+    "seed": 42,
+    "outer_fold": 5,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.15612344667960829,
+        "inner_MAE": 0.10932695387164308,
+        "margin90": 0.14559051667046652
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13317447673416447,
+        "inner_MAE": 0.09234186560513408,
+        "margin90": 0.14324556799411284
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13818639779470046,
+        "inner_MAE": 0.10078363018308806,
+        "margin90": 0.15677954734720403
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13101968019611973,
+        "inner_MAE": 0.09317912440259835,
+        "margin90": 0.1523046053078212
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12830500736415493,
+        "inner_MAE": 0.08423912730416683,
+        "margin90": 0.14270529253652542
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12292212278245342,
+        "inner_MAE": 0.08028517340067767,
+        "margin90": 0.15080823436049634
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13715407102468324,
+        "inner_MAE": 0.09332584290952603,
+        "margin90": 0.17288078245588007
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12243540111988568,
+        "inner_MAE": 0.08126881582511089,
+        "margin90": 0.12706927903893228
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.15709244548848655,
+        "inner_MAE": 0.10883057237506395,
+        "margin90": 0.18898088012909897
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1234100476159665,
+        "inner_MAE": 0.08420976321420949,
+        "margin90": 0.11737528110034845
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.16956681528218628,
+        "inner_MAE": 0.12043443063897179,
+        "margin90": 0.1886957482380071
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.13084718987095373,
+        "inner_MAE": 0.09093918217148741,
+        "margin90": 0.15361108542001128
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.12523023947327305,
+        "inner_MAE": 0.08410964600001931,
+        "margin90": 0.14734760646084216
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.125662824125008,
+        "inner_MAE": 0.08326323367621936,
+        "margin90": 0.15601122917481758
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12542428115029616,
+        "inner_MAE": 0.08323497774797099,
+        "margin90": 0.15507142062480406
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13039580008359136,
+        "inner_MAE": 0.08702713482237188,
+        "margin90": 0.15760647326067667
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12897133916556291,
+        "inner_MAE": 0.08689646791451545,
+        "margin90": 0.15979152967085458
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12457117312514877,
+        "inner_MAE": 0.08149518934789274,
+        "margin90": 0.16467603520534396
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13210680597051236,
+        "inner_MAE": 0.08859123639511159,
+        "margin90": 0.15781608925004098
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13101968019611973,
+        "inner_MAE": 0.09317912440259835,
+        "margin90": 0.1523046053078212
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12243540111988568,
+        "inner_MAE": 0.08126881582511089,
+        "margin90": 0.12706927903893228
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12457117312514877,
+        "inner_MAE": 0.08149518934789274,
+        "margin90": 0.16467603520534396
+      },
+      "OverallSelection": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12243540111988568,
+        "inner_MAE": 0.08126881582511089,
+        "margin90": 0.12706927903893228
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "outer_fold": 1,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.16964290710103078,
+        "inner_MAE": 0.11551276841263627,
+        "margin90": 0.15892112818609885
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.14345840098567547,
+        "inner_MAE": 0.10008205278220142,
+        "margin90": 0.15647685920018825
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.1444426057395793,
+        "inner_MAE": 0.1023784796292891,
+        "margin90": 0.15284814850745748
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13888617053053423,
+        "inner_MAE": 0.09740510968341329,
+        "margin90": 0.14421830962262078
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1371451072047976,
+        "inner_MAE": 0.09168255448055618,
+        "margin90": 0.15059659893662458
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13749528839889222,
+        "inner_MAE": 0.09167286326547039,
+        "margin90": 0.15283546602168804
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1435694611562463,
+        "inner_MAE": 0.10017650230856158,
+        "margin90": 0.1682497442145674
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13550131722752579,
+        "inner_MAE": 0.09180809728545287,
+        "margin90": 0.12891480359261248
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.15554817278730237,
+        "inner_MAE": 0.10962339027314312,
+        "margin90": 0.18102786019008432
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13551469699977634,
+        "inner_MAE": 0.09403481735089726,
+        "margin90": 0.12219128539027657
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.15460482153121982,
+        "inner_MAE": 0.10753026821030662,
+        "margin90": 0.18281059471244238
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.13493624891705394,
+        "inner_MAE": 0.09104505241537188,
+        "margin90": 0.14546112772333364
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13614461485867826,
+        "inner_MAE": 0.09084470221933634,
+        "margin90": 0.14052678606736946
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1347709591761888,
+        "inner_MAE": 0.09308290862748518,
+        "margin90": 0.1513404397226667
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13423609225784458,
+        "inner_MAE": 0.0929434417290174,
+        "margin90": 0.15276813584069002
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13624588003049048,
+        "inner_MAE": 0.09576798919133468,
+        "margin90": 0.15092691670239305
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1323790439647415,
+        "inner_MAE": 0.08921304419700168,
+        "margin90": 0.1408228516040429
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13234729863933103,
+        "inner_MAE": 0.09069896124476155,
+        "margin90": 0.14970502772903116
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13357809665467868,
+        "inner_MAE": 0.09164865219807236,
+        "margin90": 0.15011214309638546
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13888617053053423,
+        "inner_MAE": 0.09740510968341329,
+        "margin90": 0.14421830962262078
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.13493624891705394,
+        "inner_MAE": 0.09104505241537188,
+        "margin90": 0.14546112772333364
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13234729863933103,
+        "inner_MAE": 0.09069896124476155,
+        "margin90": 0.14970502772903116
+      },
+      "OverallSelection": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13234729863933103,
+        "inner_MAE": 0.09069896124476155,
+        "margin90": 0.14970502772903116
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "outer_fold": 2,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.16298815834992242,
+        "inner_MAE": 0.109357546836299,
+        "margin90": 0.14250997999990558
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13372019176968616,
+        "inner_MAE": 0.09164792206806323,
+        "margin90": 0.15149761455476127
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13404399105174844,
+        "inner_MAE": 0.09521006181156823,
+        "margin90": 0.16939739462905332
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12867801577379015,
+        "inner_MAE": 0.0900861717910571,
+        "margin90": 0.15944661603772553
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12946225120146101,
+        "inner_MAE": 0.08556069363396039,
+        "margin90": 0.15992828166842216
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12479973349772515,
+        "inner_MAE": 0.08157855900439658,
+        "margin90": 0.14163128871363628
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13358656736175206,
+        "inner_MAE": 0.09143328347384773,
+        "margin90": 0.164381449194344
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12625988708808164,
+        "inner_MAE": 0.08475165577866181,
+        "margin90": 0.13137752705579914
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.15906398014604486,
+        "inner_MAE": 0.11522710672748225,
+        "margin90": 0.15880618782012518
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12704417547770508,
+        "inner_MAE": 0.08784925634084405,
+        "margin90": 0.12035317139291984
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.14787494499154752,
+        "inner_MAE": 0.10452238057368231,
+        "margin90": 0.1617788012999951
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.1280069162598927,
+        "inner_MAE": 0.08623527214967311,
+        "margin90": 0.1448793277893009
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.1254595950163425,
+        "inner_MAE": 0.0849466061626914,
+        "margin90": 0.12987021325080805
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12787695522674827,
+        "inner_MAE": 0.08470446019955084,
+        "margin90": 0.14658270105572477
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12688064301391724,
+        "inner_MAE": 0.08449925665989744,
+        "margin90": 0.14842608984095343
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13050184519565228,
+        "inner_MAE": 0.0871648957699458,
+        "margin90": 0.16794951461303792
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1335662367650292,
+        "inner_MAE": 0.08921747237271384,
+        "margin90": 0.17851665976166836
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.12876916139083616,
+        "inner_MAE": 0.0858103360752173,
+        "margin90": 0.16130093526543934
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13427245287891215,
+        "inner_MAE": 0.09161364270759523,
+        "margin90": 0.18037607344268056
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12867801577379015,
+        "inner_MAE": 0.0900861717910571,
+        "margin90": 0.15944661603772553
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12479973349772515,
+        "inner_MAE": 0.08157855900439658,
+        "margin90": 0.14163128871363628
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.12688064301391724,
+        "inner_MAE": 0.08449925665989744,
+        "margin90": 0.14842608984095343
+      },
+      "OverallSelection": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.12479973349772515,
+        "inner_MAE": 0.08157855900439658,
+        "margin90": 0.14163128871363628
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "outer_fold": 3,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.14895898453490938,
+        "inner_MAE": 0.11206261603976264,
+        "margin90": 0.16835301642796363
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.1302591157723466,
+        "inner_MAE": 0.09416612956496026,
+        "margin90": 0.16485584669854414
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13264457863835422,
+        "inner_MAE": 0.09928561488814737,
+        "margin90": 0.15228748002482
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.128635170428369,
+        "inner_MAE": 0.09258658067540664,
+        "margin90": 0.14761123601737397
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13582370826656864,
+        "inner_MAE": 0.08897651655963586,
+        "margin90": 0.14070048372574423
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13224893343098376,
+        "inner_MAE": 0.0849549882772229,
+        "margin90": 0.14848616207332913
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14030672440481273,
+        "inner_MAE": 0.09853417285343927,
+        "margin90": 0.157460269103119
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13152642863613137,
+        "inner_MAE": 0.089752197690167,
+        "margin90": 0.1125110393903282
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.15847537164071815,
+        "inner_MAE": 0.11452394094707742,
+        "margin90": 0.187553069035499
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13285939449686832,
+        "inner_MAE": 0.09322299999239353,
+        "margin90": 0.1075529299222645
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.1460593308442502,
+        "inner_MAE": 0.10604360673020498,
+        "margin90": 0.17897770897696605
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.1316995971697653,
+        "inner_MAE": 0.08999885031402727,
+        "margin90": 0.13032285229693863
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13103807783852486,
+        "inner_MAE": 0.08565969555732796,
+        "margin90": 0.13460025937111741
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13139123057454546,
+        "inner_MAE": 0.08466816308263111,
+        "margin90": 0.1382456910232504
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.1315143053341718,
+        "inner_MAE": 0.08570387097329243,
+        "margin90": 0.14028056356797458
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13946947775860838,
+        "inner_MAE": 0.09310040578008705,
+        "margin90": 0.16088858323889452
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.13682531389208996,
+        "inner_MAE": 0.09117224158470742,
+        "margin90": 0.1576530924230968
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1293852489627674,
+        "inner_MAE": 0.08532925532996813,
+        "margin90": 0.13129759752422046
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13334859080646191,
+        "inner_MAE": 0.08990303119498595,
+        "margin90": 0.15598067251644068
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.128635170428369,
+        "inner_MAE": 0.09258658067540664,
+        "margin90": 0.14761123601737397
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.13103807783852486,
+        "inner_MAE": 0.08565969555732796,
+        "margin90": 0.13460025937111741
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1293852489627674,
+        "inner_MAE": 0.08532925532996813,
+        "margin90": 0.13129759752422046
+      },
+      "OverallSelection": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.128635170428369,
+        "inner_MAE": 0.09258658067540664,
+        "margin90": 0.14761123601737397
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "outer_fold": 4,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13528565377846466,
+        "inner_MAE": 0.09968548908589063,
+        "margin90": 0.13467635352652066
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11538163517224259,
+        "inner_MAE": 0.08408799323478851,
+        "margin90": 0.11212300599625194
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.12199544696929732,
+        "inner_MAE": 0.09047552539709909,
+        "margin90": 0.12189450574668922
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11508272333367697,
+        "inner_MAE": 0.08372564647015102,
+        "margin90": 0.11412615402268242
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11076631866342743,
+        "inner_MAE": 0.07650770824063546,
+        "margin90": 0.11796460948262144
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10780281930979903,
+        "inner_MAE": 0.07369535604345186,
+        "margin90": 0.11572404174155554
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11385368915150099,
+        "inner_MAE": 0.07947959810812515,
+        "margin90": 0.11123754971239161
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10962678758531691,
+        "inner_MAE": 0.07553913129579552,
+        "margin90": 0.1101338356211673
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.11520705622116717,
+        "inner_MAE": 0.08295026699257707,
+        "margin90": 0.11480881196481654
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.1090738299111866,
+        "inner_MAE": 0.07545322976128911,
+        "margin90": 0.1066016186109065
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.11259319176700286,
+        "inner_MAE": 0.07925944555367784,
+        "margin90": 0.10870719733997153
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.10955956342328836,
+        "inner_MAE": 0.0775369137398706,
+        "margin90": 0.11403335067995832
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.10920572058934745,
+        "inner_MAE": 0.07654028618474877,
+        "margin90": 0.11378044158531758
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.10690801761243908,
+        "inner_MAE": 0.07319272859202555,
+        "margin90": 0.10900840678570345
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.10712207380258766,
+        "inner_MAE": 0.07364452582141524,
+        "margin90": 0.11030648083478148
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.10646102231634537,
+        "inner_MAE": 0.07473423052835033,
+        "margin90": 0.11104933619059568
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.10845043345312994,
+        "inner_MAE": 0.0743243607349028,
+        "margin90": 0.11018487040817487
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.10677273694801127,
+        "inner_MAE": 0.07300811414482783,
+        "margin90": 0.10596615707425414
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.10701227913024633,
+        "inner_MAE": 0.07443397961882334,
+        "margin90": 0.10338143491388241
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.11508272333367697,
+        "inner_MAE": 0.08372564647015102,
+        "margin90": 0.11412615402268242
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.10780281930979903,
+        "inner_MAE": 0.07369535604345186,
+        "margin90": 0.11572404174155554
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.10646102231634537,
+        "inner_MAE": 0.07473423052835033,
+        "margin90": 0.11104933619059568
+      },
+      "OverallSelection": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.10646102231634537,
+        "inner_MAE": 0.07473423052835033,
+        "margin90": 0.11104933619059568
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "outer_fold": 5,
+    "candidates": [
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 0
+        },
+        "inner_RMSE": 0.1298476900694065,
+        "inner_MAE": 0.09551157133769268,
+        "margin90": 0.14751865571497894
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12905445452509148,
+        "inner_MAE": 0.0920383396376512,
+        "margin90": 0.1477233199607297
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 0
+        },
+        "inner_RMSE": 0.13276282336870832,
+        "inner_MAE": 0.09695706447922944,
+        "margin90": 0.16303585520524505
+      },
+      {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 7,
+          "prior": 3
+        },
+        "inner_RMSE": 0.13289416245748123,
+        "inner_MAE": 0.09514425314741035,
+        "margin90": 0.15725525647702282
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14724941905348854,
+        "inner_MAE": 0.10041426896130753,
+        "margin90": 0.18081528120394624
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 0.1,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14137405135710376,
+        "inner_MAE": 0.09367900040682305,
+        "margin90": 0.17029744226053456
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14656869374173415,
+        "inner_MAE": 0.1066844760010294,
+        "margin90": 0.18611953064345055
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 1.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.14021334012782616,
+        "inner_MAE": 0.09653780582097993,
+        "margin90": 0.13461962321091464
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 0.25,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.16292601490947342,
+        "inner_MAE": 0.1205575725147254,
+        "margin90": 0.21820741834811125
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13854279733703093,
+        "inner_MAE": 0.09621187166453173,
+        "margin90": 0.1271933020074148
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 1.0
+        },
+        "inner_RMSE": 0.1498299105291452,
+        "inner_MAE": 0.11098164561296485,
+        "margin90": 0.18908339633160393
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 10.0
+        },
+        "inner_RMSE": 0.14097618527708944,
+        "inner_MAE": 0.10085978720279842,
+        "margin90": 0.1622389855516428
+      },
+      {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "Ridge",
+          "view": "compact",
+          "alpha": 100.0
+        },
+        "inner_RMSE": 0.141822531771881,
+        "inner_MAE": 0.09759816483902536,
+        "margin90": 0.1617094370755443
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.14182889865149864,
+        "inner_MAE": 0.09623253874604368,
+        "margin90": 0.15557571879510054
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "RMSE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.14263292401924732,
+        "inner_MAE": 0.09702416997175965,
+        "margin90": 0.1670699647117918
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.15031629126677917,
+        "inner_MAE": 0.10220712809291774,
+        "margin90": 0.18261136864926814
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "MAE",
+          "paper_weighted": false
+        },
+        "inner_RMSE": 0.14390383541376367,
+        "inner_MAE": 0.09802717860052314,
+        "margin90": 0.1711830851519672
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13851282932103565,
+        "inner_MAE": 0.09431091108671595,
+        "margin90": 0.160364794307875
+      },
+      {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "compact",
+          "loss": "Huber:delta=0.1",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.1444787821920174,
+        "inner_MAE": 0.10287799982484133,
+        "margin90": 0.16824584591390696
+      }
+    ],
+    "selected": {
+      "PaperNeighbor": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12905445452509148,
+        "inner_MAE": 0.0920383396376512,
+        "margin90": 0.1477233199607297
+      },
+      "SmallSample": {
+        "family": "SmallSample",
+        "params": {
+          "algorithm": "SVR",
+          "view": "compact",
+          "C": 10.0,
+          "gamma": 1.0,
+          "epsilon": 0.03
+        },
+        "inner_RMSE": 0.13854279733703093,
+        "inner_MAE": 0.09621187166453173,
+        "margin90": 0.1271933020074148
+      },
+      "RobustTree": {
+        "family": "RobustTree",
+        "params": {
+          "algorithm": "CatBoost",
+          "view": "raw",
+          "loss": "RMSE",
+          "paper_weighted": true
+        },
+        "inner_RMSE": 0.13851282932103565,
+        "inner_MAE": 0.09431091108671595,
+        "margin90": 0.160364794307875
+      },
+      "OverallSelection": {
+        "family": "PaperNeighbor",
+        "params": {
+          "algorithm": "PaperNeighbor",
+          "view": "compact",
+          "k": 3,
+          "prior": 3
+        },
+        "inner_RMSE": 0.12905445452509148,
+        "inner_MAE": 0.0920383396376512,
+        "margin90": 0.1477233199607297
+      }
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "status": "DONE",
+  "records": 229,
+  "papers": 74,
+  "reused_development_folds": true,
+  "external_validation": false,
+  "prospective_experiments": 0,
+  "model_roundtrip_atol": 1e-09,
+  "elapsed_seconds": 80.82779169082642
+}
