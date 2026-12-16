@@ -45,6 +45,7 @@ result = InverseDesigner().generate({"low":10, "high":15, "shape":"discoidal"})
 
 ## 可查看文件
 
+- `REPORT.md`：交付报告、示例摘要与完整假设账本。
 - `example_10_15/`：22A、盘状、10–15 nm 的计算候选。
 - `example_core_shell/`：ApoA-I/DPPC、核壳、12–20 nm 的计算候选。
 - `example_lovastatin/`：洛伐他汀、盘状、50–75 nm 的计算候选。

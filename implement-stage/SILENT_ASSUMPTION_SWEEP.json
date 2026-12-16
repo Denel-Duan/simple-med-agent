@@ -1,0 +1,11 @@
+{
+  "undeclared": [],
+  "stale_rows": [],
+  "semantic_undeclared": 0,
+  "verdict": "clean",
+  "actual_model_identity": "unknown",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "scope": "Assumption audit only; no scientific validation verdict.",
+  "checks": "Read current primary files and raw follow-up diff. A-006 and README now accurately distinguish quantized varying fields, preserved fixed-field precision, exact fixed matching, and rounded duplicate keys. The prior mismatch is resolved. No additional consequential gaps found. No files modified."
+}
