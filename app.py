@@ -8459,7 +8459,12 @@ def render_formulation_design_page() -> None:
         "rHDL纳米制剂处方设计",
         "从目标指标出发，使用真实Excel数据训练或加载模型，并进行处方/工艺参数反向推荐。",
     )
-    render_real_ml_recommender_panel(get_active_df())
+    tier1_tab, legacy_tab = st.tabs(['Tier 1 保守推荐', '原有 CatBoost / Optuna'])
+    with tier1_tab:
+        from rhdl_tier1.ui import render_inverse
+        render_inverse()
+    with legacy_tab:
+        render_real_ml_recommender_panel(get_active_df())
 
 
 def _candidate_defaults_from_bundle(bundle: Dict[str, Any]) -> Dict[str, Any]:
@@ -8602,10 +8607,13 @@ def render_formulation_prediction_page(df_main: Optional[pd.DataFrame]) -> None:
         "输入候选处方/工艺参数，预测包封率、粒径和PDI，并可与数据库样本进行对照。",
     )
 
-    pred_tabs = st.tabs(["🧪 Demo预测", "🤖 真实CatBoost预测"])
-    with pred_tabs[1]:
-        render_real_catboost_prediction_panel(df_main)
+    pred_tabs = st.tabs(["Tier 1 粒径与形态", "🧪 Demo预测", "🤖 真实CatBoost预测"])
     with pred_tabs[0]:
+        from rhdl_tier1.ui import render_forward
+        render_forward()
+    with pred_tabs[2]:
+        render_real_catboost_prediction_panel(df_main)
+    with pred_tabs[1]:
 
         c1, c2 = st.columns([1.1, 1.0], gap="large")
         with c1:

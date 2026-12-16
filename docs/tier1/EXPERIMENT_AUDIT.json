@@ -1,0 +1,224 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "historical_internal_scope_and_external_endpoint_untested",
+  "summary": "No implementation blocker found; deterministic portability and artifact checks pass. Historical/internal performance and untested external deployment remain scope limits. No new validation accuracy established.",
+  "agent_id": "/root/github_tier1_portability_audit",
+  "verdict_id": "rhdl-tier1-portability-audit-20261216",
+  "executor_model": null,
+  "executor_family": "openai",
+  "reviewer_model": null,
+  "reviewer_model_identity_note": "Native Codex; GPT-6 family exposed in system context; exact serving model identifier not exposed.",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": null,
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "review_completion": "completed",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T09:08:39.454550+00:00",
+  "auditor": "fresh native Codex reviewer",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "blockers": [],
+  "deterministic_checks_status": "pass",
+  "audited_input_hashes": {
+    "rhdl_tier1/runtime.py": "sha256:30b6d65d53f24f33b53def395cf13e94ab1a6c821b008601dc43f466767cee80",
+    "rhdl_tier1/ui.py": "sha256:05ac60486582d837bd13783e239557bd9f1a5b45a0b47e0713b5a526e0fd7133",
+    "rhdl_tier1/features.py": "sha256:9382d10ec4504c357724681e1083bc3a3574f420d7e5cd95b7d40df6975de2ab",
+    "rhdl_tier1/phospholipid_input.py": "sha256:86ea3040b7eca84ae97e3b10ca1af26cea838aab096d79b345b299d70e3095b6",
+    "rhdl_tier1/forward_fields.py": "sha256:6714c9f7f59c395835e8761629aea4cce0bd83d21263d05bda0bda1251c4d4c1",
+    "tools/export_tier1.py": "sha256:1f4ed9272d244d37e44e2bf3220656c66b074924d090ec1c738392d7bc228281",
+    "tools/verify_tier1.py": "sha256:9a4fe0059508209c089d2c7b1328064a8faf0979492c3471a5e91c07d4157fca",
+    "tools/serve_tabpfn.py": "sha256:c9c8f9ab6e0aee0f552a30c79bb8af9b679a64fa717d51ddb0ec5fddfd0a8b9e",
+    "tools/test_cloud_runtime.py": "sha256:11f51044410aa714140094353c8b372194a1381198ff11ca17170482e285d343",
+    "app.py": "sha256:ac2bc44ba63df2cfbea916a98fa307ca3d2b2947210f9e8dfa67e2c29140c9ff",
+    "README.md": "sha256:1eb3499b78b247254b698472e22d09fdb7ff63e17f32cd730981e428d9dbf39d",
+    "requirements.txt": "sha256:e58287e284ffb2ec4f1dcff0f0b0d9a52e09cd077d84062eb950aba86090cc89",
+    "rhdl_tier1/assets/manifest.json": "sha256:e5bd399bd7e01d2e970250844910284918dee97f1bd8e2cad21d0bb45ed28393",
+    "rhdl_tier1/assets/config.json": "sha256:b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+    "rhdl_tier1/assets/metrics.json": "sha256:809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+    "docs/tier1/verification.json": "sha256:eb2fc469a6a681755a807cbe40d4f8ba963c8c3defc45da3285b5d5cf1f0960e",
+    "docs/tier1/cloud_verification.json": "sha256:70ecc5f96a90e9f4705bb0b4e15a5f4f20e8a90dc77e244f2c96b27be66708e0",
+    "docs/tier1/parity_reference.csv": "sha256:71acdb757a68cb0ae0bab2f909742e7c6dcaabd326c7e08bad149e4dcaa876ea"
+  },
+  "asset_hashes_verified": {
+    "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+    "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+    "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+    "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+    "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+    "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+    "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+    "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+    "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+    "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+    "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+  },
+  "original_provenance_hashes_verified": {
+    "frozen_baselines\\size_531_excl_111_150_v1\\generated\\size_model.joblib": "42a35da1a9fd64b5e9444359cf892185069efcde02937d42165b4ba8e1d2fbc1",
+    "results\\shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+    "results\\without_cargo_measurements\\final_PFN_531.joblib": "da12ef2d0d4b27380fc644a2e845b28e3d4632d4347788c8cb59b502df9aa5b8",
+    "results\\inverse_tabpfn_534\\library_distribution.joblib": "58da0edebb7b3581943838f621bff9ea62587b16098d6f8d5fc1dbdd0bbb1ac9"
+  },
+  "trace_path": null,
+  "trace_note": "Parent authorized only docs/tier1/EXPERIMENT_AUDIT.md and .json writes. These reports retain the evidence record; tool transcript retained in parent review session. No separate trace directory written.",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "evidence": [
+        "rhdl_tier1/features.py:16",
+        "rhdl_tier1/features.py:102",
+        "rhdl_tier1/runtime.py:113",
+        "rhdl_tier1/ui.py:84",
+        "rhdl_tier1/ui.py:98",
+        "tools/serve_tabpfn.py:48",
+        "D:/desktop/rhdl药物设计/Tier1/evaluate_selective_recommendation.py:31"
+      ],
+      "details": "534 OOF observed sizes and610 shape observed labels match original exported recipe snapshot. Eight explicit measured targets excluded from selected model columns and inference;46 interpolated recipes have no measured targets. Frozen descriptor/proxy provenance is inherited, not globally certified leakage-free."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "evidence": [
+        "tools/export_tier1.py:37",
+        "tools/export_tier1.py:61",
+        "rhdl_tier1/runtime.py:87",
+        "rhdl_tier1/runtime.py:99",
+        "rhdl_tier1/runtime.py:120",
+        "rhdl_tier1/runtime.py:122",
+        "rhdl_tier1/runtime.py:136"
+      ],
+      "details": "Original imputer/indicators/scaler/one-hot and float32 tree traversal preserved; weights[0.5,0.5]; shape aligned by label. PFN raw-scale bucket CDF including half-normal tails, without self-max normalization. Conservative .8/.8, mean[low,high), sort product/shape/ID, no padding."
+    },
+    "result_existence": {
+      "status": "pass",
+      "evidence": [
+        "rhdl_tier1/assets/manifest.json:1",
+        "rhdl_tier1/assets/metrics.json:1",
+        "docs/tier1/verification.json:1",
+        "docs/tier1/cloud_verification.json:1",
+        "tools/verify_tier1.py:26"
+      ],
+      "details": "11 deployed and4 original provenance hashes match;335 unique aligned candidates=289 historical+46 interpolated. Existing OOF metrics recomputed exactly; source experiment COMPLETE.610 forward/shape predictions,8CDF intervals,144rank configurations pass; cleanPython3.11.9 panels/startup pass."
+    },
+    "dead_code": {
+      "status": "pass",
+      "evidence": [
+        "app.py:8462",
+        "app.py:8610",
+        "rhdl_tier1/ui.py:89",
+        "rhdl_tier1/ui.py:139",
+        "rhdl_tier1/ui.py:146",
+        "rhdl_tier1/runtime.py:151",
+        "tools/serve_tabpfn.py:52"
+      ],
+      "details": "Integrated panels call real runtime paths and export source/references/model/targets/mode/thresholds. Template observations qualified. Optional remotePFN requiresHTTPS+token and correct model/version; no fake fallback or credential export found."
+    },
+    "scope": {
+      "status": "warn",
+      "evidence": [
+        "README.md:25",
+        "README.md:27",
+        "README.md:29",
+        "rhdl_tier1/ui.py:29",
+        "rhdl_tier1/ui.py:145",
+        "rhdl_tier1/ui.py:153",
+        "docs/tier1/cloud_verification.json:13"
+      ],
+      "details": "Outcome-selected literature/reused development folds;37/39 is conditional precision at20%coverage, not new experimental success.46 proposals unmeasured. ActualCommunityCloud deployment/externalPFNendpoint untested; remote adapter mock only. Parity scope is610existing recipes+oneedit/335candidates/8intervals/144top5configs, not arbitrary-input exhaustive validation."
+    },
+    "eval_type": {
+      "status": "pass",
+      "classification": [
+        "real_gt",
+        "implementation_parity",
+        "unmeasured_proposals",
+        "mock_protocol_test"
+      ],
+      "evidence": [
+        "D:/desktop/rhdl药物设计/Tier1/evaluate_selective_recommendation.py:31",
+        "tools/verify_tier1.py:26",
+        "tools/test_cloud_runtime.py:24",
+        "rhdl_tier1/ui.py:124"
+      ],
+      "details": "Historical measured literature GT; explicit original-versus-portable model reference for implementation parity; newinterpolations unmeasured; actual external endpoint not tested."
+    }
+  },
+  "completed_verification": {
+    "status": "PASS",
+    "original_recipes_checked": 610,
+    "max_forward_absolute_difference": {
+      "predicted_size_nm": 0.0,
+      "p_core_shell_structure": 0.0,
+      "p_discoidal": 0.0,
+      "p_spherical": 0.0
+    },
+    "interval_score_max_absolute_difference": {
+      "5-15": 0.0,
+      "15-40": 0.0,
+      "40-100": 0.0,
+      "100-200": 0.0,
+      "200-300": 0.0,
+      "10-15": 0.0,
+      "8-20": 0.0,
+      "0-500": 0.0
+    },
+    "ranking_configurations_checked": 144,
+    "edited_temperature_cholesterol_checked": true,
+    "forward_and_inverse_AppTest": "PASS",
+    "invalid_numeric_rejected": true,
+    "empty_recommendation_preserved": true,
+    "interpretation": "portability parity and UI checks; no retraining or new validation accuracy"
+  },
+  "clean_environment_verification": {
+    "status": "PASS",
+    "python": "3.11.9",
+    "original_recipes_checked": 610,
+    "numpy_version": "2.4.6",
+    "pandas_version": "3.1.2",
+    "forward_inverse_panels": "PASS",
+    "existing_app_startup": "PASS",
+    "Torch_required": false,
+    "max_size_difference_nm": 0.0,
+    "remote_protocol_mock_checked": true,
+    "external_PFN_endpoint_tested": false
+  },
+  "independent_metric_recomputation": {
+    "FrozenTree": {
+      "n": 534,
+      "R2": 0.7252324566702584,
+      "MAE_nm": 15.544965590976322
+    },
+    "PFN209": {
+      "n": 534,
+      "R2": 0.7358641230955256,
+      "MAE_nm": 14.594817961706324
+    },
+    "shape": {
+      "n": 610,
+      "Macro_F1": 0.9214316918087463
+    }
+  },
+  "claims": [
+    {
+      "id": "portable_frozen_inference_and_cached_ranking",
+      "impact": "supported_within_test_scope"
+    },
+    {
+      "id": "existing_historical_internal_accuracy",
+      "impact": "needs_qualifier"
+    },
+    {
+      "id": "new_experimental_success_or95percent_guarantee",
+      "impact": "unsupported"
+    },
+    {
+      "id": "operational_arbitrary_input_PFN_remote_endpoint",
+      "impact": "unsupported_until_endpoint_tested"
+    }
+  ],
+  "action_items": [
+    "Retain internal exploratory evidence, coverage and class-specific failure qualifiers.",
+    "Verify real authenticated PFN endpoint and source-model identity before claiming operational remote arbitrary-input inference.",
+    "Do not claim global leakage freedom or new external validation from parity checks."
+  ]
+}
