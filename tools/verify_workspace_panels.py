@@ -27,7 +27,11 @@ def main():
                 page.wait_for_timeout(1000)
         app.get_by_role('button',name='目标处方推荐',exact=True).wait_for(timeout=90000)
         skip=app.get_by_role('button',name='跳过教程',exact=True)
-        page.add_locator_handler(skip,lambda locator:locator.click())
+        handler_skip=skip
+        if app!=page.main_frame:
+            app.frame_element().evaluate('(el)=>el.dataset.rhdlAppFrame="true"')
+            handler_skip=page.frame_locator('iframe[data-rhdl-app-frame="true"]').get_by_role('button',name='跳过教程',exact=True)
+        page.add_locator_handler(handler_skip,lambda locator:locator.click())
         app.get_by_role('button',name='目标处方推荐',exact=True).click()
         app.locator('.st-key-tier1-inverse-goals').wait_for(timeout=60000)
         page.wait_for_timeout(1000)

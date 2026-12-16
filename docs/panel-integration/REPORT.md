@@ -18,3 +18,5 @@
 本地没有线上Secrets，不把本地检查写成DeepSeek服务实测通过。线上部署后可用`tools/verify_workspace_panels.py --url <应用网址> --chat-smoke`单独记录一次真实聊天连通性检查。
 
 本次工作副本：`C:\Users\duanz\.codex\worktrees\rhdl-panel-integration\simple-med-agent`。
+
+线上热更新可能保留旧Python页面模块。部署固定为本轮实际测试的Streamlit 1.68.0，触发环境刷新，并保证面板响应式布局采用已验证的组件版本。在线浏览器脚本另外处理Community Cloud外层iframe中的教程弹窗。
