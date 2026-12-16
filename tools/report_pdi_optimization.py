@@ -43,6 +43,28 @@ def main():
             'coverage_mean':float(part.coverage.mean()),'valid_repeats':int(part.false_low_rate.notna().sum()),
             'false_low_rate_mean':float(part.false_low_rate.mean()) if part.false_low_rate.notna().any() else None})
     rt=pd.DataFrame(risks);rt.to_csv(dest/'risk_summary.csv',index=False)
+    v2_oof=pd.read_csv(args.optimization/'oof_predictions.csv')
+    pfn_oof=pd.read_csv(args.tabpfn/'oof_predictions.csv')
+    comparison=pd.concat([v2_oof[v2_oof.route=='V1Regression'],pfn_oof],ignore_index=True)
+    quality=[]
+    for (seed,route),part in comparison.groupby(['seed','route']):
+        p=part[part.formulation_id!='F0312']
+        from sklearn.metrics import mean_absolute_error,r2_score
+        quality.append({'seed':int(seed),'route':route,'evaluation_records':len(p),
+            'MAE':float(mean_absolute_error(p.observed_pdi,p.predicted_pdi)),
+            'R2':float(r2_score(p.observed_pdi,p.predicted_pdi)),
+            'training_scope':'unchanged_full_229_grouped_models',
+            'diagnostic':'exclude_F0312_from_evaluation_only_not_refitted'})
+    quality=pd.DataFrame(quality);quality.to_csv(dest/'quality_flag_diagnostics.csv',index=False)
+    bands=[]
+    for (seed,route),part in comparison.groupby(['seed','route']):
+        for name,mask in [('PDI_le_0.20',part.observed_pdi<=.2),
+                          ('PDI_0.20_to_0.30',(part.observed_pdi>.2)&(part.observed_pdi<=.3)),
+                          ('PDI_gt_0.30',part.observed_pdi>.3)]:
+            sub=part[mask]
+            bands.append({'seed':int(seed),'route':route,'measured_band_diagnostic_only':name,'n':len(sub),
+                          'MAE':float(mean_absolute_error(sub.observed_pdi,sub.predicted_pdi))})
+    pd.DataFrame(bands).to_csv(dest/'measured_range_diagnostics.csv',index=False)
     order=['V1Regression','V1Neighbor','RobustTree','SmallSample','PaperNeighbor','OverallSelection','TabPFNFast']
     fig,axes=plt.subplots(1,2,figsize=(11,4.4),constrained_layout=True)
     for ax,key,label in zip(axes,['R2','MAE'],['R-squared','PDI absolute error (MAE)']):
@@ -108,7 +130,15 @@ def main():
         rate='无接收' if pd.isna(r.false_low_rate_mean) else f'{100*r.false_low_rate_mean:.1f}%'
         lines.append(f'| {r.route} | {r.threshold:.2f} | {r.policy} | {r.accepted_counts} | {r.false_counts} | '
                      f'{100*r.coverage_mean:.1f}% | {rate} | {r.valid_repeats}/3 |')
-    lines+=['', '## 实验使用边界', '',
+    lines+=['', '## 待核查数值的影响（事后诊断）', '',
+        '主结果保留F0312=1.227。为了说明该点对分数的影响，仅在评价时移除此条，模型没有重训、'
+        '训练范围不变，不能把下表称为在228条上重新验证。', '',
+        '| 方法 | 评价记录 | 平均 MAE | 平均 R² |', '|---|---:|---:|---:|']
+    for route,p in quality.groupby('route'):
+        lines.append(f'| {route} | 228 | {p.MAE.mean():.4f} | {p.R2.mean():.3f} |')
+    lines+=['', '排除标记点的评价后仍有一些改善，但R²明显降低，说明主结果对该点敏感。'
+        '按实测PDI区间的误差诊断另见 measured_range_diagnostics.csv；这些标签仅用于解释误差，不参与模型输入或调参。', '',
+        '## 实验使用边界', '',
         'PDI点预测已有改善，但低PDI误判仍较多。没有将新的PDI模型接入线上硬筛选，也没有改现有Size/Shape冻结模型。'
         '新配方的模型预测不能当作实测真值；PDI口径仍待回查，特别是F0312的1.227。'
         '今后需在确定材料/工艺体系中补实验数据和验证，不把R²的改善转换成成功概率。', '',
