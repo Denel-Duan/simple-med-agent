@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "fields_preserved": 54,
+  "F0058_default_input_exact_parity": true,
+  "F0058_size_nm": 12.32,
+  "edited_40C_chol1_size_nm": 28.96,
+  "none_zero_unknown_semantics": true,
+  "re_added_material_ratio_remains_unknown": true,
+  "Apo_and_solvent_absence_unknown_handled": true,
+  "forward_and_reverse_persistent_results": true,
+  "edited_inputs_mark_previous_result": true,
+  "inverse_ids_match_unchanged_runtime": true,
+  "candidate_selection_keeps_results": true,
+  "invalid_interval_cannot_run": true,
+  "empty_target_abstains_without_old_download": true,
+  "actual_navigation_and_draft_persistence": true,
+  "model_and_threshold_changes": false,
+  "weighted_template_fields_preserved": "F0114"
+}
