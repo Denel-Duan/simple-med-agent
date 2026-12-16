@@ -185,7 +185,7 @@
     "rejected": {
       "base_model_gate": 0,
       "near_reference": 0,
-      "diversity": 13,
+      "diversity": 10,
       "local_stability": 0
     },
     "policy": {
@@ -289,7 +289,7 @@
           "apo_type": "22A_peptide",
           "apo_ratio": 1.0,
           "cargo_primary_type": "docetaxel",
-          "cargo_primary_ratio": 0.161874,
+          "cargo_primary_ratio": 0.160912,
           "cargo_primary_ratio_basis": "molar",
           "cargo_secondary_type": "none",
           "cargo_secondary_ratio": 0.0,
@@ -362,8 +362,8 @@
           ]
         },
         "weights": [
-          0.19401832667282265,
-          0.005981673327177307,
+          0.19999999999999996,
+          0.0,
           0.8
         ],
         "anchor_reference_ids": [
@@ -378,11 +378,11 @@
           ]
         ],
         "feasible_search_vertex_count": 2,
-        "nearest_reference_distance": 0.28290601981016517,
+        "nearest_reference_distance": 0.2828427125423697,
         "local_check": {
           "passed": 2,
           "total": 2,
-          "size_min_nm": 11.111492626137377,
+          "size_min_nm": 11.116806515026266,
           "size_max_nm": 11.116806515026266,
           "target_shape_score_min": 0.9455380766999526
         },
@@ -425,7 +425,7 @@
           "apo_type": "22A_peptide",
           "apo_ratio": 1.0,
           "cargo_primary_type": "docetaxel",
-          "cargo_primary_ratio": 0.178405,
+          "cargo_primary_ratio": 0.177118,
           "cargo_primary_ratio_basis": "molar",
           "cargo_secondary_type": "none",
           "cargo_secondary_ratio": 0.0,
@@ -456,14 +456,14 @@
           "method_post": "sec_purification"
         },
         "prediction": {
-          "predicted_size_nm": 11.077918875736934,
+          "predicted_size_nm": 11.08169665351471,
           "p_discoidal": 0.9455380766999526,
           "p_spherical": 0.04464520206472959,
           "p_core_shell_structure": 0.009816721235317998,
           "catboost_size_nm": 11.920343307029427,
-          "extra_trees_size_nm": 10.23549444444444
+          "extra_trees_size_nm": 10.243049999999993
         },
-        "search_loss": 0.5618249577112067,
+        "search_loss": 0.5603138466000962,
         "reference_ids": [
           "F0012",
           "F0013",
@@ -498,9 +498,9 @@
           ]
         },
         "weights": [
-          0.09127851897672619,
-          0.10872148102327377,
-          0.7999999999999999
+          0.09927770177085446,
+          0.10072229822914551,
+          0.8000000000000002
         ],
         "anchor_reference_ids": [
           [
@@ -514,12 +514,12 @@
           ]
         ],
         "feasible_search_vertex_count": 2,
-        "nearest_reference_distance": 0.3030176612723977,
+        "nearest_reference_distance": 0.3002408504770783,
         "local_check": {
           "passed": 2,
           "total": 2,
-          "size_min_nm": 11.077918875736934,
-          "size_max_nm": 11.07919665351471,
+          "size_min_nm": 11.07919665351471,
+          "size_max_nm": 11.08397443129249,
           "target_shape_score_min": 0.9455380766999526
         },
         "missing_input_fields": [
@@ -1032,7 +1032,7 @@
           "apo_type": "22A_peptide",
           "apo_ratio": 1.0,
           "cargo_primary_type": "docetaxel",
-          "cargo_primary_ratio": 0.175299,
+          "cargo_primary_ratio": 0.175,
           "cargo_primary_ratio_basis": "molar",
           "cargo_secondary_type": "none",
           "cargo_secondary_ratio": 0.0,
@@ -1105,8 +1105,8 @@
           ]
         },
         "weights": [
-          0.11058361773806913,
-          0.08941638226193081,
+          0.11244230769231013,
+          0.08755769230768982,
           0.8
         ],
         "anchor_reference_ids": [
@@ -1121,7 +1121,7 @@
           ]
         ],
         "feasible_search_vertex_count": 2,
-        "nearest_reference_distance": 0.2966398429615073,
+        "nearest_reference_distance": 0.29608503758590715,
         "local_check": {
           "passed": 2,
           "total": 2,

@@ -82,7 +82,7 @@ def constrain_family(family, query, precision):
                 return None, {'code':'no_representable_value','field':key}
         output_bounds[key]=[lower,upper]
     if not active:
-        return {**f,'search_vertices':np.eye(m),'output_bounds':output_bounds},None
+        return {**f,'search_vertices':np.eye(m),'output_bounds':output_bounds,'constraint_active':False},None
     aeq=np.asarray(eq);beq=np.asarray(rhs)
     aub=np.asarray(ub) if ub else None
     bub=np.asarray(limits) if limits else None
@@ -108,4 +108,4 @@ def constrain_family(family, query, precision):
             return None, {'code':'constraint_solver_failed','message':'Residual exceeds 2e-8 in normalized weight constraints.'}
         if not any(np.allclose(weights,v,rtol=0,atol=1e-8) for v in vertices):
             vertices.append(weights)
-    return {**f,'search_vertices':np.asarray(vertices),'output_bounds':output_bounds},None
+    return {**f,'search_vertices':np.asarray(vertices),'output_bounds':output_bounds,'constraint_active':True},None

@@ -263,8 +263,11 @@ class InverseDesigner:
             if len(f['search_vertices'])==1:
                 objective(np.ones((1,1)))
                 continue
-            differential_evolution(objective,[(0.,1.)]*len(f['search_vertices']),
-                                   init=rng.uniform(.01,1.,size=(q['population'],len(f['search_vertices']))),
+            initial=rng.uniform(.01,1.,size=(q['population'],len(f['search_vertices'])))
+            if f['constraint_active']:
+                count=min(q['population'],len(f['search_vertices']))
+                initial[:count]=np.eye(len(f['search_vertices']))[:count]
+            differential_evolution(objective,[(0.,1.)]*len(f['search_vertices']), init=initial,
                                    rng=rng, maxiter=q['generations'],polish=False,
                                    vectorized=True, updating='deferred',tol=0,atol=0)
         ordered=sorted(pool.values(),key=lambda x:(x['loss'],recipe_key(x['recipe'],self.tool.fields)))
