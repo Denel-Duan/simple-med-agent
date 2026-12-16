@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "original_recipes_checked": 610,
+  "max_forward_absolute_difference": {
+    "predicted_size_nm": 0.0,
+    "p_core_shell_structure": 0.0,
+    "p_discoidal": 0.0,
+    "p_spherical": 0.0
+  },
+  "interval_score_max_absolute_difference": {
+    "5-15": 0.0,
+    "15-40": 0.0,
+    "40-100": 0.0,
+    "100-200": 0.0,
+    "200-300": 0.0,
+    "10-15": 0.0,
+    "8-20": 0.0,
+    "0-500": 0.0
+  },
+  "ranking_configurations_checked": 144,
+  "edited_temperature_cholesterol_checked": true,
+  "forward_and_inverse_AppTest": "PASS",
+  "invalid_numeric_rejected": true,
+  "empty_recommendation_preserved": true,
+  "interpretation": "portability parity and UI checks; no retraining or new validation accuracy"
+}

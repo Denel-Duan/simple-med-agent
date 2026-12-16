@@ -1,0 +1,128 @@
+{
+  "audit_skill": "experiment-audit",
+  "review_scope": "delta: original data/model/chat/page entrypoint replacement; original EXPERIMENT_AUDIT applies to commit cbd86bb",
+  "verdict": "WARN",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "reason_code": "inherited_internal_validation_and_missing_input_scope",
+  "summary": "No replacement implementation blocker found. Deterministic in-place replacement checks pass; no new model accuracy established. Historical/internal validation scope and sparse-input semantics require existing qualifiers.",
+  "agent_id": "/root/github_replacement_review",
+  "verdict_id": "rhdl-replacement-audit-20261216",
+  "executor_model": null,
+  "executor_family": "openai",
+  "reviewer_model": null,
+  "reviewer_model_identity_note": "Fresh native Codex reviewer; GPT-6 family in system context; exact serving model identifier and reasoning setting not exposed.",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": null,
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "review_completion": "completed",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T09:42:17.701395+00:00",
+  "blockers": [],
+  "deterministic_checks_status": "pass",
+  "audited_input_hashes": {
+    "app.py": "sha256:96026f5d93a7fc75493f174be9c3c027fc2072cd9c06718bc76c5014959324a3",
+    "rhdl_tier1/legacy_adapter.py": "sha256:20d8bfa081f34525099cc0e26871d6913837667775722b5432eff5c9c5ae2c5e",
+    "rhdl_tier1/ui.py": "sha256:23e737755798c4cc7fe3e42297e633e660ba6eccfe73ce1a5466d14581c50202",
+    "train_model_bundle.py": "sha256:aad9c871d07b361e43ee9ae2d9058f49a2bef9dacc11e47d978009660595ce80",
+    "tools/test_existing_entrypoints.py": "sha256:68b80d34b23f489c3bba45450bd6e9cf3428174c6168c2b55f61daa6245536a9",
+    "docs/tier1/replacement_verification.json": "sha256:0ce59f05ff62857103832578f8337b2b3c0b5cfe18a634f8615b89a436c5014f",
+    "README.md": "sha256:97139d72edef641c216fd1efb484f18e13a9e4d256819e107ffb1dc7c8c648d5",
+    "data/rHDL脂质组成表最新版.xlsx": "sha256:544e9478e3fea243e8038eb0fa0476b56c3cfca34c4ca0af5c40a2bf3e5f05b2",
+    "models/rhdl_model_bundle.pkl": "sha256:1cc1eb927928bba19e8047a2c2648b1b7e648f1d2344f24bebd60a3e5a3935de",
+    "rhdl_tier1/runtime.py": "sha256:30b6d65d53f24f33b53def395cf13e94ab1a6c821b008601dc43f466767cee80",
+    "rhdl_tier1/assets/manifest.json": "sha256:e5bd399bd7e01d2e970250844910284918dee97f1bd8e2cad21d0bb45ed28393",
+    "rhdl_tier1/assets/metrics.json": "sha256:809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4"
+  },
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "evidence": [
+        "tools/test_existing_entrypoints.py:20",
+        "rhdl_tier1/legacy_adapter.py:9",
+        "README.md:27"
+      ],
+      "details": "Replacement checks compare real workbook inputs and existing frozen-runtime outputs; these are implementation/parity checks, not newly measured predictive accuracy. Historical internal evidence remains under the original portability audit."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "evidence": [
+        "rhdl_tier1/runtime.py:136",
+        "rhdl_tier1/ui.py:28"
+      ],
+      "details": "No replacement-layer accuracy computation or self-normalization. Reverse ranking retains cached CDF interval support times shape score and strict >=0.8 gates with mean in [low,high); scores explicitly are not experimental success probabilities."
+    },
+    "result_existence": {
+      "status": "pass",
+      "evidence": [
+        "docs/tier1/replacement_verification.json:1",
+        "rhdl_tier1/assets/metrics.json:1",
+        "rhdl_tier1/legacy_adapter.py:9"
+      ],
+      "details": "Independent original-entrypoint script exited 0. Its checked data SHA matches current file. Displayed frozen-size R2/MAE and shape F1 match existing metrics; no new accuracy evidence claimed."
+    },
+    "dead_code": {
+      "status": "pass",
+      "evidence": [
+        "app.py:5497",
+        "app.py:5515",
+        "app.py:5638",
+        "app.py:6814",
+        "app.py:7411",
+        "app.py:7793",
+        "app.py:8074",
+        "app.py:8112"
+      ],
+      "details": "Current original page, chat, predictor and reverse adapters reach updated assets. AST finds zero calls to retained _toy_formula definition. Controlled model-adapter failure returns None without fallback to an old estimator. Existing navigation function AST is unchanged."
+    },
+    "scope": {
+      "status": "warn",
+      "evidence": [
+        "README.md:27",
+        "rhdl_tier1/ui.py:28",
+        "rhdl_tier1/runtime.py:20"
+      ],
+      "details": "Delta integration review only: no retraining, new PFN inference, external endpoint/deployment test or independent efficacy study. Four-scalar/empty chat input and unsupported EE target reject; sparse material-only recipe can still predict under existing missing-value semantics. Do not claim every incomplete recipe is rejected."
+    },
+    "eval_type": "implementation_parity (reference is existing frozen model output; not predictive ground truth)"
+  },
+  "deterministic_evidence": {
+    "original_entrypoint_test": "independently rerun: .venv-cloud/Scripts/python.exe tools/test_existing_entrypoints.py; exit 0",
+    "canonical_workbook_cells": {
+      "records": 610,
+      "fields": 54,
+      "checked_cells": 32940,
+      "mismatches": 0,
+      "semantics": "none stays explicit absence; 0 stays numeric; missing matches null/NaN"
+    },
+    "model_marker_bytes": 126,
+    "toy_formula_call_sites": 0,
+    "navigation_ast_unchanged": true,
+    "asset_adapter_failure_returns_none_without_fallback": true,
+    "pages": "both original render_* page functions and submit buttons checked by AppTest; zero feature tabs",
+    "chat": "valid F0058 matches original prediction adapter; old four-scalar request rejects; empty recipe rejects; EE target rejects; 200-300 nm reverse gives no candidates"
+  },
+  "claims": [
+    {
+      "id": "in_place_replacement",
+      "impact": "supported"
+    },
+    {
+      "id": "updated_model_accuracy",
+      "impact": "no new accuracy established; existing historical internal evaluation only"
+    },
+    {
+      "id": "all_incomplete_inputs_fail_closed",
+      "impact": "unsupported; only old proxy/empty/invalid requests reject, sparse recipe still allowed"
+    }
+  ],
+  "limitations": [
+    "Model-loading compatibility code can still accept another explicitly supplied legacy bundle at the same path; current shipped marker resolves updated assets and performs no old-file fallback.",
+    "CLI snapshot guard compares formulation IDs, not a cryptographic comparison of every workbook value; independent audit verified all 32,940 current input cells.",
+    "Report is same-family/provisional, not cross-family independent certification."
+  ],
+  "resolved_during_review": [
+    "Homepage and guided-tour feature promises updated from EE/PDI and toy/Optuna descriptions to current size/shape behavior."
+  ]
+}

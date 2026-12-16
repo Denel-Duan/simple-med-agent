@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "python": "3.11.9",
+  "original_recipes_checked": 610,
+  "numpy_version": "2.4.6",
+  "pandas_version": "3.1.2",
+  "forward_inverse_panels": "PASS",
+  "existing_app_startup": "PASS",
+  "Torch_required": false,
+  "max_size_difference_nm": 0.0,
+  "remote_protocol_mock_checked": true,
+  "external_PFN_endpoint_tested": false
+}

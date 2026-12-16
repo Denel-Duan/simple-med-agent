@@ -1,0 +1,2130 @@
+{
+  "phos": {
+    "DMPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 28,
+      "num_double_bonds": 0,
+      "mw_g_mol": 677.9,
+      "lipid_tm_c": 24,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "POPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 34,
+      "num_double_bonds": 1,
+      "mw_g_mol": 760.1,
+      "lipid_tm_c": -2,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "DPPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 32,
+      "num_double_bonds": 0,
+      "mw_g_mol": 734,
+      "lipid_tm_c": 41,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "DSPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 36,
+      "num_double_bonds": 0,
+      "mw_g_mol": 790.1,
+      "lipid_tm_c": 55,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "eSM": {
+      "headgroup": "SM",
+      "total_carbon_length": 24,
+      "num_double_bonds": 1,
+      "mw_g_mol": 703.04,
+      "lipid_tm_c": 38,
+      "net_charge": 1,
+      "lipid_source": "natural_extract"
+    },
+    "DOPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 36,
+      "num_double_bonds": 2,
+      "mw_g_mol": 786.1,
+      "lipid_tm_c": -17,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "SPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 34,
+      "num_double_bonds": 2,
+      "mw_g_mol": 758.1,
+      "lipid_tm_c": -20,
+      "net_charge": 0,
+      "lipid_source": "natural_extract"
+    },
+    "EPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 34,
+      "num_double_bonds": 1,
+      "mw_g_mol": 760.1,
+      "lipid_tm_c": -5,
+      "net_charge": 0,
+      "lipid_source": "natural_extract"
+    },
+    "MHPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 14,
+      "num_double_bonds": 0,
+      "mw_g_mol": 467.6,
+      "lipid_tm_c": 39,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "CL": {
+      "headgroup": "CL",
+      "total_carbon_length": 72,
+      "num_double_bonds": 8,
+      "mw_g_mol": 1449.96,
+      "lipid_tm_c": -15,
+      "net_charge": -2,
+      "lipid_source": "natural_extract"
+    },
+    "L16SH": {
+      "headgroup": "Custom",
+      "total_carbon_length": 16,
+      "num_double_bonds": 0,
+      "mw_g_mol": 511,
+      "lipid_tm_c": 40,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "PLGA": {
+      "headgroup": "Polymer",
+      "total_carbon_length": 0,
+      "num_double_bonds": 0,
+      "mw_g_mol": 55000,
+      "lipid_tm_c": 50,
+      "net_charge": 0,
+      "lipid_source": "polymer"
+    },
+    "HSPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 36,
+      "num_double_bonds": 0,
+      "mw_g_mol": 790.1,
+      "lipid_tm_c": 52,
+      "net_charge": 0,
+      "lipid_source": "natural_extract"
+    },
+    "PLPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 34,
+      "num_double_bonds": 2,
+      "mw_g_mol": 758.1,
+      "lipid_tm_c": -20,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "PAPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 36,
+      "num_double_bonds": 4,
+      "mw_g_mol": 782.1,
+      "lipid_tm_c": -20,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "PDPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 38,
+      "num_double_bonds": 6,
+      "mw_g_mol": 806.1,
+      "lipid_tm_c": -20,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "DPPG": {
+      "headgroup": "PG",
+      "total_carbon_length": 32,
+      "num_double_bonds": 0,
+      "mw_g_mol": 723,
+      "lipid_tm_c": 41,
+      "net_charge": -1,
+      "lipid_source": "synthetic"
+    },
+    "PEMC": {
+      "headgroup": "PE",
+      "total_carbon_length": 36,
+      "num_double_bonds": 3,
+      "mw_g_mol": 993.24,
+      "lipid_tm_c": -20,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "POPS_Na": {
+      "headgroup": "PS",
+      "total_carbon_length": 34,
+      "num_double_bonds": 1,
+      "mw_g_mol": 762,
+      "lipid_tm_c": 14,
+      "net_charge": -1,
+      "lipid_source": "synthetic"
+    },
+    "SHPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 18,
+      "num_double_bonds": 0,
+      "mw_g_mol": 523.7,
+      "lipid_tm_c": 58,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "DLPG": {
+      "headgroup": "PG",
+      "total_carbon_length": 24,
+      "num_double_bonds": 0,
+      "mw_g_mol": 632.7,
+      "lipid_tm_c": 0,
+      "net_charge": -1,
+      "lipid_source": "synthetic"
+    },
+    "DOPA": {
+      "headgroup": "PA",
+      "total_carbon_length": 36,
+      "num_double_bonds": 2,
+      "mw_g_mol": 722.9,
+      "lipid_tm_c": -8,
+      "net_charge": -1,
+      "lipid_source": "synthetic"
+    },
+    "DMTAP": {
+      "headgroup": "TAP",
+      "total_carbon_length": 28,
+      "num_double_bonds": 0,
+      "mw_g_mol": 590.4,
+      "lipid_tm_c": 24,
+      "net_charge": 1,
+      "lipid_source": "synthetic"
+    },
+    "cytomembrane": {
+      "headgroup": "Complex",
+      "total_carbon_length": 34,
+      "num_double_bonds": 1,
+      "mw_g_mol": 750,
+      "lipid_tm_c": 10,
+      "net_charge": -1,
+      "lipid_source": "biological_membrane"
+    },
+    "DOTAP": {
+      "headgroup": "TAP",
+      "total_carbon_length": 36,
+      "num_double_bonds": 2,
+      "mw_g_mol": 698.5,
+      "lipid_tm_c": 0,
+      "net_charge": 1,
+      "lipid_source": "synthetic"
+    },
+    "DMPG": {
+      "headgroup": "PG",
+      "total_carbon_length": 28,
+      "num_double_bonds": 0,
+      "mw_g_mol": 688.8,
+      "lipid_tm_c": 23,
+      "net_charge": -1,
+      "lipid_source": "synthetic"
+    },
+    "phosphatidylserine": {
+      "headgroup": "PS",
+      "total_carbon_length": 36,
+      "num_double_bonds": 1,
+      "mw_g_mol": 824,
+      "lipid_tm_c": 6,
+      "net_charge": -1,
+      "lipid_source": "natural_extract"
+    },
+    "D9_DMPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 28,
+      "num_double_bonds": 0,
+      "mw_g_mol": 732.3,
+      "lipid_tm_c": 24,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "DOPE": {
+      "headgroup": "PE",
+      "total_carbon_length": 36,
+      "num_double_bonds": 2,
+      "mw_g_mol": 744,
+      "lipid_tm_c": -16,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "LPC": {
+      "headgroup": "PC",
+      "total_carbon_length": 16,
+      "num_double_bonds": 0,
+      "mw_g_mol": 495.6,
+      "lipid_tm_c": 0,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "neutral_lipid_name": {
+      "headgroup": "headgroup",
+      "total_carbon_length": "total_carbon_length",
+      "num_double_bonds": "num_double_bonds",
+      "mw_g_mol": "mw_g_mol",
+      "lipid_tm_c": "lipid_tm_c",
+      "net_charge": "net_charge",
+      "lipid_source": "lipid_source"
+    },
+    "cholesteryl_oleate": {
+      "headgroup": "Sterol-Ester",
+      "total_carbon_length": 18,
+      "num_double_bonds": 1,
+      "mw_g_mol": 651.1,
+      "lipid_tm_c": 51,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "cholesteryl_linoleate": {
+      "headgroup": "Sterol-Ester",
+      "total_carbon_length": 18,
+      "num_double_bonds": 2,
+      "mw_g_mol": 649.1,
+      "lipid_tm_c": 42,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    },
+    "glycerol_trioleate": {
+      "headgroup": "Glycerol-Ester",
+      "total_carbon_length": 54,
+      "num_double_bonds": 3,
+      "mw_g_mol": 885.4,
+      "lipid_tm_c": -4,
+      "net_charge": 0,
+      "lipid_source": "synthetic"
+    }
+  },
+  "neutral_lipid": {
+    "cholesterol": {
+      "headgroup": "Sterol",
+      "total_carbon_length": 27,
+      "num_double_bonds": 1,
+      "mw_g_mol": 386.65,
+      "net_charge": 0
+    },
+    "cholesteryl_oleate": {
+      "headgroup": "Sterol-Ester",
+      "total_carbon_length": 18,
+      "num_double_bonds": 1,
+      "mw_g_mol": 651.1,
+      "lipid_tm_c": 51,
+      "net_charge": 0
+    },
+    "cholesteryl_linoleate": {
+      "headgroup": "Sterol-Ester",
+      "total_carbon_length": 18,
+      "num_double_bonds": 2,
+      "mw_g_mol": 649.1,
+      "lipid_tm_c": 42,
+      "net_charge": 0
+    },
+    "glycerol_trioleate": {
+      "headgroup": "Glycerol-Ester",
+      "total_carbon_length": 54,
+      "num_double_bonds": 3,
+      "mw_g_mol": 885.4,
+      "lipid_tm_c": -4,
+      "net_charge": 0
+    }
+  },
+  "helper_lipid": {
+    "DSPE_PEG2k": {
+      "anchor_type": "phospholipid",
+      "mw_g_mol": 2800,
+      "peg_mw_da": 2000,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "octadecylamine": {
+      "anchor_type": "single_chain",
+      "mw_g_mol": 269.5,
+      "peg_mw_da": 0,
+      "net_charge": 1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "DSPE_PEG5k": {
+      "anchor_type": "phospholipid",
+      "mw_g_mol": 5800,
+      "peg_mw_da": 5000,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "TPGS_beta_CD": {
+      "anchor_type": "vitamin_e",
+      "peg_mw_da": 1000,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "monocholesterylsuccinate": {
+      "anchor_type": "cholesterol",
+      "mw_g_mol": 486.7,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 1,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "PEG_2k_Fc_TPGS_beta_CD": {
+      "anchor_type": "hybrid_complex",
+      "mw_g_mol": 4834,
+      "peg_mw_da": 2000,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "PDP_PE": {
+      "anchor_type": "phospholipid",
+      "mw_g_mol": 900,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 1
+    },
+    "DOPE_PDP": {
+      "anchor_type": "phospholipid",
+      "mw_g_mol": 925,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 1
+    },
+    "DSPE_DFO": {
+      "anchor_type": "phospholipid",
+      "mw_g_mol": 1300,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    },
+    "Gd_DTPA_DSA": {
+      "anchor_type": "dialkyl_amide",
+      "mw_g_mol": 1047,
+      "peg_mw_da": 0,
+      "net_charge": -2,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    },
+    "TPGS": {
+      "anchor_type": "vitamin_e",
+      "mw_g_mol": 1513,
+      "peg_mw_da": 1000,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "GM1": {
+      "anchor_type": "sphingolipid",
+      "mw_g_mol": 1545,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "palmitic_acid": {
+      "anchor_type": "single_chain",
+      "mw_g_mol": 256.42,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "Gd_DTPA_cholesterol": {
+      "anchor_type": "cholesterol",
+      "mw_g_mol": 934,
+      "peg_mw_da": 0,
+      "net_charge": -2,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    },
+    "Gd_DTPA_(cholesterol)2": {
+      "anchor_type": "cholesterol",
+      "mw_g_mol": 1320,
+      "peg_mw_da": 0,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    },
+    "cholesterol_SS": {
+      "anchor_type": "cholesterol",
+      "mw_g_mol": 550,
+      "peg_mw_da": 0,
+      "net_charge": 0,
+      "is_responsive": 1,
+      "is_imaging": 0,
+      "is_reactive": 1
+    },
+    "linoleic_acid": {
+      "anchor_type": "single_chain",
+      "mw_g_mol": 280.4,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "arachidonic_acid": {
+      "anchor_type": "single_chain",
+      "mw_g_mol": 304.5,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "DSPE_TK_mPEG2k": {
+      "anchor_type": "phospholipid",
+      "mw_g_mol": 2800,
+      "peg_mw_da": 2000,
+      "net_charge": -1,
+      "is_responsive": 1,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "C16": {
+      "anchor_type": "single_chain",
+      "mw_g_mol": 226.44,
+      "peg_mw_da": 0,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "stearyl": {
+      "anchor_type": "single_chain",
+      "mw_g_mol": 254.5,
+      "peg_mw_da": 0,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "DOTA_cholesterol": {
+      "anchor_type": "cholesterol",
+      "mw_g_mol": 770,
+      "peg_mw_da": 0,
+      "net_charge": -1,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    },
+    "DC_cholesterol": {
+      "anchor_type": "cholesterol",
+      "mw_g_mol": 500.8,
+      "peg_mw_da": 0,
+      "net_charge": 1,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "PVA": {
+      "mw_g_mol": 30000,
+      "peg_mw_da": 0,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "GM3": {
+      "mw_g_mol": 1263.6,
+      "peg_mw_da": 0,
+      "net_charge": 0,
+      "is_responsive": 0,
+      "is_imaging": 0,
+      "is_reactive": 0
+    },
+    "Gd_DTPA_cholesterol_2": {
+      "anchor_type": "cholesterol",
+      "peg_mw_da": 0,
+      "net_charge": -2,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    },
+    "Gd_DTPA_DMPE": {
+      "anchor_type": "phospholipid",
+      "peg_mw_da": 0,
+      "net_charge": -2,
+      "is_responsive": 0,
+      "is_imaging": 1,
+      "is_reactive": 0
+    }
+  },
+  "surface_ligand": {
+    "VHPK": {
+      "ligand_class": "peptide",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 465
+    },
+    "RGD": {
+      "ligand_class": "peptide",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 346.3
+    },
+    "TPP": {
+      "ligand_class": "small_molecule",
+      "target_type": "organelle",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 263.3
+    },
+    "tLyp": {
+      "ligand_class": "peptide",
+      "target_type": "cell_penetrating",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 1020
+    },
+    "dextran_sulfate": {
+      "ligand_class": "carbohydrate",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 10000
+    },
+    "mannose": {
+      "ligand_class": "carbohydrate",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 180.2
+    },
+    "HYNIC": {
+      "ligand_class": "probe",
+      "target_type": "imaging",
+      "is_targeting": 0,
+      "is_cationic": 0,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 200.2
+    },
+    "lactose": {
+      "ligand_class": "carbohydrate",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 342.3
+    },
+    "iRGD": {
+      "ligand_class": "peptide",
+      "target_type": "cell_penetrating",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 950
+    },
+    "TRITC": {
+      "ligand_class": "probe",
+      "target_type": "imaging",
+      "is_targeting": 0,
+      "is_cationic": 0,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 444.5
+    },
+    "folic_acid": {
+      "ligand_class": "small_molecule",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 0,
+      "approx_mw_da": 441.4
+    },
+    "TAT": {
+      "ligand_class": "peptide",
+      "target_type": "cell_penetrating",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 1560
+    },
+    "anti_CD20_scFv": {
+      "ligand_class": "antibody",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 25000
+    },
+    "R6H4": {
+      "ligand_class": "peptide",
+      "target_type": "cell_penetrating",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 1500
+    },
+    "OT1": {
+      "ligand_class": "peptide",
+      "target_type": "antigen",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 963
+    },
+    "MG7": {
+      "ligand_class": "antibody",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 0,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 150000
+    },
+    "aRDP": {
+      "ligand_class": "peptide",
+      "target_type": "receptor",
+      "is_targeting": 1,
+      "is_cationic": 1,
+      "is_peptide_protein": 1,
+      "approx_mw_da": 5950
+    }
+  },
+  "apo": {
+    "apoA_I": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 28300,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.27,
+      "net_charge_ph7_4": -11,
+      "gravy_index": -0.38,
+      "aliphatic_index": 82,
+      "instability_index": 45
+    },
+    "apoA_II": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 17400,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.05,
+      "net_charge_ph7_4": -6,
+      "gravy_index": -0.25,
+      "aliphatic_index": 75,
+      "instability_index": 55
+    },
+    "apoE": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 34000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.5,
+      "net_charge_ph7_4": -5,
+      "gravy_index": -0.35,
+      "aliphatic_index": 80,
+      "instability_index": 50
+    },
+    "apoE3": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 34000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.5,
+      "net_charge_ph7_4": -5,
+      "gravy_index": -0.35,
+      "aliphatic_index": 80,
+      "instability_index": 50
+    },
+    "apoC_I": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 6600,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 6.6,
+      "net_charge_ph7_4": -1,
+      "gravy_index": -0.1,
+      "aliphatic_index": 90,
+      "instability_index": 40
+    },
+    "apoJ": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 80000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.8,
+      "net_charge_ph7_4": -15,
+      "gravy_index": -0.45,
+      "aliphatic_index": 70,
+      "instability_index": 48
+    },
+    "apoLp_III": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 18000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 6.2,
+      "net_charge_ph7_4": -2,
+      "gravy_index": -0.3,
+      "aliphatic_index": 85,
+      "instability_index": 35
+    },
+    "MSP1D1": {
+      "structural_class": "msp",
+      "approx_mw_da": 24600,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.5,
+      "net_charge_ph7_4": -8,
+      "gravy_index": -0.4,
+      "aliphatic_index": 80,
+      "instability_index": 40
+    },
+    "c_apoA_I": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 28500,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.2,
+      "net_charge_ph7_4": -12,
+      "gravy_index": -0.15,
+      "aliphatic_index": 88,
+      "instability_index": 45
+    },
+    "apoE3_NT": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 22000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.3,
+      "net_charge_ph7_4": -3,
+      "gravy_index": -0.2,
+      "aliphatic_index": 85,
+      "instability_index": 38
+    },
+    "apoE422K": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 34000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.7,
+      "net_charge_ph7_4": -4,
+      "gravy_index": -0.35,
+      "aliphatic_index": 80,
+      "instability_index": 50
+    },
+    "V156K_apoA_I": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 28300,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.35,
+      "net_charge_ph7_4": -10,
+      "gravy_index": -0.39,
+      "aliphatic_index": 82,
+      "instability_index": 45
+    },
+    "4F_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2300,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.2,
+      "net_charge_ph7_4": -1,
+      "gravy_index": -0.2,
+      "aliphatic_index": 70,
+      "instability_index": 25
+    },
+    "D4F_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2300,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.2,
+      "net_charge_ph7_4": -1,
+      "gravy_index": -0.2,
+      "aliphatic_index": 70,
+      "instability_index": 25
+    },
+    "R4F_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2400,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 9,
+      "net_charge_ph7_4": 2,
+      "gravy_index": -0.3,
+      "aliphatic_index": 70,
+      "instability_index": 25
+    },
+    "4F_dimer": {
+      "structural_class": "peptide",
+      "approx_mw_da": 4600,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 1,
+      "pi_theoretical": 5.2,
+      "net_charge_ph7_4": -2,
+      "gravy_index": -0.2,
+      "aliphatic_index": 70,
+      "instability_index": 30
+    },
+    "18A_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2200,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.5,
+      "net_charge_ph7_4": -1,
+      "gravy_index": -0.25,
+      "aliphatic_index": 80,
+      "instability_index": 28
+    },
+    "21A_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2500,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.4,
+      "net_charge_ph7_4": -1,
+      "gravy_index": -0.22,
+      "aliphatic_index": 82,
+      "instability_index": 29
+    },
+    "22A_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2600,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 4.5,
+      "net_charge_ph7_4": -3,
+      "gravy_index": 0.1,
+      "aliphatic_index": 110,
+      "instability_index": 30
+    },
+    "ESP24218": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2600,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 4.5,
+      "net_charge_ph7_4": -3,
+      "gravy_index": 0.1,
+      "aliphatic_index": 110,
+      "instability_index": 30
+    },
+    "5A_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 4200,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5,
+      "net_charge_ph7_4": -2,
+      "gravy_index": -0.2,
+      "aliphatic_index": 85,
+      "instability_index": 35
+    },
+    "37pA_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 4200,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5,
+      "net_charge_ph7_4": -2,
+      "gravy_index": -0.2,
+      "aliphatic_index": 85,
+      "instability_index": 35
+    },
+    "apoA_I_mimetic": {
+      "structural_class": "peptide",
+      "approx_mw_da": 2500,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.2,
+      "net_charge_ph7_4": -1,
+      "gravy_index": -0.2,
+      "aliphatic_index": 75,
+      "instability_index": 30
+    },
+    "SMA_polymer": {
+      "structural_class": "polymer",
+      "approx_mw_da": 10000,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0
+    },
+    "RLA_peptide": {
+      "structural_class": "peptide",
+      "approx_mw_da": 5390.3,
+      "is_mimetic_peptide": 1,
+      "is_mutant_or_modified": 0
+    },
+    "BSA": {
+      "structural_class": "full_protein",
+      "approx_mw_da": 66500,
+      "is_mimetic_peptide": 0,
+      "is_mutant_or_modified": 0,
+      "pi_theoretical": 5.6,
+      "net_charge_ph7_4": -15,
+      "gravy_index": -0.4,
+      "aliphatic_index": 78,
+      "instability_index": 42
+    }
+  },
+  "cargo": {
+    "α_mangostin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.5,
+      "mw_g_mol": 410.5
+    },
+    "rapamycin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.3,
+      "mw_g_mol": 914.2
+    },
+    "withalongolide_A_triacetate": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4,
+      "mw_g_mol": 612.7
+    },
+    "everolimus": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4,
+      "mw_g_mol": 958.2
+    },
+    "10_hydroxycamptothecin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2,
+      "mw_g_mol": 364.4
+    },
+    "polymyxin_B": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": -1.5,
+      "mw_g_mol": 1203.5
+    },
+    "amphotericin_B": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 1,
+      "mw_g_mol": 924.1
+    },
+    "GANT61": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.5,
+      "mw_g_mol": 429.6
+    },
+    "tanshinone_IIA": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.5,
+      "mw_g_mol": 294.3
+    },
+    "paclitaxel": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.5,
+      "mw_g_mol": 853.9
+    },
+    "docetaxel": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.2,
+      "mw_g_mol": 807.9
+    },
+    "aclarubicin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3,
+      "mw_g_mol": 811.9
+    },
+    "valrubicin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.5,
+      "mw_g_mol": 723.6
+    },
+    "doxorubicin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 1.3,
+      "mw_g_mol": 543.5
+    },
+    "lovastatin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.3,
+      "mw_g_mol": 404.5
+    },
+    "fluvastatin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.2,
+      "mw_g_mol": 411.5
+    },
+    "rosuvastatin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 0.1,
+      "mw_g_mol": 481.5
+    },
+    "pitavastatin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.3,
+      "mw_g_mol": 421.5
+    },
+    "atorvastatin_calcium": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.1,
+      "mw_g_mol": 1155.3
+    },
+    "simvastatin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.5,
+      "mw_g_mol": 418.6
+    },
+    "curcumin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.2,
+      "mw_g_mol": 368.4
+    },
+    "celastrol": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.8,
+      "mw_g_mol": 450.6
+    },
+    "resveratrol": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.1,
+      "mw_g_mol": 228.24
+    },
+    "alpha_Hederin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3,
+      "mw_g_mol": 751
+    },
+    "garcinia_glycosides": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": -0.5,
+      "mw_g_mol": 392.4
+    },
+    "gambogic_acid": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 5,
+      "mw_g_mol": 628.7
+    },
+    "triptolide": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 1,
+      "mw_g_mol": 360.4
+    },
+    "lapatinib": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.5,
+      "mw_g_mol": 581.1
+    },
+    "bosutinib": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4,
+      "mw_g_mol": 530.4
+    },
+    "nintedanib": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3,
+      "mw_g_mol": 539.6
+    },
+    "Cabozantinib": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4,
+      "mw_g_mol": 501.5
+    },
+    "sorafenib": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.8,
+      "mw_g_mol": 464.8
+    },
+    "DMXAA": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2.5,
+      "mw_g_mol": 282.29
+    },
+    "imiquimod": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2.6,
+      "mw_g_mol": 240.3
+    },
+    "nosiheptide": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2,
+      "mw_g_mol": 1222.4
+    },
+    "HZ08": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 6.5,
+      "mw_g_mol": 522.7
+    },
+    "sildenafil": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 1.9,
+      "mw_g_mol": 474.6
+    },
+    "oxaliplatin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": -1.5,
+      "mw_g_mol": 397.29
+    },
+    "lomustine": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2.8,
+      "mw_g_mol": 233.69
+    },
+    "T0901317": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 5,
+      "mw_g_mol": 481.3
+    },
+    "ML355": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4,
+      "mw_g_mol": 375.4
+    },
+    "rosiglitazone": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2.4,
+      "mw_g_mol": 357.4
+    },
+    "PSB_603": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.8,
+      "mw_g_mol": 529
+    },
+    "all_trans_retinoic_acid": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.8,
+      "mw_g_mol": 300.4
+    },
+    "fenretinide": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 5.5,
+      "mw_g_mol": 391.5
+    },
+    "CoQ10": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 10,
+      "mw_g_mol": 863.3
+    },
+    "cannabidiol_monophosphate": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3,
+      "mw_g_mol": 394.3
+    },
+    "prednisolone_disodium_phosphate": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": -1.2,
+      "mw_g_mol": 484.4
+    },
+    "gemcitabine_monophosphate": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": -2,
+      "mw_g_mol": 343.18
+    },
+    "evodiamine": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 3.1,
+      "mw_g_mol": 303.4
+    },
+    "DiR": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 12,
+      "mw_g_mol": 1013.4
+    },
+    "DiO": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 10,
+      "mw_g_mol": 881.7
+    },
+    "ICG": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 1.5,
+      "mw_g_mol": 775
+    },
+    "IR780": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.5,
+      "mw_g_mol": 667.1
+    },
+    "coumarin_6": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 5.5,
+      "mw_g_mol": 350.4
+    },
+    "DiR_BOA": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 15,
+      "mw_g_mol": 1250
+    },
+    "Fluo_BOA": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 9,
+      "mw_g_mol": 860
+    },
+    "DiI": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 11.5,
+      "mw_g_mol": 933.9
+    },
+    "dilauryl_fluorescein": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 8.5,
+      "mw_g_mol": 668.9
+    },
+    "Rhodamine_B": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2,
+      "mw_g_mol": 479
+    },
+    "Rhodamine_6G": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 2.8,
+      "mw_g_mol": 479
+    },
+    "Rhodamine_123": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 1.5,
+      "mw_g_mol": 380.8
+    },
+    "methylene_blue": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 0.9,
+      "mw_g_mol": 319.9
+    },
+    "Chol_siRNA_bcl_2": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 14000,
+      "cargo_active_category": "nucleic_acid"
+    },
+    "chol_siRNA_SALL4": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 14000,
+      "cargo_active_category": "nucleic_acid"
+    },
+    "siRNA_cholesterol": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 14000,
+      "cargo_active_category": "nucleic_acid"
+    },
+    "chol_siRNA_Pokemon": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 14000,
+      "cargo_active_category": "nucleic_acid"
+    },
+    "cholesterol-DNA": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 10000,
+      "cargo_active_category": "nucleic_acid"
+    },
+    "CpG_cholesterol": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 8000,
+      "cargo_active_category": "immune_adjuvant"
+    },
+    "BChl_lipid": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1200,
+      "cargo_active_category": "photosensitizer"
+    },
+    "porphyrin_lipid": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1100,
+      "cargo_active_category": "photosensitizer"
+    },
+    "Pyro_lipid": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1100,
+      "cargo_active_category": "photosensitizer"
+    },
+    "Pyro_oleylamide": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 800,
+      "cargo_active_category": "photosensitizer"
+    },
+    "BChl_oleylamide": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 850,
+      "cargo_active_category": "photosensitizer"
+    },
+    "bacteriochlorin_e6_bisoleate": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1200,
+      "cargo_active_category": "photosensitizer"
+    },
+    "pyropheophorbide-a": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 534,
+      "cargo_active_category": "photosensitizer"
+    },
+    "sphingomyelin-derived pyropheophorbide-a": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1300,
+      "cargo_active_category": "photosensitizer"
+    },
+    "apoA_I_DM1": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 29000,
+      "cargo_active_category": "chemotherapy"
+    },
+    "C2_Pt(IV)_C12": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 650,
+      "cargo_active_category": "chemotherapy"
+    },
+    "gemcitabine_phytanyl_prodrug": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 540,
+      "cargo_active_category": "chemotherapy"
+    },
+    "sphingomyelin-derived camptothecin": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1100,
+      "cargo_active_category": "chemotherapy"
+    },
+    "[3H]PMEA-LO": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 600,
+      "cargo_active_category": "chemotherapy"
+    },
+    "monophosphoryl_lipid A": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1763,
+      "cargo_active_category": "immune_adjuvant"
+    },
+    "PL4": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1000,
+      "cargo_active_category": "chemotherapy"
+    },
+    "DNA_PL4": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 15000,
+      "cargo_active_category": "nucleic_acid"
+    },
+    "P2fA2": {
+      "cargo_class": "conjugate_prodrug",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1000,
+      "cargo_active_category": "chemotherapy"
+    },
+    "RLA_peptide": {
+      "cargo_class": "peptide",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 5390.3
+    },
+    "Rhod_PE": {
+      "cargo_class": "conjugate_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1250,
+      "cargo_active_category": "fluorescent_probe"
+    },
+    "DOPE_rhodamine B": {
+      "cargo_class": "conjugate_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1300,
+      "cargo_active_category": "fluorescent_probe"
+    },
+    "Rhod_DMPE": {
+      "cargo_class": "conjugate_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1100,
+      "cargo_active_category": "fluorescent_probe"
+    },
+    "PE_DTPA_Gd": {
+      "cargo_class": "conjugate_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1300,
+      "cargo_active_category": "MRI_contrast"
+    },
+    "Gd_DTPA_DMPE": {
+      "cargo_class": "conjugate_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 1200,
+      "cargo_active_category": "MRI_contrast"
+    },
+    "Gd_DTPA_BSA": {
+      "cargo_class": "conjugate_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 1,
+      "mw_g_mol": 68000,
+      "cargo_active_category": "MRI_contrast"
+    },
+    "PEI600_gene_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 38.1,
+      "cargo_zeta_mv": -12.7,
+      "mw_g_mol": 13300
+    },
+    "PEI1800_gene_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 49,
+      "cargo_zeta_mv": -11.2,
+      "mw_g_mol": 13300
+    },
+    "PEI25K_gene_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 57.3,
+      "cargo_zeta_mv": -8.4,
+      "mw_g_mol": 13300
+    },
+    "siRNA_PEI600_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 30,
+      "mw_g_mol": 13300
+    },
+    "siRNA_PEI1800_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 30,
+      "mw_g_mol": 13300
+    },
+    "siRNA_PEI25K_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 30,
+      "mw_g_mol": 13300
+    },
+    "DCA-PEI/p53 complexes": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 100,
+      "cargo_zeta_mv": 30,
+      "mw_g_mol": 3600000
+    },
+    "PEI_LA_pDNA_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 137.4,
+      "cargo_zeta_mv": 27.95,
+      "mw_g_mol": 3300000
+    },
+    "protamine_gene_complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 29.2,
+      "cargo_zeta_mv": -11.5,
+      "mw_g_mol": 13300
+    },
+    "siRNA_protamine_complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 30,
+      "mw_g_mol": 13300
+    },
+    "NGF_protamine_complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 802.6,
+      "mw_g_mol": 26000
+    },
+    "siRNA_poly-L-lysine_complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 30,
+      "mw_g_mol": 13300
+    },
+    "NGF_poly_D_lysine complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 805.5,
+      "mw_g_mol": 26000
+    },
+    "oligolysine_siRNA_complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 13300
+    },
+    "MiR-204-5p-inh-poly-L-lysine_complex": {
+      "cargo_class": "peptide_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 7000
+    },
+    "DODAB/pDNA_complexes": {
+      "cargo_class": "lipoplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 108.5,
+      "mw_g_mol": 3600000
+    },
+    "siRNA/DOTAP_complex": {
+      "cargo_class": "lipoplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 92.5,
+      "cargo_zeta_mv": 27.83,
+      "mw_g_mol": 13300
+    },
+    "siRNA_complex": {
+      "cargo_class": "polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 122.1,
+      "mw_g_mol": 13300
+    },
+    "R-phycoerythrin_HA_PRTM_complex": {
+      "cargo_class": "protein_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 788.1,
+      "cargo_zeta_mv": 9.15
+    },
+    "NGF_HA_PRTM_complex": {
+      "cargo_class": "protein_polyplex",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 1,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 274.38,
+      "cargo_zeta_mv": 3.4
+    },
+    "Au_NP_5nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 5,
+      "mw_g_mol": 760706
+    },
+    "Au_NP_3nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 3,
+      "mw_g_mol": 164312
+    },
+    "Au_NP_8nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 8,
+      "mw_g_mol": 3115852
+    },
+    "Au_NP_10nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 10,
+      "mw_g_mol": 6085648
+    },
+    "Au_NP_17nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 17,
+      "mw_g_mol": 29898789
+    },
+    "FeO_NP": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 6,
+      "mw_g_mol": 353000
+    },
+    "SPIONs": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0
+    },
+    "QD_NP": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 6,
+      "mw_g_mol": 394000
+    },
+    "Zr": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0
+    },
+    "CeO2_core_30nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 30,
+      "mw_g_mol": 61200000
+    },
+    "CaCO3_core": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0
+    },
+    "CaO2_core": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0
+    },
+    "CaP_core_22.5nm": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 22.5,
+      "mw_g_mol": 11130000
+    },
+    "SSPN_MPN_core": {
+      "cargo_class": "hybrid_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 162.7,
+      "cargo_zeta_mv": -5.8,
+      "mw_g_mol": 2030000000
+    },
+    "PLGA_NP": {
+      "cargo_class": "polymer_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "cargo_size_nm": 97.8,
+      "cargo_zeta_mv": -23.1,
+      "mw_g_mol": 353000000
+    },
+    "CaP_core": {
+      "cargo_class": "inorganic_core",
+      "is_particulate_template": 1,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0
+    },
+    "BSA": {
+      "cargo_class": "protein",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 66500
+    },
+    "EphA2": {
+      "cargo_class": "protein",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 55000
+    },
+    "Ang": {
+      "cargo_class": "protein_peptide",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 14000
+    },
+    "R_phycoerythrin": {
+      "cargo_class": "protein",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 240000
+    },
+    "acetylated_NAPVSIPQ": {
+      "cargo_class": "peptide",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 900
+    },
+    "siRNA": {
+      "cargo_class": "nucleic_acid",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 13300
+    },
+    "HIF_1a_siRNA": {
+      "cargo_class": "nucleic_acid",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 13300
+    },
+    "VEGFR2_RNAi": {
+      "cargo_class": "nucleic_acid",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 13300
+    },
+    "NC_RNAi": {
+      "cargo_class": "nucleic_acid",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 13300
+    },
+    "anti_miRNA21": {
+      "cargo_class": "nucleic_acid",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 7000
+    },
+    "alpha_Mangostin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.5,
+      "mw_g_mol": 410.5
+    },
+    "Rapamycin": {
+      "cargo_class": "small_molecule",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 4.3,
+      "mw_g_mol": 914.2
+    },
+    "coumarin 6": {
+      "cargo_class": "fluorescent_probe",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "logp_approx": 5.5,
+      "mw_g_mol": 350.4
+    },
+    "Acetylated_NAPVSIPQ": {
+      "cargo_class": "peptide",
+      "is_particulate_template": 0,
+      "is_electrostatic_complex": 0,
+      "is_covalent_conjugate": 0,
+      "mw_g_mol": 900
+    }
+  }
+}
