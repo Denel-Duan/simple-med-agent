@@ -1,0 +1,11 @@
+{
+  "low": 50,
+  "high": 75,
+  "shape": "discoidal",
+  "fixed": {"cargo_primary_type": "lovastatin"},
+  "min_papers": 2,
+  "seed": 17,
+  "generations": 8,
+  "population": 24,
+  "limit": 3
+}

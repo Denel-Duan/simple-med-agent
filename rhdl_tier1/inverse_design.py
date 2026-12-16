@@ -69,6 +69,8 @@ class InverseDesigner:
             matrix = np.asarray([[r[k] for k in varying] for r in rows], dtype=float)
             self.families.append({'family_id':entries[0][1], 'base':rows[0], 'variables':varying,
                                   'anchors':matrix, 'reference_ids':[x[1] for x in entries],
+                                  'anchor_reference_ids':[[i for r,i,_ in entries if recipe_key(r,t.fields)==key]
+                                                          for key in unique],
                                   'reference_papers':sorted({x[2] for x in entries}),
                                   'bounds':{k:[float(matrix[:,j].min()), float(matrix[:,j].max())]
                                             for j,k in enumerate(varying)}})
@@ -137,7 +139,10 @@ class InverseDesigner:
         row=dict(f['base'])
         for k, value in zip(f['variables'],weights@f['anchors']):
             # Quantize first; evaluate and export exactly this recipe.
-            row[k]=round(float(value),precision(k))
+            scale=10**precision(k)
+            lo,hi=f['bounds'][k]
+            row[k]=float(np.clip(round(float(value),precision(k)),
+                                np.ceil(lo*scale)/scale,np.floor(hi*scale)/scale))
         return clean_recipe(row,self.tool.numeric), weights
 
     def _predict(self, rows):
@@ -168,6 +173,17 @@ class InverseDesigner:
         if row.get('ph_assembly') is not None and not 0<=row['ph_assembly']<=14: return False
         return all(v is None or not k.startswith('time_') or v>=0 for k,v in row.items())
 
+    @staticmethod
+    def _gate(prediction,q):
+        return (all(q['low']<=prediction[k]<q['high'] for k in
+                    ('predicted_size_nm','catboost_size_nm','extra_trees_size_nm'))
+                and prediction['p_'+q['shape']]>=.8)
+
+    @staticmethod
+    def _vector(row,f):
+        bounds=np.asarray(list(f['bounds'].values()))
+        return (np.asarray([row[k] for k in f['variables']])-bounds[:,0])/(bounds[:,1]-bounds[:,0])
+
     def generate(self, query):
         q=self.validate_query(query)
         families=self._families_for(q)
@@ -196,14 +212,78 @@ class InverseDesigner:
                                    vectorized=True, updating='deferred',tol=0,atol=0)
         ordered=sorted(pool.values(),key=lambda x:(x['loss'],recipe_key(x['recipe'],self.tool.fields)))
         candidates=[]
-        for item in ordered[:q['limit']]:
+        checks=0
+        rejected={'base_model_gate':0,'near_reference':0,'diversity':0,'local_stability':0}
+        for item in ordered:
+            if len(candidates)>=q['limit'] or checks>=100: break
+            f=item['family'];row=item['recipe'];prediction=item['prediction']
+            if not self._gate(prediction,q):
+                rejected['base_model_gate']+=1
+                continue
+            normalized=self._vector(row,f)
+            b=np.asarray(list(f['bounds'].values()))
+            anchors=(f['anchors']-b[:,0])/(b[:,1]-b[:,0])
+            nearest=float(np.linalg.norm(anchors-normalized,axis=1).min())
+            if nearest<.05:
+                rejected['near_reference']+=1
+                continue
+            if any(c['family_id']==f['family_id'] and
+                   np.linalg.norm(self._vector(c['recipe'],f)-normalized)<.1 for c in candidates):
+                rejected['diversity']+=1
+                continue
+            perturbations=[self._recipe(f,.98*item['weights']+.02*np.eye(len(f['anchors']))[i])[0]
+                           for i in range(len(f['anchors']))]
+            local=self._predict(perturbations)
+            evaluations+=len(perturbations);checks+=1
+            passed=sum(self._gate(p,q) and self._constraints_hold(r,q) for r,p in zip(perturbations,local))
+            if passed!=len(perturbations):
+                rejected['local_stability']+=1
+                continue
+            risks=['unmeasured_formulation','heuristic_gates_not_calibrated','protocol_review_required']
+            if len(f['reference_papers'])==1: risks.append('single_paper_support')
             candidates.append({'candidate_id':f'G{len(candidates)+1:04d}', 'recipe':item['recipe'],
                                'prediction':item['prediction'], 'search_loss':item['loss'],
-                               'reference_ids':item['family']['reference_ids'],
-                               'family_id':item['family']['family_id']})
-        return {'schema_version':'inverse-design-v1', 'status':'search_only', 'query':q,
+                               'reference_ids':f['reference_ids'], 'reference_papers':f['reference_papers'],
+                               'family_id':f['family_id'], 'search_bounds':f['bounds'],
+                               'weights':item['weights'].tolist(), 'anchor_reference_ids':f['anchor_reference_ids'],
+                               'nearest_reference_distance':nearest,
+                               'local_check':{'passed':int(passed),'total':len(local),
+                                              'size_min_nm':min(p['predicted_size_nm'] for p in local),
+                                              'size_max_nm':max(p['predicted_size_nm'] for p in local),
+                                              'target_shape_score_min':min(p['p_'+q['shape']] for p in local)},
+                               'missing_input_fields':[k for k,v in row.items() if v is None],
+                               'risk_flags':risks, 'experiment_ready':False})
+        status='computational_candidates' if candidates else 'abstained'
+        reason=None if candidates else ('no_supported_context' if not families else 'no_candidate_passed_within_budget')
+        return {'schema_version':'inverse-design-v1', 'status':status, 'abstention_reason':reason, 'query':q,
                 'model_version':self.tool.manifest['version'], 'eligible_families':len(families),
-                'forward_evaluations':evaluations,'novel_recipes_evaluated':len(pool), 'candidates':candidates}
+                'model_files':self.tool.manifest['files'],
+                'forward_evaluations':evaluations,'novel_recipes_evaluated':len(pool),
+                'local_recipes_checked':checks,'local_check_budget':100,'rejected':rejected,
+                'policy':{'min_shape_score':.8,'size_gate':'both_models_in_half_open_target_interval',
+                          'local_weight_shift':.02,'min_reference_distance':.05,'min_output_distance':.1,
+                          'uncertainty':'not_calibrated','experimental_hit_rate':None},
+                'searched_families':[{k:f[k] for k in ('family_id','reference_ids','reference_papers','bounds')} for f in families],
+                'candidates':candidates}
+
+
+def export_run(result, output):
+    """Write an immutable run directory; missing numeric inputs remain empty in CSV."""
+    output=Path(output)
+    output.mkdir(parents=True,exist_ok=False)
+    (output/'run.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    records=[]
+    for c in result['candidates']:
+        records.append({**c['recipe'],**c['prediction'],
+                        'candidate_id':c['candidate_id'],'family_id':c['family_id'],
+                        'target_low_nm':result['query']['low'],'target_high_nm':result['query']['high'],
+                        'target_shape':result['query']['shape'],'seed':result['query']['seed'],
+                        'model_version':result['model_version'],'measured':False,'experiment_ready':False,
+                        'reference_ids':'|'.join(c['reference_ids']),
+                        'reference_papers':'|'.join(c['reference_papers']),
+                        'risk_flags':'|'.join(c['risk_flags'])})
+    columns=None if records else ['candidate_id','predicted_size_nm','target_shape','experiment_ready']
+    pd.DataFrame(records,columns=columns).to_csv(output/'candidates.csv',index=False,encoding='utf-8-sig')
 
 
 def main():
@@ -219,10 +299,12 @@ def main():
     else:
         if args.query is None: parser.error('--query is required unless --smoke is set.')
         result=InverseDesigner(tool).generate(json.loads(args.query.read_text(encoding='utf-8-sig')))
-    args.output.mkdir(parents=True, exist_ok=False)
-    (args.output/('smoke.json' if args.smoke else 'run.json')).write_text(
-        json.dumps(result, ensure_ascii=False, indent=2,allow_nan=False), encoding='utf-8')
-    print(json.dumps({k:v for k,v in result.items() if k!='candidates'},ensure_ascii=False))
+    if args.smoke:
+        args.output.mkdir(parents=True, exist_ok=False)
+        (args.output/'smoke.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+    else:
+        export_run(result,args.output)
+    print(json.dumps({k:result[k] for k in ('status','eligible_families','forward_evaluations') if k in result},ensure_ascii=False))
 
 
 if __name__ == '__main__':

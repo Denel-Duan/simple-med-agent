@@ -1,0 +1,11 @@
+{
+  "low": 10,
+  "high": 15,
+  "shape": "discoidal",
+  "fixed": {"apo_type": "22A_peptide"},
+  "min_papers": 2,
+  "seed": 17,
+  "generations": 8,
+  "population": 24,
+  "limit": 3
+}

@@ -1,0 +1,2690 @@
+{
+  "stage": "full",
+  "status": "PASS",
+  "space": {
+    "eligible_input_records": 531,
+    "invalid_reference_ids": [],
+    "families": [
+      {
+        "family_id": "F0012",
+        "variables": [
+          "cargo_primary_ratio",
+          "temp_assembly_low_c",
+          "time_assembly_h"
+        ],
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0026",
+        "variables": [
+          "cargo_primary_ratio",
+          "phos_primary_ratio",
+          "phos_secondary_ratio"
+        ],
+        "reference_ids": [
+          "F0026",
+          "F0027",
+          "F0028"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0026"
+          ],
+          [
+            "F0027"
+          ],
+          [
+            "F0028"
+          ]
+        ],
+        "reference_papers": [
+          "006"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.136671514647829,
+            1.42181591522959
+          ],
+          "phos_primary_ratio": [
+            1.91768697448001,
+            7.67074789792005
+          ],
+          "phos_secondary_ratio": [
+            1.71030127614788,
+            6.8412051045915
+          ]
+        }
+      },
+      {
+        "family_id": "F0047",
+        "variables": [
+          "cargo_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0047",
+          "F0048",
+          "F0049"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0047"
+          ],
+          [
+            "F0048"
+          ],
+          [
+            "F0049"
+          ]
+        ],
+        "reference_papers": [
+          "007"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.0711004156639685,
+            1.42200831327937
+          ]
+        }
+      },
+      {
+        "family_id": "F0057",
+        "variables": [
+          "phos_primary_ratio",
+          "phos_secondary_ratio",
+          "temp_assembly_high_c"
+        ],
+        "reference_ids": [
+          "F0057",
+          "F0058",
+          "F0059",
+          "F0060"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0057"
+          ],
+          [
+            "F0058"
+          ],
+          [
+            "F0059"
+          ],
+          [
+            "F0060"
+          ]
+        ],
+        "reference_papers": [
+          "009"
+        ],
+        "bounds": {
+          "phos_primary_ratio": [
+            3.42060255229575,
+            6.49914484936193
+          ],
+          "phos_secondary_ratio": [
+            0.341207349081365,
+            3.41207349081365
+          ],
+          "temp_assembly_high_c": [
+            25.0,
+            37.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0068",
+        "variables": [
+          "phos_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0068",
+          "F0069",
+          "F0070",
+          "F0071"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0068"
+          ],
+          [
+            "F0069"
+          ],
+          [
+            "F0070"
+          ],
+          [
+            "F0071"
+          ]
+        ],
+        "reference_papers": [
+          "011"
+        ],
+        "bounds": {
+          "phos_primary_ratio": [
+            4.73657259899864,
+            14.2239417387346
+          ]
+        }
+      },
+      {
+        "family_id": "F0078",
+        "variables": [
+          "cargo_primary_ratio",
+          "phos_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0078",
+          "F0079",
+          "F0080",
+          "F0081",
+          "F0082",
+          "F0083"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0078"
+          ],
+          [
+            "F0079"
+          ],
+          [
+            "F0080"
+          ],
+          [
+            "F0081"
+          ],
+          [
+            "F0082"
+          ],
+          [
+            "F0083"
+          ]
+        ],
+        "reference_papers": [
+          "013"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.144072447859495,
+            0.437980241492865
+          ],
+          "phos_primary_ratio": [
+            5.97405553026855,
+            11.9481110605371
+          ]
+        }
+      },
+      {
+        "family_id": "F0088",
+        "variables": [
+          "helper_lipid_primary_ratio",
+          "phos_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0088",
+          "F0089",
+          "F0090"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0088"
+          ],
+          [
+            "F0089"
+          ],
+          [
+            "F0090"
+          ]
+        ],
+        "reference_papers": [
+          "015"
+        ],
+        "bounds": {
+          "helper_lipid_primary_ratio": [
+            0.17875,
+            0.715
+          ],
+          "phos_primary_ratio": [
+            6.435,
+            6.97125
+          ]
+        }
+      },
+      {
+        "family_id": "F0141",
+        "variables": [
+          "phos_primary_ratio",
+          "phos_secondary_ratio"
+        ],
+        "reference_ids": [
+          "F0141",
+          "F0142",
+          "F0143",
+          "F0144",
+          "F0145"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0141"
+          ],
+          [
+            "F0142"
+          ],
+          [
+            "F0143"
+          ],
+          [
+            "F0144"
+          ],
+          [
+            "F0145"
+          ]
+        ],
+        "reference_papers": [
+          "033"
+        ],
+        "bounds": {
+          "phos_primary_ratio": [
+            0.885558583106267,
+            7.08446866485014
+          ],
+          "phos_secondary_ratio": [
+            0.855150638073938,
+            6.8412051045915
+          ]
+        }
+      },
+      {
+        "family_id": "F0188",
+        "variables": [
+          "cargo_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0188",
+          "F0189",
+          "F0190"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0188"
+          ],
+          [
+            "F0189"
+          ],
+          [
+            "F0190"
+          ]
+        ],
+        "reference_papers": [
+          "050"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            3.08727272727273,
+            15.4363636363636
+          ]
+        }
+      },
+      {
+        "family_id": "F0213",
+        "variables": [
+          "helper_lipid_primary_ratio",
+          "phos_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0213",
+          "F0220",
+          "F0222",
+          "F0223"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0213",
+            "F0220"
+          ],
+          [
+            "F0222"
+          ],
+          [
+            "F0223"
+          ]
+        ],
+        "reference_papers": [
+          "059",
+          "063",
+          "066",
+          "067"
+        ],
+        "bounds": {
+          "helper_lipid_primary_ratio": [
+            20.0,
+            50.0
+          ],
+          "phos_primary_ratio": [
+            20.0,
+            50.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0231",
+        "variables": [
+          "chol_ratio",
+          "temp_assembly_high_c",
+          "temp_assembly_low_c"
+        ],
+        "reference_ids": [
+          "F0231",
+          "F0232",
+          "F0233",
+          "F0234"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0231"
+          ],
+          [
+            "F0232"
+          ],
+          [
+            "F0233"
+          ],
+          [
+            "F0234"
+          ]
+        ],
+        "reference_papers": [
+          "071"
+        ],
+        "bounds": {
+          "chol_ratio": [
+            21.0,
+            84.0
+          ],
+          "temp_assembly_high_c": [
+            22.0,
+            28.0
+          ],
+          "temp_assembly_low_c": [
+            22.0,
+            28.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0299",
+        "variables": [
+          "helper_lipid_primary_ratio",
+          "surface_ligand_ratio"
+        ],
+        "reference_ids": [
+          "F0299",
+          "F0300",
+          "F0301",
+          "F0302"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0299"
+          ],
+          [
+            "F0300"
+          ],
+          [
+            "F0301"
+          ],
+          [
+            "F0302"
+          ]
+        ],
+        "reference_papers": [
+          "105"
+        ],
+        "bounds": {
+          "helper_lipid_primary_ratio": [
+            0.5,
+            4.0
+          ],
+          "surface_ligand_ratio": [
+            0.5,
+            4.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0317",
+        "variables": [
+          "cargo_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0317",
+          "F0319",
+          "F0321"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0317"
+          ],
+          [
+            "F0319"
+          ],
+          [
+            "F0321"
+          ]
+        ],
+        "reference_papers": [
+          "113"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            5.24721878862794,
+            10.4944375772559
+          ]
+        }
+      },
+      {
+        "family_id": "F0323",
+        "variables": [
+          "cargo_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0323",
+          "F0325",
+          "F0327"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0323"
+          ],
+          [
+            "F0325"
+          ],
+          [
+            "F0327"
+          ]
+        ],
+        "reference_papers": [
+          "114"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            11.660486196951,
+            34.9814585908529
+          ]
+        }
+      },
+      {
+        "family_id": "F0346",
+        "variables": [
+          "phos_primary_ratio",
+          "phos_secondary_ratio"
+        ],
+        "reference_ids": [
+          "F0346",
+          "F0347",
+          "F0348",
+          "F0349",
+          "F0350"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0346"
+          ],
+          [
+            "F0347"
+          ],
+          [
+            "F0348"
+          ],
+          [
+            "F0349"
+          ],
+          [
+            "F0350"
+          ]
+        ],
+        "reference_papers": [
+          "125"
+        ],
+        "bounds": {
+          "phos_primary_ratio": [
+            108.97458898639,
+            196.154260175502
+          ],
+          "phos_secondary_ratio": [
+            21.4500214500215,
+            107.250107250107
+          ]
+        }
+      },
+      {
+        "family_id": "F0370",
+        "variables": [
+          "cargo_primary_ratio",
+          "chol_ratio",
+          "helper_lipid_primary_ratio",
+          "phos_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0370",
+          "F0372",
+          "F0374",
+          "F0589",
+          "F0590",
+          "F0591"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0370"
+          ],
+          [
+            "F0372"
+          ],
+          [
+            "F0374"
+          ],
+          [
+            "F0589"
+          ],
+          [
+            "F0590"
+          ],
+          [
+            "F0591"
+          ]
+        ],
+        "reference_papers": [
+          "131",
+          "207"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            29.1512154923774,
+            58.2791100123609
+          ],
+          "chol_ratio": [
+            60.9940083624294,
+            122.012414328204
+          ],
+          "helper_lipid_primary_ratio": [
+            21.1049534756431,
+            123.609195402299
+          ],
+          "phos_primary_ratio": [
+            311.084729367278,
+            622.293892626303
+          ]
+        }
+      },
+      {
+        "family_id": "F0381",
+        "variables": [
+          "surface_ligand_ratio"
+        ],
+        "reference_ids": [
+          "F0381",
+          "F0382",
+          "F0383"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0381"
+          ],
+          [
+            "F0382"
+          ],
+          [
+            "F0383"
+          ]
+        ],
+        "reference_papers": [
+          "136"
+        ],
+        "bounds": {
+          "surface_ligand_ratio": [
+            0.254237288135593,
+            1.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0384",
+        "variables": [
+          "helper_lipid_primary_ratio",
+          "phos_primary_ratio",
+          "surface_ligand_ratio"
+        ],
+        "reference_ids": [
+          "F0384",
+          "F0385",
+          "F0386"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0384"
+          ],
+          [
+            "F0385"
+          ],
+          [
+            "F0386"
+          ]
+        ],
+        "reference_papers": [
+          "136"
+        ],
+        "bounds": {
+          "helper_lipid_primary_ratio": [
+            0.254237288135593,
+            1.0
+          ],
+          "phos_primary_ratio": [
+            5.35593220338983,
+            6.10169491525424
+          ],
+          "surface_ligand_ratio": [
+            0.254237288135593,
+            1.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0432",
+        "variables": [
+          "surface_ligand_ratio"
+        ],
+        "reference_ids": [
+          "F0432",
+          "F0433",
+          "F0434"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0432"
+          ],
+          [
+            "F0433"
+          ],
+          [
+            "F0434"
+          ]
+        ],
+        "reference_papers": [
+          "153"
+        ],
+        "bounds": {
+          "surface_ligand_ratio": [
+            0.636670416197975,
+            6.36670416197975
+          ]
+        }
+      },
+      {
+        "family_id": "F0435",
+        "variables": [
+          "surface_ligand_ratio"
+        ],
+        "reference_ids": [
+          "F0435",
+          "F0436",
+          "F0437"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0435"
+          ],
+          [
+            "F0436"
+          ],
+          [
+            "F0437"
+          ]
+        ],
+        "reference_papers": [
+          "153"
+        ],
+        "bounds": {
+          "surface_ligand_ratio": [
+            0.636670416197975,
+            6.36670416197975
+          ]
+        }
+      },
+      {
+        "family_id": "F0477",
+        "variables": [
+          "helper_lipid_primary_ratio",
+          "phos_primary_ratio",
+          "temp_assembly_high_c",
+          "temp_assembly_low_c"
+        ],
+        "reference_ids": [
+          "F0477",
+          "F0478",
+          "F0479",
+          "F0480",
+          "F0481",
+          "F0482",
+          "F0483"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0477"
+          ],
+          [
+            "F0478"
+          ],
+          [
+            "F0479"
+          ],
+          [
+            "F0480"
+          ],
+          [
+            "F0481"
+          ],
+          [
+            "F0482"
+          ],
+          [
+            "F0483"
+          ]
+        ],
+        "reference_papers": [
+          "173"
+        ],
+        "bounds": {
+          "helper_lipid_primary_ratio": [
+            10.2442215854823,
+            30.732664756447
+          ],
+          "phos_primary_ratio": [
+            47.4241038501254,
+            79.0680041304027
+          ],
+          "temp_assembly_high_c": [
+            25.0,
+            37.0
+          ],
+          "temp_assembly_low_c": [
+            25.0,
+            37.0
+          ]
+        }
+      },
+      {
+        "family_id": "F0501",
+        "variables": [
+          "chol_ratio",
+          "helper_lipid_primary_ratio",
+          "ph_assembly",
+          "phos_secondary_ratio"
+        ],
+        "reference_ids": [
+          "F0501",
+          "F0502",
+          "F0503",
+          "F0504",
+          "F0507",
+          "F0508",
+          "F0509",
+          "F0510"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0501"
+          ],
+          [
+            "F0502"
+          ],
+          [
+            "F0503"
+          ],
+          [
+            "F0504"
+          ],
+          [
+            "F0507"
+          ],
+          [
+            "F0508"
+          ],
+          [
+            "F0509"
+          ],
+          [
+            "F0510"
+          ]
+        ],
+        "reference_papers": [
+          "180"
+        ],
+        "bounds": {
+          "chol_ratio": [
+            0.0,
+            6.25
+          ],
+          "helper_lipid_primary_ratio": [
+            6.25,
+            12.5
+          ],
+          "ph_assembly": [
+            5.5,
+            7.4
+          ],
+          "phos_secondary_ratio": [
+            12.5,
+            18.75
+          ]
+        }
+      },
+      {
+        "family_id": "F0532",
+        "variables": [
+          "helper_lipid_primary_ratio",
+          "phos_primary_ratio"
+        ],
+        "reference_ids": [
+          "F0532",
+          "F0533",
+          "F0534",
+          "F0535"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0532"
+          ],
+          [
+            "F0533"
+          ],
+          [
+            "F0534"
+          ],
+          [
+            "F0535"
+          ]
+        ],
+        "reference_papers": [
+          "191"
+        ],
+        "bounds": {
+          "helper_lipid_primary_ratio": [
+            0.464285714285714,
+            1.85714285714286
+          ],
+          "phos_primary_ratio": [
+            30.6829915916802,
+            36.4360525151202
+          ]
+        }
+      },
+      {
+        "family_id": "F0601",
+        "variables": [
+          "cargo_primary_ratio",
+          "chol_ratio",
+          "detergent_ratio",
+          "phos_primary_ratio",
+          "time_assembly_h"
+        ],
+        "reference_ids": [
+          "F0601",
+          "F0602",
+          "F0603"
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0601"
+          ],
+          [
+            "F0602"
+          ],
+          [
+            "F0603"
+          ]
+        ],
+        "reference_papers": [
+          "215"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.117633487145682,
+            0.235266974291365
+          ],
+          "chol_ratio": [
+            0.64613991982413,
+            1.29227983964826
+          ],
+          "detergent_ratio": [
+            0.621632605666512,
+            1.24326521133302
+          ],
+          "phos_primary_ratio": [
+            2.82469331222794,
+            5.64938662445588
+          ],
+          "time_assembly_h": [
+            0.5,
+            2.0
+          ]
+        }
+      }
+    ]
+  },
+  "run": {
+    "schema_version": "inverse-design-v1",
+    "status": "computational_candidates",
+    "abstention_reason": null,
+    "query": {
+      "limit": 3,
+      "seed": 17,
+      "generations": 2,
+      "population": 8,
+      "min_papers": 2,
+      "fixed": {
+        "apo_type": "22A_peptide"
+      },
+      "bounds": {},
+      "low": 10,
+      "high": 15,
+      "shape": "discoidal"
+    },
+    "model_version": "rhdl-tier1-20261216",
+    "eligible_families": 1,
+    "model_files": {
+      "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+      "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+      "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+      "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+      "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+      "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+      "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+      "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+      "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+      "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+      "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+    },
+    "forward_evaluations": 33,
+    "novel_recipes_evaluated": 24,
+    "local_recipes_checked": 3,
+    "local_check_budget": 100,
+    "rejected": {
+      "base_model_gate": 0,
+      "near_reference": 0,
+      "diversity": 1,
+      "local_stability": 0
+    },
+    "policy": {
+      "min_shape_score": 0.8,
+      "size_gate": "both_models_in_half_open_target_interval",
+      "local_weight_shift": 0.02,
+      "min_reference_distance": 0.05,
+      "min_output_distance": 0.1,
+      "uncertainty": "not_calibrated",
+      "experimental_hit_rate": null
+    },
+    "searched_families": [
+      {
+        "family_id": "F0012",
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        }
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0001",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.164116,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 23.8,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.617,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.107548181692934,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.90404636338587,
+          "extra_trees_size_nm": 10.311049999999996
+        },
+        "search_loss": 0.5467138466000954,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.21385670863273448,
+          0.019914838953858805,
+          0.7662284524134068
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.33578671726598514,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 11.090492626137376,
+          "size_max_nm": 11.107548181692934,
+          "target_shape_score_min": 0.9455380766999526
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      },
+      {
+        "candidate_id": "G0002",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.184774,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 24.0,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.603,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.069085542403599,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.920343307029427,
+          "extra_trees_size_nm": 10.217827777777773
+        },
+        "search_loss": 0.5653582910445405,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.056824080935137466,
+          0.1483000441182374,
+          0.794875874946625
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.32315429001801327,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 11.06419665351471,
+          "size_max_nm": 11.069085542403599,
+          "target_shape_score_min": 0.9455380766999526
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      },
+      {
+        "candidate_id": "G0003",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.179164,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 23.6,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.641,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.0567105424036,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.920343307029427,
+          "extra_trees_size_nm": 10.193077777777773
+        },
+        "search_loss": 0.5703082910445401,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.1684883525976142,
+          0.11343358508963282,
+          0.7180780623127531
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.41326937801407176,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 11.042849431292488,
+          "size_max_nm": 11.058988320181378,
+          "target_shape_score_min": 0.9455380766999526
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      }
+    ]
+  },
+  "checks": [
+    "novel_54_field_recipes_constraints_provenance_and_local_checks",
+    "same_seed_reproducible_and_no_measured_label_or_recommendation_cache_use",
+    "exported_recipe_fresh_inference_and_frozen_ensemble_formula",
+    "unsupported_material_size_shape_and_infeasible_bounds_abstain_without_relaxing",
+    "requested_numeric_bounds_are_enforced",
+    "changing_target_changes_generated_recipes_and_reapplies_new_interval",
+    "malformed_queries_unknown_keys_and_outcome_constraints_rejected",
+    "half_open_interval_two_model_agreement_and_shape_threshold_logic",
+    "json_csv_roundtrip_missing_preserved_empty_export_and_overwrite_rejected",
+    "all_frozen_model_and_data_asset_bytes_unchanged"
+  ],
+  "alternatives": {
+    "unsupported_material": {
+      "schema_version": "inverse-design-v1",
+      "status": "abstained",
+      "abstention_reason": "no_supported_context",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 2,
+        "population": 8,
+        "min_papers": 2,
+        "fixed": {
+          "apo_type": "not_a_known_material"
+        },
+        "bounds": {},
+        "low": 10,
+        "high": 15,
+        "shape": "discoidal"
+      },
+      "model_version": "rhdl-tier1-20261216",
+      "eligible_families": 0,
+      "model_files": {
+        "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+        "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+        "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+        "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+        "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+        "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+        "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+        "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+        "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+        "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+        "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+      },
+      "forward_evaluations": 0,
+      "novel_recipes_evaluated": 0,
+      "local_recipes_checked": 0,
+      "local_check_budget": 100,
+      "rejected": {
+        "base_model_gate": 0,
+        "near_reference": 0,
+        "diversity": 0,
+        "local_stability": 0
+      },
+      "policy": {
+        "min_shape_score": 0.8,
+        "size_gate": "both_models_in_half_open_target_interval",
+        "local_weight_shift": 0.02,
+        "min_reference_distance": 0.05,
+        "min_output_distance": 0.1,
+        "uncertainty": "not_calibrated",
+        "experimental_hit_rate": null
+      },
+      "searched_families": [],
+      "candidates": []
+    },
+    "unsupported_size": {
+      "schema_version": "inverse-design-v1",
+      "status": "abstained",
+      "abstention_reason": "no_candidate_passed_within_budget",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 2,
+        "population": 8,
+        "min_papers": 2,
+        "fixed": {
+          "apo_type": "22A_peptide"
+        },
+        "bounds": {},
+        "low": 1000,
+        "high": 1100,
+        "shape": "discoidal"
+      },
+      "model_version": "rhdl-tier1-20261216",
+      "eligible_families": 1,
+      "model_files": {
+        "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+        "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+        "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+        "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+        "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+        "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+        "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+        "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+        "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+        "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+        "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+      },
+      "forward_evaluations": 24,
+      "novel_recipes_evaluated": 24,
+      "local_recipes_checked": 0,
+      "local_check_budget": 100,
+      "rejected": {
+        "base_model_gate": 24,
+        "near_reference": 0,
+        "diversity": 0,
+        "local_stability": 0
+      },
+      "policy": {
+        "min_shape_score": 0.8,
+        "size_gate": "both_models_in_half_open_target_interval",
+        "local_weight_shift": 0.02,
+        "min_reference_distance": 0.05,
+        "min_output_distance": 0.1,
+        "uncertainty": "not_calibrated",
+        "experimental_hit_rate": null
+      },
+      "searched_families": [
+        {
+          "family_id": "F0012",
+          "reference_ids": [
+            "F0012",
+            "F0013",
+            "F0514"
+          ],
+          "reference_papers": [
+            "002",
+            "182"
+          ],
+          "bounds": {
+            "cargo_primary_ratio": [
+              0.160911003837109,
+              0.321822007674217
+            ],
+            "temp_assembly_low_c": [
+              20.0,
+              25.0
+            ],
+            "time_assembly_h": [
+              0.5,
+              1.0
+            ]
+          }
+        }
+      ],
+      "candidates": []
+    },
+    "unsupported_shape_in_this_context": {
+      "schema_version": "inverse-design-v1",
+      "status": "abstained",
+      "abstention_reason": "no_candidate_passed_within_budget",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 2,
+        "population": 8,
+        "min_papers": 2,
+        "fixed": {
+          "apo_type": "22A_peptide"
+        },
+        "bounds": {},
+        "low": 10,
+        "high": 15,
+        "shape": "spherical"
+      },
+      "model_version": "rhdl-tier1-20261216",
+      "eligible_families": 1,
+      "model_files": {
+        "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+        "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+        "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+        "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+        "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+        "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+        "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+        "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+        "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+        "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+        "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+      },
+      "forward_evaluations": 24,
+      "novel_recipes_evaluated": 24,
+      "local_recipes_checked": 0,
+      "local_check_budget": 100,
+      "rejected": {
+        "base_model_gate": 24,
+        "near_reference": 0,
+        "diversity": 0,
+        "local_stability": 0
+      },
+      "policy": {
+        "min_shape_score": 0.8,
+        "size_gate": "both_models_in_half_open_target_interval",
+        "local_weight_shift": 0.02,
+        "min_reference_distance": 0.05,
+        "min_output_distance": 0.1,
+        "uncertainty": "not_calibrated",
+        "experimental_hit_rate": null
+      },
+      "searched_families": [
+        {
+          "family_id": "F0012",
+          "reference_ids": [
+            "F0012",
+            "F0013",
+            "F0514"
+          ],
+          "reference_papers": [
+            "002",
+            "182"
+          ],
+          "bounds": {
+            "cargo_primary_ratio": [
+              0.160911003837109,
+              0.321822007674217
+            ],
+            "temp_assembly_low_c": [
+              20.0,
+              25.0
+            ],
+            "time_assembly_h": [
+              0.5,
+              1.0
+            ]
+          }
+        }
+      ],
+      "candidates": []
+    },
+    "infeasible_bounds": {
+      "schema_version": "inverse-design-v1",
+      "status": "abstained",
+      "abstention_reason": "no_supported_context",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 2,
+        "population": 8,
+        "min_papers": 2,
+        "fixed": {
+          "apo_type": "22A_peptide"
+        },
+        "bounds": {
+          "cargo_primary_ratio": [
+            20,
+            30
+          ]
+        },
+        "low": 10,
+        "high": 15,
+        "shape": "discoidal"
+      },
+      "model_version": "rhdl-tier1-20261216",
+      "eligible_families": 0,
+      "model_files": {
+        "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+        "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+        "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+        "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+        "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+        "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+        "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+        "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+        "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+        "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+        "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+      },
+      "forward_evaluations": 0,
+      "novel_recipes_evaluated": 0,
+      "local_recipes_checked": 0,
+      "local_check_budget": 100,
+      "rejected": {
+        "base_model_gate": 0,
+        "near_reference": 0,
+        "diversity": 0,
+        "local_stability": 0
+      },
+      "policy": {
+        "min_shape_score": 0.8,
+        "size_gate": "both_models_in_half_open_target_interval",
+        "local_weight_shift": 0.02,
+        "min_reference_distance": 0.05,
+        "min_output_distance": 0.1,
+        "uncertainty": "not_calibrated",
+        "experimental_hit_rate": null
+      },
+      "searched_families": [],
+      "candidates": []
+    }
+  },
+  "bounded": {
+    "schema_version": "inverse-design-v1",
+    "status": "computational_candidates",
+    "abstention_reason": null,
+    "query": {
+      "limit": 3,
+      "seed": 17,
+      "generations": 2,
+      "population": 8,
+      "min_papers": 2,
+      "fixed": {
+        "apo_type": "22A_peptide"
+      },
+      "bounds": {
+        "cargo_primary_ratio": [
+          0.18,
+          0.3
+        ]
+      },
+      "low": 10,
+      "high": 15,
+      "shape": "discoidal"
+    },
+    "model_version": "rhdl-tier1-20261216",
+    "eligible_families": 1,
+    "model_files": {
+      "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+      "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+      "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+      "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+      "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+      "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+      "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+      "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+      "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+      "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+      "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+    },
+    "forward_evaluations": 36,
+    "novel_recipes_evaluated": 19,
+    "local_recipes_checked": 4,
+    "local_check_budget": 100,
+    "rejected": {
+      "base_model_gate": 0,
+      "near_reference": 0,
+      "diversity": 0,
+      "local_stability": 1
+    },
+    "policy": {
+      "min_shape_score": 0.8,
+      "size_gate": "both_models_in_half_open_target_interval",
+      "local_weight_shift": 0.02,
+      "min_reference_distance": 0.05,
+      "min_output_distance": 0.1,
+      "uncertainty": "not_calibrated",
+      "experimental_hit_rate": null
+    },
+    "searched_families": [
+      {
+        "family_id": "F0012",
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        }
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0001",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.18576,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 23.8,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.618,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.062863320181378,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.920343307029427,
+          "extra_trees_size_nm": 10.20538333333333
+        },
+        "search_loss": 0.5678471799334288,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.08117007744922232,
+          0.15442723124394703,
+          0.7644026913068306
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.3703291563922579,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 11.055974431292489,
+          "size_max_nm": 11.062863320181378,
+          "target_shape_score_min": 0.9455380766999526
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      },
+      {
+        "candidate_id": "G0002",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.183952,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 22.8,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.718,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 10.982193875736932,
+          "p_discoidal": 0.9456289697105557,
+          "p_spherical": 0.04438586308948123,
+          "p_core_shell_structure": 0.009985167199963193,
+          "catboost_size_nm": 11.920343307029427,
+          "extra_trees_size_nm": 10.044044444444438
+        },
+        "search_loss": 0.599933171690001,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.2932609350602765,
+          0.14319067334348173,
+          0.5635483915962418
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.6357669716287331,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 10.979416097959156,
+          "size_max_nm": 10.992088320181377,
+          "target_shape_score_min": 0.9456289697105557
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      },
+      {
+        "candidate_id": "G0003",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.224915,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 22.8,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.719,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 10.98339068370609,
+          "p_discoidal": 0.9456289697105557,
+          "p_spherical": 0.04438586308948123,
+          "p_core_shell_structure": 0.009985167199963193,
+          "catboost_size_nm": 11.94101470074552,
+          "extra_trees_size_nm": 10.025766666666662
+        },
+        "search_loss": 0.6035887272455562,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.040596386415868914,
+          0.39776157813850943,
+          0.5616420354456217
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.7373311277862263,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 10.983362905928313,
+          "size_max_nm": 10.991924017039423,
+          "target_shape_score_min": 0.9456289697105557
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      }
+    ]
+  },
+  "changed_target": {
+    "schema_version": "inverse-design-v1",
+    "status": "computational_candidates",
+    "abstention_reason": null,
+    "query": {
+      "limit": 3,
+      "seed": 17,
+      "generations": 2,
+      "population": 8,
+      "min_papers": 2,
+      "fixed": {
+        "apo_type": "22A_peptide"
+      },
+      "bounds": {},
+      "low": 10,
+      "high": 12,
+      "shape": "discoidal"
+    },
+    "model_version": "rhdl-tier1-20261216",
+    "eligible_families": 1,
+    "model_files": {
+      "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+      "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+      "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+      "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+      "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+      "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+      "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+      "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+      "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+      "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+      "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+    },
+    "forward_evaluations": 33,
+    "novel_recipes_evaluated": 24,
+    "local_recipes_checked": 3,
+    "local_check_budget": 100,
+    "rejected": {
+      "base_model_gate": 0,
+      "near_reference": 0,
+      "diversity": 1,
+      "local_stability": 0
+    },
+    "policy": {
+      "min_shape_score": 0.8,
+      "size_gate": "both_models_in_half_open_target_interval",
+      "local_weight_shift": 0.02,
+      "min_reference_distance": 0.05,
+      "min_output_distance": 0.1,
+      "uncertainty": "not_calibrated",
+      "experimental_hit_rate": null
+    },
+    "searched_families": [
+      {
+        "family_id": "F0012",
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        }
+      }
+    ],
+    "candidates": [
+      {
+        "candidate_id": "G0001",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.165285,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 22.6,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.743,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.00182318169293,
+          "p_discoidal": 0.9456289697105557,
+          "p_spherical": 0.04438586308948123,
+          "p_core_shell_structure": 0.009985167199963193,
+          "catboost_size_nm": 11.90404636338587,
+          "extra_trees_size_nm": 10.099599999999993
+        },
+        "search_loss": 0.5607652422718232,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.4592712020559526,
+          0.027184665775706274,
+          0.513544132168341
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.6836189723730518,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 10.987906515026266,
+          "size_max_nm": 11.00182318169293,
+          "target_shape_score_min": 0.9456289697105557
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      },
+      {
+        "candidate_id": "G0002",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.17176,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 23.0,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.696,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.02169818169293,
+          "p_discoidal": 0.9456289697105557,
+          "p_spherical": 0.04438586308948123,
+          "p_core_shell_structure": 0.009985167199963193,
+          "catboost_size_nm": 11.90404636338587,
+          "extra_trees_size_nm": 10.139349999999991
+        },
+        "search_loss": 0.5607652422718232,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.32556767408049686,
+          0.06742238279895016,
+          0.607009943120553
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.5641008524400773,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 11.01995776462582,
+          "size_max_nm": 11.025803737248488,
+          "target_shape_score_min": 0.9456289697105557
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      },
+      {
+        "candidate_id": "G0003",
+        "recipe": {
+          "phos_primary_type": "eSM",
+          "phos_primary_ratio": 7.39644970414201,
+          "phos_secondary_type": "none",
+          "phos_secondary_ratio": 0.0,
+          "phos_tertiary_type": "none",
+          "phos_tertiary_ratio": 0.0,
+          "phos_count": 1,
+          "chol_ratio": 0.0,
+          "neutral_lipid_primary_type": "none",
+          "neutral_lipid_primary_ratio": 0.0,
+          "neutral_lipid_secondary_type": "none",
+          "neutral_lipid_secondary_ratio": 0.0,
+          "neutral_lipid_count": 0,
+          "helper_lipid_primary_type": "none",
+          "helper_lipid_primary_ratio": 0.0,
+          "helper_lipid_primary_ratio_basis": "none",
+          "helper_lipid_secondary_type": "none",
+          "helper_lipid_secondary_ratio": 0.0,
+          "helper_lipid_count": 0,
+          "surface_ligand_type": "none",
+          "surface_ligand_ratio": 0.0,
+          "ligand_attachment_phase": "none",
+          "apo_type": "22A_peptide",
+          "apo_ratio": 1.0,
+          "cargo_primary_type": "docetaxel",
+          "cargo_primary_ratio": 0.16241,
+          "cargo_primary_ratio_basis": "molar",
+          "cargo_secondary_type": "none",
+          "cargo_secondary_ratio": 0.0,
+          "cargo_secondary_ratio_basis": "none",
+          "cargo_tertiary_type": "none",
+          "cargo_tertiary_ratio": 0.0,
+          "cargo_tertiary_ratio_basis": "none",
+          "cargo_count": 1,
+          "has_particulate_cargo": 0.0,
+          "has_detergent": 0.0,
+          "detergent_ratio": 0.0,
+          "method_lipid_pre": "co_lyophilization",
+          "solvent_primary_type": "acetic_acid",
+          "solvent_primary_pct": 100.0,
+          "solvent_secondary_type": "none",
+          "solvent_secondary_pct": 0.0,
+          "solvent_count": 1.0,
+          "temp_pre_primary_c": null,
+          "temp_pre_dispersion_c": null,
+          "time_pre_h": 24.0,
+          "method_assembly": "thermal_cycling",
+          "buffer_assembly_type": "PBS",
+          "ph_assembly": 7.4,
+          "temp_assembly_high_c": 50.0,
+          "temp_assembly_low_c": 23.5,
+          "num_thermal_cycles": 3.0,
+          "time_assembly_h": 0.651,
+          "method_post": "sec_purification"
+        },
+        "prediction": {
+          "predicted_size_nm": 11.079784292804042,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.90404636338587,
+          "extra_trees_size_nm": 10.255522222222215
+        },
+        "search_loss": 0.5609470282930298,
+        "reference_ids": [
+          "F0012",
+          "F0013",
+          "F0514"
+        ],
+        "reference_papers": [
+          "002",
+          "182"
+        ],
+        "family_id": "F0012",
+        "search_bounds": {
+          "cargo_primary_ratio": [
+            0.160911003837109,
+            0.321822007674217
+          ],
+          "temp_assembly_low_c": [
+            20.0,
+            25.0
+          ],
+          "time_assembly_h": [
+            0.5,
+            1.0
+          ]
+        },
+        "weights": [
+          0.2930519441889418,
+          0.00931341348454737,
+          0.6976346423265107
+        ],
+        "anchor_reference_ids": [
+          [
+            "F0012"
+          ],
+          [
+            "F0013"
+          ],
+          [
+            "F0514"
+          ]
+        ],
+        "nearest_reference_distance": 0.42578255246058794,
+        "local_check": {
+          "passed": 3,
+          "total": 3,
+          "size_min_nm": 11.057803737248488,
+          "size_max_nm": 11.085792626137376,
+          "target_shape_score_min": 0.9455380766999526
+        },
+        "missing_input_fields": [
+          "temp_pre_primary_c",
+          "temp_pre_dispersion_c"
+        ],
+        "risk_flags": [
+          "unmeasured_formulation",
+          "heuristic_gates_not_calibrated",
+          "protocol_review_required"
+        ],
+        "experiment_ready": false
+      }
+    ]
+  },
+  "experimental_hit_rate": null,
+  "external_validation": false
+}

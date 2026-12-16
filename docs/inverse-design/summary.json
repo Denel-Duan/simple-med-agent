@@ -1,0 +1,289 @@
+{
+  "computational_examples": [
+    {
+      "example": "example_10_15",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 8,
+        "population": 24,
+        "min_papers": 2,
+        "fixed": {
+          "apo_type": "22A_peptide"
+        },
+        "bounds": {},
+        "low": 10,
+        "high": 15,
+        "shape": "discoidal"
+      },
+      "status": "computational_candidates",
+      "forward_evaluations": 225,
+      "candidates": [
+        {
+          "candidate_id": "G0001",
+          "predicted_size_nm": 11.326442222984955,
+          "p_discoidal": 0.9450987464796462,
+          "p_spherical": 0.045221104986953684,
+          "p_core_shell_structure": 0.00968014853340016,
+          "catboost_size_nm": 12.1602733348588,
+          "extra_trees_size_nm": 10.492611111111112,
+          "reference_papers": [
+            "002",
+            "182"
+          ],
+          "local_check": {
+            "passed": 3,
+            "total": 3,
+            "size_min_nm": 11.303211667429398,
+            "size_max_nm": 11.326442222984955,
+            "target_shape_score_min": 0.9450987464796462
+          },
+          "missing_input_fields": [
+            "temp_pre_primary_c",
+            "temp_pre_dispersion_c"
+          ]
+        },
+        {
+          "candidate_id": "G0002",
+          "predicted_size_nm": 11.153209292804044,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.90404636338587,
+          "extra_trees_size_nm": 10.402372222222219,
+          "reference_papers": [
+            "002",
+            "182"
+          ],
+          "local_check": {
+            "passed": 3,
+            "total": 3,
+            "size_min_nm": 11.124298181692932,
+            "size_max_nm": 11.153209292804044,
+            "target_shape_score_min": 0.9455380766999526
+          },
+          "missing_input_fields": [
+            "temp_pre_primary_c",
+            "temp_pre_dispersion_c"
+          ]
+        },
+        {
+          "candidate_id": "G0003",
+          "predicted_size_nm": 11.116806515026266,
+          "p_discoidal": 0.9455380766999526,
+          "p_spherical": 0.04464520206472959,
+          "p_core_shell_structure": 0.009816721235317998,
+          "catboost_size_nm": 11.90404636338587,
+          "extra_trees_size_nm": 10.329566666666661,
+          "reference_papers": [
+            "002",
+            "182"
+          ],
+          "local_check": {
+            "passed": 3,
+            "total": 3,
+            "size_min_nm": 11.108381515026267,
+            "size_max_nm": 11.116806515026266,
+            "target_shape_score_min": 0.9455380766999526
+          },
+          "missing_input_fields": [
+            "temp_pre_primary_c",
+            "temp_pre_dispersion_c"
+          ]
+        }
+      ]
+    },
+    {
+      "example": "example_core_shell",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 8,
+        "population": 24,
+        "min_papers": 2,
+        "fixed": {
+          "apo_type": "apoA_I",
+          "phos_primary_type": "DPPC"
+        },
+        "bounds": {},
+        "low": 12,
+        "high": 20,
+        "shape": "core_shell_structure"
+      },
+      "status": "computational_candidates",
+      "forward_evaluations": 225,
+      "candidates": [
+        {
+          "candidate_id": "G0001",
+          "predicted_size_nm": 15.905490299382897,
+          "p_discoidal": 0.03184322913720674,
+          "p_spherical": 0.022646621594531784,
+          "p_core_shell_structure": 0.9455101492682616,
+          "catboost_size_nm": 16.212454487654664,
+          "extra_trees_size_nm": 15.598526111111132,
+          "reference_papers": [
+            "059",
+            "063",
+            "066",
+            "067"
+          ],
+          "local_check": {
+            "passed": 3,
+            "total": 3,
+            "size_min_nm": 15.882121410494008,
+            "size_max_nm": 15.905490299382897,
+            "target_shape_score_min": 0.9455101492682616
+          },
+          "missing_input_fields": [
+            "temp_pre_primary_c",
+            "ph_assembly"
+          ]
+        },
+        {
+          "candidate_id": "G0002",
+          "predicted_size_nm": 15.83193116649796,
+          "p_discoidal": 0.03184322913720674,
+          "p_spherical": 0.022646621594531784,
+          "p_core_shell_structure": 0.9455101492682616,
+          "catboost_size_nm": 16.19691288855146,
+          "extra_trees_size_nm": 15.46694944444446,
+          "reference_papers": [
+            "059",
+            "063",
+            "066",
+            "067"
+          ],
+          "local_check": {
+            "passed": 3,
+            "total": 3,
+            "size_min_nm": 15.794636444275739,
+            "size_max_nm": 15.83193116649796,
+            "target_shape_score_min": 0.9455101492682616
+          },
+          "missing_input_fields": [
+            "temp_pre_primary_c",
+            "ph_assembly"
+          ]
+        },
+        {
+          "candidate_id": "G0003",
+          "predicted_size_nm": 15.660185999571683,
+          "p_discoidal": 0.03184322913720674,
+          "p_spherical": 0.022646621594531784,
+          "p_core_shell_structure": 0.9455101492682616,
+          "catboost_size_nm": 16.012704221365574,
+          "extra_trees_size_nm": 15.307667777777791,
+          "reference_papers": [
+            "059",
+            "063",
+            "066",
+            "067"
+          ],
+          "local_check": {
+            "passed": 3,
+            "total": 3,
+            "size_min_nm": 15.656108221793907,
+            "size_max_nm": 15.660185999571683,
+            "target_shape_score_min": 0.9455101492682616
+          },
+          "missing_input_fields": [
+            "temp_pre_primary_c",
+            "ph_assembly"
+          ]
+        }
+      ]
+    },
+    {
+      "example": "example_lovastatin",
+      "query": {
+        "limit": 3,
+        "seed": 17,
+        "generations": 8,
+        "population": 24,
+        "min_papers": 2,
+        "fixed": {
+          "cargo_primary_type": "lovastatin"
+        },
+        "bounds": {},
+        "low": 50,
+        "high": 75,
+        "shape": "discoidal"
+      },
+      "status": "computational_candidates",
+      "forward_evaluations": 234,
+      "candidates": [
+        {
+          "candidate_id": "G0001",
+          "predicted_size_nm": 60.02670556388735,
+          "p_discoidal": 0.8113587907669257,
+          "p_spherical": 0.16707884236468076,
+          "p_core_shell_structure": 0.02156236686839333,
+          "catboost_size_nm": 61.69038890555242,
+          "extra_trees_size_nm": 58.36302222222228,
+          "reference_papers": [
+            "131",
+            "207"
+          ],
+          "local_check": {
+            "passed": 6,
+            "total": 6,
+            "size_min_nm": 59.880376205085355,
+            "size_max_nm": 60.030483341665125,
+            "target_shape_score_min": 0.8113587907669257
+          },
+          "missing_input_fields": [
+            "time_pre_h"
+          ]
+        },
+        {
+          "candidate_id": "G0002",
+          "predicted_size_nm": 59.9078206495298,
+          "p_discoidal": 0.8113587907669257,
+          "p_spherical": 0.16707884236468076,
+          "p_core_shell_structure": 0.02156236686839333,
+          "catboost_size_nm": 61.505896854615095,
+          "extra_trees_size_nm": 58.30974444444451,
+          "reference_papers": [
+            "131",
+            "207"
+          ],
+          "local_check": {
+            "passed": 6,
+            "total": 6,
+            "size_min_nm": 59.9078206495298,
+            "size_max_nm": 59.9078206495298,
+            "target_shape_score_min": 0.8113587907669257
+          },
+          "missing_input_fields": [
+            "time_pre_h"
+          ]
+        },
+        {
+          "candidate_id": "G0003",
+          "predicted_size_nm": 59.6394979737614,
+          "p_discoidal": 0.8113587907669257,
+          "p_spherical": 0.16707884236468076,
+          "p_core_shell_structure": 0.02156236686839333,
+          "catboost_size_nm": 61.1508626141894,
+          "extra_trees_size_nm": 58.1281333333334,
+          "reference_papers": [
+            "131",
+            "207"
+          ],
+          "local_check": {
+            "passed": 6,
+            "total": 6,
+            "size_min_nm": 59.60980352931696,
+            "size_max_nm": 59.673025751539186,
+            "target_shape_score_min": 0.8113587907669257
+          },
+          "missing_input_fields": [
+            "time_pre_h"
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_hit_rate": null,
+  "external_validation": false
+}

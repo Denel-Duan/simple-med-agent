@@ -1,0 +1,522 @@
+{
+  "schema_version": "inverse-design-v1",
+  "status": "computational_candidates",
+  "abstention_reason": null,
+  "query": {
+    "limit": 3,
+    "seed": 17,
+    "generations": 8,
+    "population": 24,
+    "min_papers": 2,
+    "fixed": {
+      "cargo_primary_type": "lovastatin"
+    },
+    "bounds": {},
+    "low": 50,
+    "high": 75,
+    "shape": "discoidal"
+  },
+  "model_version": "rhdl-tier1-20261216",
+  "eligible_families": 1,
+  "model_files": {
+    "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+    "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+    "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+    "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+    "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+    "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+    "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+    "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+    "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+    "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+    "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+  },
+  "forward_evaluations": 234,
+  "novel_recipes_evaluated": 216,
+  "local_recipes_checked": 3,
+  "local_check_budget": 100,
+  "rejected": {
+    "base_model_gate": 0,
+    "near_reference": 0,
+    "diversity": 4,
+    "local_stability": 0
+  },
+  "policy": {
+    "min_shape_score": 0.8,
+    "size_gate": "both_models_in_half_open_target_interval",
+    "local_weight_shift": 0.02,
+    "min_reference_distance": 0.05,
+    "min_output_distance": 0.1,
+    "uncertainty": "not_calibrated",
+    "experimental_hit_rate": null
+  },
+  "searched_families": [
+    {
+      "family_id": "F0370",
+      "reference_ids": [
+        "F0370",
+        "F0372",
+        "F0374",
+        "F0589",
+        "F0590",
+        "F0591"
+      ],
+      "reference_papers": [
+        "131",
+        "207"
+      ],
+      "bounds": {
+        "cargo_primary_ratio": [
+          29.1512154923774,
+          58.2791100123609
+        ],
+        "chol_ratio": [
+          60.9940083624294,
+          122.012414328204
+        ],
+        "helper_lipid_primary_ratio": [
+          21.1049534756431,
+          123.609195402299
+        ],
+        "phos_primary_ratio": [
+          311.084729367278,
+          622.293892626303
+        ]
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "G0001",
+      "recipe": {
+        "phos_primary_type": "SPC",
+        "phos_primary_ratio": 416.104073,
+        "phos_secondary_type": "none",
+        "phos_secondary_ratio": 0.0,
+        "phos_tertiary_type": "none",
+        "phos_tertiary_ratio": 0.0,
+        "phos_count": 1,
+        "chol_ratio": 81.585025,
+        "neutral_lipid_primary_type": "none",
+        "neutral_lipid_primary_ratio": 0.0,
+        "neutral_lipid_secondary_type": "none",
+        "neutral_lipid_secondary_ratio": 0.0,
+        "neutral_lipid_count": 0,
+        "helper_lipid_primary_type": "arachidonic_acid",
+        "helper_lipid_primary_ratio": 82.988914,
+        "helper_lipid_primary_ratio_basis": "molar",
+        "helper_lipid_secondary_type": "none",
+        "helper_lipid_secondary_ratio": 0.0,
+        "helper_lipid_count": 1,
+        "surface_ligand_type": "none",
+        "surface_ligand_ratio": 0.0,
+        "ligand_attachment_phase": "none",
+        "apo_type": "apoA_I",
+        "apo_ratio": 1.0,
+        "cargo_primary_type": "lovastatin",
+        "cargo_primary_ratio": 38.980593,
+        "cargo_primary_ratio_basis": "molar",
+        "cargo_secondary_type": "none",
+        "cargo_secondary_ratio": 0.0,
+        "cargo_secondary_ratio_basis": "none",
+        "cargo_tertiary_type": "none",
+        "cargo_tertiary_ratio": 0.0,
+        "cargo_tertiary_ratio_basis": "none",
+        "cargo_count": 1,
+        "has_particulate_cargo": 0.0,
+        "has_detergent": 1.0,
+        "detergent_ratio": 131.44449605202,
+        "method_lipid_pre": "thin_film_sonicated",
+        "solvent_primary_type": "methanol",
+        "solvent_primary_pct": 50.0,
+        "solvent_secondary_type": "chloroform",
+        "solvent_secondary_pct": 50.0,
+        "solvent_count": 2.0,
+        "temp_pre_primary_c": 30.0,
+        "temp_pre_dispersion_c": 30.0,
+        "time_pre_h": null,
+        "method_assembly": "cholate_dialysis",
+        "buffer_assembly_type": "tris_buffer",
+        "ph_assembly": 8.0,
+        "temp_assembly_high_c": 4.0,
+        "temp_assembly_low_c": 4.0,
+        "num_thermal_cycles": 0.0,
+        "time_assembly_h": 12.0,
+        "method_post": "none"
+      },
+      "prediction": {
+        "predicted_size_nm": 60.02670556388735,
+        "p_discoidal": 0.8113587907669257,
+        "p_spherical": 0.16707884236468076,
+        "p_core_shell_structure": 0.02156236686839333,
+        "catboost_size_nm": 61.69038890555242,
+        "extra_trees_size_nm": 58.36302222222228
+      },
+      "search_loss": 0.5427615295772574,
+      "reference_ids": [
+        "F0370",
+        "F0372",
+        "F0374",
+        "F0589",
+        "F0590",
+        "F0591"
+      ],
+      "reference_papers": [
+        "131",
+        "207"
+      ],
+      "family_id": "F0370",
+      "search_bounds": {
+        "cargo_primary_ratio": [
+          29.1512154923774,
+          58.2791100123609
+        ],
+        "chol_ratio": [
+          60.9940083624294,
+          122.012414328204
+        ],
+        "helper_lipid_primary_ratio": [
+          21.1049534756431,
+          123.609195402299
+        ],
+        "phos_primary_ratio": [
+          311.084729367278,
+          622.293892626303
+        ]
+      },
+      "weights": [
+        0.10902748493317144,
+        0.1357172861663967,
+        0.4177994066200097,
+        0.013258549661520303,
+        0.013518325124938595,
+        0.31067894749396324
+      ],
+      "anchor_reference_ids": [
+        [
+          "F0370"
+        ],
+        [
+          "F0372"
+        ],
+        [
+          "F0374"
+        ],
+        [
+          "F0589"
+        ],
+        [
+          "F0590"
+        ],
+        [
+          "F0591"
+        ]
+      ],
+      "nearest_reference_distance": 0.5846758307296793,
+      "local_check": {
+        "passed": 6,
+        "total": 6,
+        "size_min_nm": 59.880376205085355,
+        "size_max_nm": 60.030483341665125,
+        "target_shape_score_min": 0.8113587907669257
+      },
+      "missing_input_fields": [
+        "time_pre_h"
+      ],
+      "risk_flags": [
+        "unmeasured_formulation",
+        "heuristic_gates_not_calibrated",
+        "protocol_review_required"
+      ],
+      "experiment_ready": false
+    },
+    {
+      "candidate_id": "G0002",
+      "recipe": {
+        "phos_primary_type": "SPC",
+        "phos_primary_ratio": 477.302738,
+        "phos_secondary_type": "none",
+        "phos_secondary_ratio": 0.0,
+        "phos_tertiary_type": "none",
+        "phos_tertiary_ratio": 0.0,
+        "phos_count": 1,
+        "chol_ratio": 93.584173,
+        "neutral_lipid_primary_type": "none",
+        "neutral_lipid_primary_ratio": 0.0,
+        "neutral_lipid_secondary_type": "none",
+        "neutral_lipid_secondary_ratio": 0.0,
+        "neutral_lipid_count": 0,
+        "helper_lipid_primary_type": "arachidonic_acid",
+        "helper_lipid_primary_ratio": 97.553284,
+        "helper_lipid_primary_ratio_basis": "molar",
+        "helper_lipid_secondary_type": "none",
+        "helper_lipid_secondary_ratio": 0.0,
+        "helper_lipid_count": 1,
+        "surface_ligand_type": "none",
+        "surface_ligand_ratio": 0.0,
+        "ligand_attachment_phase": "none",
+        "apo_type": "apoA_I",
+        "apo_ratio": 1.0,
+        "cargo_primary_type": "lovastatin",
+        "cargo_primary_ratio": 44.708536,
+        "cargo_primary_ratio_basis": "molar",
+        "cargo_secondary_type": "none",
+        "cargo_secondary_ratio": 0.0,
+        "cargo_secondary_ratio_basis": "none",
+        "cargo_tertiary_type": "none",
+        "cargo_tertiary_ratio": 0.0,
+        "cargo_tertiary_ratio_basis": "none",
+        "cargo_count": 1,
+        "has_particulate_cargo": 0.0,
+        "has_detergent": 1.0,
+        "detergent_ratio": 131.44449605202,
+        "method_lipid_pre": "thin_film_sonicated",
+        "solvent_primary_type": "methanol",
+        "solvent_primary_pct": 50.0,
+        "solvent_secondary_type": "chloroform",
+        "solvent_secondary_pct": 50.0,
+        "solvent_count": 2.0,
+        "temp_pre_primary_c": 30.0,
+        "temp_pre_dispersion_c": 30.0,
+        "time_pre_h": null,
+        "method_assembly": "cholate_dialysis",
+        "buffer_assembly_type": "tris_buffer",
+        "ph_assembly": 8.0,
+        "temp_assembly_high_c": 4.0,
+        "temp_assembly_low_c": 4.0,
+        "num_thermal_cycles": 0.0,
+        "time_assembly_h": 12.0,
+        "method_post": "none"
+      },
+      "prediction": {
+        "predicted_size_nm": 59.9078206495298,
+        "p_discoidal": 0.8113587907669257,
+        "p_spherical": 0.16707884236468076,
+        "p_core_shell_structure": 0.02156236686839333,
+        "catboost_size_nm": 61.505896854615095,
+        "extra_trees_size_nm": 58.30974444444451
+      },
+      "search_loss": 0.5448926406883681,
+      "reference_ids": [
+        "F0370",
+        "F0372",
+        "F0374",
+        "F0589",
+        "F0590",
+        "F0591"
+      ],
+      "reference_papers": [
+        "131",
+        "207"
+      ],
+      "family_id": "F0370",
+      "search_bounds": {
+        "cargo_primary_ratio": [
+          29.1512154923774,
+          58.2791100123609
+        ],
+        "chol_ratio": [
+          60.9940083624294,
+          122.012414328204
+        ],
+        "helper_lipid_primary_ratio": [
+          21.1049534756431,
+          123.609195402299
+        ],
+        "phos_primary_ratio": [
+          311.084729367278,
+          622.293892626303
+        ]
+      },
+      "weights": [
+        0.01224718282774061,
+        0.08038015533875469,
+        0.3732688249116259,
+        0.002465025798825605,
+        0.055714778265481116,
+        0.475924032857572
+      ],
+      "anchor_reference_ids": [
+        [
+          "F0370"
+        ],
+        [
+          "F0372"
+        ],
+        [
+          "F0374"
+        ],
+        [
+          "F0589"
+        ],
+        [
+          "F0590"
+        ],
+        [
+          "F0591"
+        ]
+      ],
+      "nearest_reference_distance": 0.8460449326073011,
+      "local_check": {
+        "passed": 6,
+        "total": 6,
+        "size_min_nm": 59.9078206495298,
+        "size_max_nm": 59.9078206495298,
+        "target_shape_score_min": 0.8113587907669257
+      },
+      "missing_input_fields": [
+        "time_pre_h"
+      ],
+      "risk_flags": [
+        "unmeasured_formulation",
+        "heuristic_gates_not_calibrated",
+        "protocol_review_required"
+      ],
+      "experiment_ready": false
+    },
+    {
+      "candidate_id": "G0003",
+      "recipe": {
+        "phos_primary_type": "SPC",
+        "phos_primary_ratio": 504.377907,
+        "phos_secondary_type": "none",
+        "phos_secondary_ratio": 0.0,
+        "phos_tertiary_type": "none",
+        "phos_tertiary_ratio": 0.0,
+        "phos_count": 1,
+        "chol_ratio": 98.892769,
+        "neutral_lipid_primary_type": "none",
+        "neutral_lipid_primary_ratio": 0.0,
+        "neutral_lipid_secondary_type": "none",
+        "neutral_lipid_secondary_ratio": 0.0,
+        "neutral_lipid_count": 0,
+        "helper_lipid_primary_type": "arachidonic_acid",
+        "helper_lipid_primary_ratio": 97.67345,
+        "helper_lipid_primary_ratio_basis": "molar",
+        "helper_lipid_secondary_type": "none",
+        "helper_lipid_secondary_ratio": 0.0,
+        "helper_lipid_count": 1,
+        "surface_ligand_type": "none",
+        "surface_ligand_ratio": 0.0,
+        "ligand_attachment_phase": "none",
+        "apo_type": "apoA_I",
+        "apo_ratio": 1.0,
+        "cargo_primary_type": "lovastatin",
+        "cargo_primary_ratio": 47.24266,
+        "cargo_primary_ratio_basis": "molar",
+        "cargo_secondary_type": "none",
+        "cargo_secondary_ratio": 0.0,
+        "cargo_secondary_ratio_basis": "none",
+        "cargo_tertiary_type": "none",
+        "cargo_tertiary_ratio": 0.0,
+        "cargo_tertiary_ratio_basis": "none",
+        "cargo_count": 1,
+        "has_particulate_cargo": 0.0,
+        "has_detergent": 1.0,
+        "detergent_ratio": 131.44449605202,
+        "method_lipid_pre": "thin_film_sonicated",
+        "solvent_primary_type": "methanol",
+        "solvent_primary_pct": 50.0,
+        "solvent_secondary_type": "chloroform",
+        "solvent_secondary_pct": 50.0,
+        "solvent_count": 2.0,
+        "temp_pre_primary_c": 30.0,
+        "temp_pre_dispersion_c": 30.0,
+        "time_pre_h": null,
+        "method_assembly": "cholate_dialysis",
+        "buffer_assembly_type": "tris_buffer",
+        "ph_assembly": 8.0,
+        "temp_assembly_high_c": 4.0,
+        "temp_assembly_low_c": 4.0,
+        "num_thermal_cycles": 0.0,
+        "time_assembly_h": 12.0,
+        "method_post": "none"
+      },
+      "prediction": {
+        "predicted_size_nm": 59.6394979737614,
+        "p_discoidal": 0.8113587907669257,
+        "p_spherical": 0.16707884236468076,
+        "p_core_shell_structure": 0.02156236686839333,
+        "catboost_size_nm": 61.1508626141894,
+        "extra_trees_size_nm": 58.1281333333334
+      },
+      "search_loss": 0.5521570851328125,
+      "reference_ids": [
+        "F0370",
+        "F0372",
+        "F0374",
+        "F0589",
+        "F0590",
+        "F0591"
+      ],
+      "reference_papers": [
+        "131",
+        "207"
+      ],
+      "family_id": "F0370",
+      "search_bounds": {
+        "cargo_primary_ratio": [
+          29.1512154923774,
+          58.2791100123609
+        ],
+        "chol_ratio": [
+          60.9940083624294,
+          122.012414328204
+        ],
+        "helper_lipid_primary_ratio": [
+          21.1049534756431,
+          123.609195402299
+        ],
+        "phos_primary_ratio": [
+          311.084729367278,
+          622.293892626303
+        ]
+      },
+      "weights": [
+        0.03374443524768552,
+        0.13274925281579908,
+        0.21240256394270807,
+        0.0029414854240155824,
+        0.05024787958190703,
+        0.5679143829878847
+      ],
+      "anchor_reference_ids": [
+        [
+          "F0370"
+        ],
+        [
+          "F0372"
+        ],
+        [
+          "F0374"
+        ],
+        [
+          "F0589"
+        ],
+        [
+          "F0590"
+        ],
+        [
+          "F0591"
+        ]
+      ],
+      "nearest_reference_distance": 0.7033539873516736,
+      "local_check": {
+        "passed": 6,
+        "total": 6,
+        "size_min_nm": 59.60980352931696,
+        "size_max_nm": 59.673025751539186,
+        "target_shape_score_min": 0.8113587907669257
+      },
+      "missing_input_fields": [
+        "time_pre_h"
+      ],
+      "risk_flags": [
+        "unmeasured_formulation",
+        "heuristic_gates_not_calibrated",
+        "protocol_review_required"
+      ],
+      "experiment_ready": false
+    }
+  ]
+}
