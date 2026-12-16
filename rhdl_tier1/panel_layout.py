@@ -55,12 +55,6 @@ def render_panel_styles():
         .st-key-core-workspace-assistant { position: static; }
     }
     @media (max-width: 700px) {
-        .st-key-main-function-nav [data-testid="stHorizontalBlock"] {
-            flex-wrap: nowrap !important; overflow-x: auto; gap: 8px !important; padding-bottom: 5px;
-        }
-        .st-key-main-function-nav [data-testid="stColumn"] {
-            flex: 0 0 auto !important; min-width: 112px !important; width: auto !important;
-        }
         .st-key-workspace-account-nav [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 8px !important; }
         .st-key-workspace-account-nav [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 calc(33% - 8px) !important; }
         .st-key-workspace-account-nav [data-testid="stColumn"]:first-child { flex: 0 0 100% !important; }
