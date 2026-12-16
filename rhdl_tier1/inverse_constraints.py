@@ -2,6 +2,47 @@
 import numpy as np
 from scipy.optimize import linprog
 
+MATERIAL_FIELDS={
+    'apo':['apo_type'], 'phos':[f'phos_{s}_type' for s in ('primary','secondary','tertiary')],
+    'cargo':[f'cargo_{s}_type' for s in ('primary','secondary','tertiary')],
+    'helper_lipid':[f'helper_lipid_{s}_type' for s in ('primary','secondary')],
+    'neutral_lipid':[f'neutral_lipid_{s}_type' for s in ('primary','secondary')],
+    'surface_ligand':['surface_ligand_type'],
+    'solvent':[f'solvent_{s}_type' for s in ('primary','secondary')],
+}
+
+REASONS={
+    'insufficient_paper_support':'该系列的文献支持数量不足',
+    'unavailable_or_unknown_material':'包含未列为可用的材料，或材料身份未知',
+    'fixed_context_mismatch':'已有系列的固定材料或工艺与请求不一致',
+    'fixed_outside_supported_range':'指定固定值超出该系列历史范围',
+    'bounds_outside_supported_range':'请求范围与历史支持范围不相交',
+    'no_representable_value':'请求范围内没有符合输出精度的可表示值',
+    'joint_constraints_infeasible_in_supported_hull':'在已有数据支持的组合范围内无法同时满足这些条件',
+    'constraint_solver_failed':'数值求解未成功，不能据此断言条件无解',
+    'insufficient_feasible_paper_support':'施加条件后，仍可参与的参考文献数量不足',
+    'catboost_size_outside_target':'CatBoost 粒径预测超出目标范围',
+    'extra_trees_size_outside_target':'ExtraTrees 粒径预测超出目标范围',
+    'ensemble_size_outside_target':'组合模型粒径预测超出目标范围',
+    'shape_score_below_threshold':'目标形态分数未达到门槛',
+    'non_finite_prediction':'模型输出包含非有限数值',
+    'no_novel_recipe_within_budget':'本次搜索预算内没有产生满足硬约束的库外输入',
+    'near_reference':'候选与参考输入距离过近',
+    'diversity':'候选与已选结果过于相似',
+    'local_stability':'小幅改变可行权重后未能持续通过筛选',
+}
+
+
+def unavailable_materials(row, availability):
+    mismatches=[]
+    for group,allowed in availability.items():
+        for field in MATERIAL_FIELDS[group]:
+            name=row.get(field)
+            if name=='none': continue
+            if name is None or name=='not_reported' or name not in allowed:
+                mismatches.append({'field':field,'material':name})
+    return mismatches
+
 
 def constrain_family(family, query, precision):
     """Find a finite, feasible search hull inside the historical input hull.

@@ -1,7 +1,7 @@
 """Target-driven inverse design; predictions are not experimental outcomes."""
 import argparse
 import json
-from collections import defaultdict
+from collections import defaultdict, Counter
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +10,7 @@ from catboost import Pool
 from scipy.optimize import differential_evolution
 
 from .runtime import Tier1, clean_recipe, SHAPES
-from .inverse_constraints import constrain_family
+from .inverse_constraints import constrain_family, MATERIAL_FIELDS, REASONS, unavailable_materials
 
 PROCESS = {'temp_pre_primary_c', 'temp_pre_dispersion_c', 'time_pre_h',
            'ph_assembly', 'temp_assembly_high_c', 'temp_assembly_low_c', 'time_assembly_h'}
@@ -85,11 +85,11 @@ class InverseDesigner:
     def validate_query(self, query):
         if not isinstance(query,dict): raise ValueError('Query must be an object.')
         allowed = {'low', 'high', 'shape', 'limit', 'seed', 'generations', 'population',
-                   'min_papers', 'fixed', 'bounds'}
+                   'min_papers', 'fixed', 'bounds', 'available_materials'}
         if set(query) - allowed:
             raise ValueError('Unknown query keys: '+str(sorted(set(query)-allowed)))
         q = {'limit':5, 'seed':17, 'generations':8, 'population':24, 'min_papers':2,
-             'fixed':{}, 'bounds':{}, **query}
+             'fixed':{}, 'bounds':{}, 'available_materials':{}, **query}
         if not all(k in q for k in ('low','high','shape')):
             raise ValueError('low, high and shape are required.')
         for key in ('low','high'):
@@ -103,6 +103,13 @@ class InverseDesigner:
                 raise ValueError(f'{key} must be an integer in [{low}, {high}].')
         if not isinstance(q['fixed'], dict) or not isinstance(q['bounds'], dict):
             raise ValueError('fixed and bounds must be objects.')
+        available=q['available_materials']
+        if not isinstance(available,dict) or set(available)-set(MATERIAL_FIELDS):
+            raise ValueError('available_materials contains an unknown material group.')
+        for group,names in available.items():
+            if not isinstance(names,list) or not all(isinstance(n,str) and n.strip()==n and n and
+                    n not in ('none','not_reported') for n in names):
+                raise ValueError(f'{group}: use material-name lists; [] means this group is unavailable.')
         if (set(q['fixed']) | set(q['bounds'])) - set(self.tool.fields):
             raise ValueError('Constraints contain unknown, derived or outcome fields.')
         if set(q['fixed']) & set(q['bounds']):
@@ -126,6 +133,10 @@ class InverseDesigner:
             if len(f['reference_papers']) < q['min_papers']:
                 excluded.append({'family_id':f['family_id'],'code':'insufficient_paper_support',
                                  'paper_count':len(f['reference_papers'])})
+                continue
+            missing=unavailable_materials(f['base'],q['available_materials'])
+            if missing:
+                excluded.append({'family_id':f['family_id'],'code':'unavailable_or_unknown_material','materials':missing})
                 continue
             mismatch=[k for k,v in q['fixed'].items() if k not in f['variables'] and f['base'].get(k)!=v]
             if mismatch:
@@ -192,6 +203,7 @@ class InverseDesigner:
 
     @staticmethod
     def _constraints_hold(row,q):
+        if unavailable_materials(row,q.get('available_materials',{})): return False
         if any(row.get(k)!=v for k,v in q['fixed'].items()): return False
         if any(row.get(k) is None or not low <= row[k] <= high for k,(low,high) in q['bounds'].items()): return False
         high,low=row.get('temp_assembly_high_c'),row.get('temp_assembly_low_c')
@@ -204,6 +216,18 @@ class InverseDesigner:
         return (all(q['low']<=prediction[k]<q['high'] for k in
                     ('predicted_size_nm','catboost_size_nm','extra_trees_size_nm'))
                 and prediction['p_'+q['shape']]>=.8)
+
+    @staticmethod
+    def _gate_failures(prediction,q):
+        keys=('predicted_size_nm','catboost_size_nm','extra_trees_size_nm','p_'+q['shape'])
+        if not all(np.isfinite(prediction[k]) for k in keys): return ['non_finite_prediction']
+        failures=[]
+        for key,code in [('predicted_size_nm','ensemble_size_outside_target'),
+                         ('catboost_size_nm','catboost_size_outside_target'),
+                         ('extra_trees_size_nm','extra_trees_size_outside_target')]:
+            if not q['low']<=prediction[key]<q['high']: failures.append(code)
+        if prediction['p_'+q['shape']]<.8: failures.append('shape_score_below_threshold')
+        return failures
 
     @staticmethod
     def _vector(row,f):
@@ -244,6 +268,7 @@ class InverseDesigner:
                                    rng=rng, maxiter=q['generations'],polish=False,
                                    vectorized=True, updating='deferred',tol=0,atol=0)
         ordered=sorted(pool.values(),key=lambda x:(x['loss'],recipe_key(x['recipe'],self.tool.fields)))
+        gate_counts=Counter(code for item in ordered for code in self._gate_failures(item['prediction'],q))
         candidates=[]
         checks=0
         rejected={'base_model_gate':0,'near_reference':0,'diversity':0,'local_stability':0}
@@ -290,8 +315,19 @@ class InverseDesigner:
                                'risk_flags':risks, 'experiment_ready':False})
         status='computational_candidates' if candidates else 'abstained'
         reason=None if candidates else ('no_supported_context' if not families else 'no_candidate_passed_within_budget')
+        exclusion_counts=Counter(x['code'] for x in excluded)
+        blockers=Counter(exclusion_counts if not families else gate_counts)
+        if not candidates and families:
+            blockers.update({k:v for k,v in rejected.items() if k!='base_model_gate' and v})
+            if not pool: blockers['no_novel_recipe_within_budget']+=1
+        details=[] if candidates else [{'code':code,'count':count,'message':REASONS[code]}
+                                      for code,count in blockers.items()]
         return {'schema_version':'inverse-design-v2', 'status':status, 'abstention_reason':reason, 'query':q,
                 'excluded_families':excluded,
+                'exclusion_reason_counts':dict(exclusion_counts),
+                'prediction_gate_failure_counts':dict(gate_counts),
+                'abstention_details':details,
+                'diagnostic_counting':'first_blocker_per_family; prediction_failure_counts_may_overlap',
                 'model_version':self.tool.manifest['version'], 'eligible_families':len(families),
                 'model_files':self.tool.manifest['files'],
                 'forward_evaluations':evaluations,'novel_recipes_evaluated':len(pool),
@@ -319,6 +355,7 @@ def export_run(result, output):
                         'model_version':result['model_version'],'measured':False,'experiment_ready':False,
                         'reference_ids':'|'.join(c['reference_ids']),
                         'reference_papers':'|'.join(c['reference_papers']),
+                        'feasible_reference_papers':'|'.join(c.get('feasible_reference_papers',c['reference_papers'])),
                         'risk_flags':'|'.join(c['risk_flags'])})
     columns=None if records else ['candidate_id','predicted_size_nm','target_shape','experiment_ready']
     pd.DataFrame(records,columns=columns).to_csv(output/'candidates.csv',index=False,encoding='utf-8-sig')
