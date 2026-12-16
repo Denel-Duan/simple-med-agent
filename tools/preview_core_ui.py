@@ -28,7 +28,11 @@ def main():
         nav=app.get_by_role('button',name='处方性质预测',exact=True)
         nav.wait_for(timeout=90000)
         skip=app.get_by_role('button',name='跳过教程',exact=True)
-        page.add_locator_handler(skip,lambda locator:locator.click())
+        handler_skip=skip
+        if app!=page.main_frame:
+            app.frame_element().evaluate('(el)=>el.dataset.rhdlAppFrame="true"')
+            handler_skip=page.frame_locator('iframe[data-rhdl-app-frame="true"]').get_by_role('button',name='跳过教程',exact=True)
+        page.add_locator_handler(handler_skip,lambda locator:locator.click())
         nav.click()
         app.get_by_role('button',name='运行预测',exact=True).wait_for(timeout=60000)
         page.wait_for_timeout(1200)
