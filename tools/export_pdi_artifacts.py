@@ -23,7 +23,8 @@ def main():
                      'experiments/pdi/config.json','experiments/pdi/EXPERIMENT_PLAN.md'):
         target=code/relative
         target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(root/relative,target)
+        if not target.exists():
+            shutil.copy2(root/relative,target) # Preserve the original executed snapshot after audit amendments.
     # Save only actual model input fields of the two existing generated examples.
     run=json.loads((root/'docs/inverse-design/constraints-v2/fixed_process_example/run.json').read_text(encoding='utf-8'))
     recipes=[c['recipe'] for c in run['candidates']]
