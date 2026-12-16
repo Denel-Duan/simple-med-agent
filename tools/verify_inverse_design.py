@@ -23,6 +23,18 @@ def main():
         assert len(family['reference_ids']) >= 3
         assert all(lo < hi for lo, hi in family['bounds'].values())
     result = {'stage':'space', 'status':'PASS', 'space':space}
+    if args.stage != 'space':
+        query={'low':10,'high':15,'shape':'discoidal','fixed':{'apo_type':'22A_peptide'},
+               'generations':2,'population':8,'limit':3}
+        run=engine.generate(query)
+        assert run['forward_evaluations']>0
+        assert run['candidates']
+        for c in run['candidates']:
+            from rhdl_tier1.inverse_design import recipe_key
+            assert recipe_key(c['recipe'],engine.tool.fields) not in engine.known
+            assert set(c['recipe'])==set(engine.tool.fields)
+            assert c['recipe']['apo_ratio']==1
+        result.update(stage='search',run=run)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')

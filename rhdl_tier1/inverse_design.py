@@ -5,6 +5,9 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
+from catboost import Pool
+from scipy.optimize import differential_evolution
 
 from .runtime import Tier1, clean_recipe, SHAPES
 
@@ -74,6 +77,134 @@ class InverseDesigner:
         return {'eligible_input_records':self.eligible_count, 'invalid_reference_ids':self.invalid_reference_ids,
                 'families':[{k:v for k,v in f.items() if k not in ('base','anchors')} for f in self.families]}
 
+    def validate_query(self, query):
+        allowed = {'low', 'high', 'shape', 'limit', 'seed', 'generations', 'population',
+                   'min_papers', 'fixed', 'bounds'}
+        if set(query) - allowed:
+            raise ValueError('Unknown query keys: '+str(sorted(set(query)-allowed)))
+        q = {'limit':5, 'seed':17, 'generations':8, 'population':24, 'min_papers':2,
+             'fixed':{}, 'bounds':{}, **query}
+        if not all(k in q for k in ('low','high','shape')):
+            raise ValueError('low, high and shape are required.')
+        for key in ('low','high'):
+            if isinstance(q[key], bool) or not isinstance(q[key], (int,float)) or not np.isfinite(q[key]):
+                raise ValueError('Size bounds must be finite numbers.')
+        if not 0 <= q['low'] < q['high'] or q['shape'] not in SHAPES:
+            raise ValueError('Invalid size interval or shape.')
+        for key, low, high in [('limit',1,20), ('seed',0,2**32-1), ('generations',1,100),
+                               ('population',5,256), ('min_papers',1,200)]:
+            if type(q[key]) is not int or not low <= q[key] <= high:
+                raise ValueError(f'{key} must be an integer in [{low}, {high}].')
+        if not isinstance(q['fixed'], dict) or not isinstance(q['bounds'], dict):
+            raise ValueError('fixed and bounds must be objects.')
+        if (set(q['fixed']) | set(q['bounds'])) - set(self.tool.fields):
+            raise ValueError('Constraints contain unknown, derived or outcome fields.')
+        if set(q['fixed']) & set(q['bounds']):
+            raise ValueError('A field cannot occur in both fixed and bounds.')
+        for k,v in q['fixed'].items():
+            if k in self.tool.numeric:
+                if v is not None and (isinstance(v,bool) or not isinstance(v,(int,float)) or not np.isfinite(v)):
+                    raise ValueError(f'{k}: fixed numeric value must be finite or null.')
+            elif v is not None and not isinstance(v,str):
+                raise ValueError(f'{k}: fixed category must be a string or null.')
+        for k,v in q['bounds'].items():
+            if k not in self.tool.numeric or not isinstance(v,list) or len(v)!=2 or not all(
+                    not isinstance(x,bool) and isinstance(x,(int,float)) and np.isfinite(x) for x in v) or v[0]>=v[1]:
+                raise ValueError(f'{k}: bounds must be two increasing finite numeric values.')
+        return q
+
+    def _families_for(self, q):
+        selected=[]
+        for f in self.families:
+            if len(f['reference_papers']) < q['min_papers']:
+                continue
+            if any(k in f['variables'] or f['base'].get(k)!=v for k,v in q['fixed'].items()):
+                continue
+            valid=True
+            for k,(low,high) in q['bounds'].items():
+                if k in f['bounds']:
+                    a,b=f['bounds'][k]
+                    valid &= max(a,low) <= min(b,high)
+                else:
+                    value=f['base'].get(k)
+                    valid &= value is not None and low <= value <= high
+            if valid: selected.append(f)
+        return selected
+
+    def _recipe(self, f, weights):
+        weights=np.maximum(weights,0)
+        weights=weights/weights.sum() if weights.sum()>0 else np.full(len(weights),1/len(weights))
+        row=dict(f['base'])
+        for k, value in zip(f['variables'],weights@f['anchors']):
+            # Quantize first; evaluate and export exactly this recipe.
+            row[k]=round(float(value),precision(k))
+        return clean_recipe(row,self.tool.numeric), weights
+
+    def _predict(self, rows):
+        """Fresh inference; never read cached candidate predictions/CDF values."""
+        t=self.tool
+        prediction=t.predict(rows)
+        frame=t.builder.transform(rows)
+        cb=np.maximum(0,t.size.predict(Pool(frame[t.config['size_columns']],
+                         cat_features=t.config['size_categorical'],thread_count=1)))
+        extra=np.maximum(0,t.forest_predict(frame[t.config['extra_columns']]))
+        prediction['catboost_size_nm']=cb
+        prediction['extra_trees_size_nm']=extra
+        return prediction.to_dict('records')
+
+    @staticmethod
+    def _loss(prediction,q):
+        width=q['high']-q['low']
+        return (abs(prediction['predicted_size_nm']-(q['low']+q['high'])/2)/width
+                +2*(1-prediction['p_'+q['shape']])
+                +.5*abs(prediction['catboost_size_nm']-prediction['extra_trees_size_nm'])/width)
+
+    @staticmethod
+    def _constraints_hold(row,q):
+        if any(row.get(k)!=v for k,v in q['fixed'].items()): return False
+        if any(row.get(k) is None or not low <= row[k] <= high for k,(low,high) in q['bounds'].items()): return False
+        high,low=row.get('temp_assembly_high_c'),row.get('temp_assembly_low_c')
+        if high is not None and low is not None and high<low: return False
+        if row.get('ph_assembly') is not None and not 0<=row['ph_assembly']<=14: return False
+        return all(v is None or not k.startswith('time_') or v>=0 for k,v in row.items())
+
+    def generate(self, query):
+        q=self.validate_query(query)
+        families=self._families_for(q)
+        pool={}
+        evaluations=0
+        for f in families:
+            rng=np.random.default_rng(np.random.SeedSequence([q['seed'],int(f['family_id'][1:])]))
+            def objective(x):
+                nonlocal evaluations
+                vectors=np.atleast_2d(x.T if x.ndim==2 else x)
+                pairs=[self._recipe(f,w) for w in vectors]
+                predictions=self._predict([r for r,_ in pairs])
+                evaluations+=len(pairs)
+                losses=[]
+                for (row,w),p in zip(pairs,predictions):
+                    loss=self._loss(p,q)
+                    if not self._constraints_hold(row,q): loss+=1e6
+                    losses.append(loss)
+                    key=recipe_key(row,self.tool.fields)
+                    if key not in self.known and loss<1e6:
+                        pool.setdefault(key,{'recipe':row,'weights':w,'prediction':p,'loss':loss,'family':f})
+                return np.asarray(losses) if x.ndim==2 else losses[0]
+            differential_evolution(objective,[(0.,1.)]*len(f['anchors']),
+                                   init=rng.uniform(.01,1.,size=(q['population'],len(f['anchors']))),
+                                   rng=rng, maxiter=q['generations'],polish=False,
+                                   vectorized=True, updating='deferred',tol=0,atol=0)
+        ordered=sorted(pool.values(),key=lambda x:(x['loss'],recipe_key(x['recipe'],self.tool.fields)))
+        candidates=[]
+        for item in ordered[:q['limit']]:
+            candidates.append({'candidate_id':f'G{len(candidates)+1:04d}', 'recipe':item['recipe'],
+                               'prediction':item['prediction'], 'search_loss':item['loss'],
+                               'reference_ids':item['family']['reference_ids'],
+                               'family_id':item['family']['family_id']})
+        return {'schema_version':'inverse-design-v1', 'status':'search_only', 'query':q,
+                'model_version':self.tool.manifest['version'], 'eligible_families':len(families),
+                'forward_evaluations':evaluations,'novel_recipes_evaluated':len(pool), 'candidates':candidates}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -81,14 +212,17 @@ def main():
     parser.add_argument('--query', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    if not args.smoke:
-        parser.error('Search is not implemented in the F0 spine yet.')
     tool = Tier1()
-    result = {'kind':'forward_smoke_only', 'model_version':tool.manifest['version'],
-              'prediction':tool.predict([tool.rows[57]]).to_dict('records')[0]}
+    if args.smoke:
+        result = {'kind':'forward_smoke_only', 'model_version':tool.manifest['version'],
+                  'prediction':tool.predict([tool.rows[57]]).to_dict('records')[0]}
+    else:
+        if args.query is None: parser.error('--query is required unless --smoke is set.')
+        result=InverseDesigner(tool).generate(json.loads(args.query.read_text(encoding='utf-8-sig')))
     args.output.mkdir(parents=True, exist_ok=False)
-    (args.output/'smoke.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
-    print(json.dumps(result))
+    (args.output/('smoke.json' if args.smoke else 'run.json')).write_text(
+        json.dumps(result, ensure_ascii=False, indent=2,allow_nan=False), encoding='utf-8')
+    print(json.dumps({k:v for k,v in result.items() if k!='candidates'},ensure_ascii=False))
 
 
 if __name__ == '__main__':
