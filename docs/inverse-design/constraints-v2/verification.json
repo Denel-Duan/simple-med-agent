@@ -5,6 +5,8 @@
     "jointly_infeasible_conditions_rejected_before_model_inference",
     "narrow_numeric_bounds_generate_feasible_weight_domain",
     "constrained_out_paper_is_not_counted_as_effective_support",
+    "explicit_fixed_values_are_not_rounded_to_the_search_grid",
+    "ranges_with_no_representable_search_value_abstain",
     "closed_available_material_lists_preserved_and_unavailable_cargo_abstains",
     "unknown_material_identity_cannot_be_treated_as_absent",
     "prediction_rejections_explain_which_model_failed_the_target",

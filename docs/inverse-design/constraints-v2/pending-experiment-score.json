@@ -1,0 +1,95 @@
+{
+  "source": "operator_supplied_measurements",
+  "target": {
+    "low": 10,
+    "high": 15,
+    "shape": "discoidal"
+  },
+  "planned_formulations": 2,
+  "planned_batches": 6,
+  "completed_or_failed_batches": 0,
+  "preparation_failure_batches": 0,
+  "complete": false,
+  "confirmed_hit_formulations": 0,
+  "confirmed_failed_formulations": 0,
+  "pending_formulations": 2,
+  "formulation_joint_hit_rate": null,
+  "batch_joint_hit_rate": null,
+  "target_has_stable_hit": null,
+  "rule": "all_3_independent_preparations_hit_size_and_shape; preparation_failure_counts_as_failure",
+  "distinct_formulation_count": 2,
+  "outcomes": [
+    {
+      "candidate_id": "G0001",
+      "outcome": "pending",
+      "batches": [
+        {
+          "candidate_id": "G0001",
+          "batch_number": 1,
+          "status": "pending",
+          "observed_size_nm": null,
+          "observed_shape": null,
+          "size_hit": null,
+          "shape_hit": null,
+          "joint_hit": null
+        },
+        {
+          "candidate_id": "G0001",
+          "batch_number": 2,
+          "status": "pending",
+          "observed_size_nm": null,
+          "observed_shape": null,
+          "size_hit": null,
+          "shape_hit": null,
+          "joint_hit": null
+        },
+        {
+          "candidate_id": "G0001",
+          "batch_number": 3,
+          "status": "pending",
+          "observed_size_nm": null,
+          "observed_shape": null,
+          "size_hit": null,
+          "shape_hit": null,
+          "joint_hit": null
+        }
+      ]
+    },
+    {
+      "candidate_id": "G0002",
+      "outcome": "pending",
+      "batches": [
+        {
+          "candidate_id": "G0002",
+          "batch_number": 1,
+          "status": "pending",
+          "observed_size_nm": null,
+          "observed_shape": null,
+          "size_hit": null,
+          "shape_hit": null,
+          "joint_hit": null
+        },
+        {
+          "candidate_id": "G0002",
+          "batch_number": 2,
+          "status": "pending",
+          "observed_size_nm": null,
+          "observed_shape": null,
+          "size_hit": null,
+          "shape_hit": null,
+          "joint_hit": null
+        },
+        {
+          "candidate_id": "G0002",
+          "batch_number": 3,
+          "status": "pending",
+          "observed_size_nm": null,
+          "observed_shape": null,
+          "size_hit": null,
+          "shape_hit": null,
+          "joint_hit": null
+        }
+      ]
+    }
+  ]
+}

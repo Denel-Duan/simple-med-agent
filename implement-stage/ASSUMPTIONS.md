@@ -1,4 +1,6 @@
 # 逆向设计假设账本
+
+本账本保存 v1 历史规则；现行新增/覆盖规则见 `constraints-v2/ASSUMPTIONS.md`。
 <!-- ASK mode: never -->
 
 | ID | 未确定的问题 | 采用的规则 | Class | Source |

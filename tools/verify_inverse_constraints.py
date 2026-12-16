@@ -43,6 +43,16 @@ def main():
     assert lost_support['status']=='abstained' and lost_support['forward_evaluations']==0
     assert any(x['code']=='insufficient_feasible_paper_support' for x in lost_support['excluded_families'])
     checks.append('constrained_out_paper_is_not_counted_as_effective_support')
+    exact=engine.validate_query({**query,'fixed':{'apo_type':'22A_peptide',
+                                'temp_assembly_low_c':24.85,'time_assembly_h':.515}})
+    exact_family=engine._families_for(exact)[0]
+    row,_=engine._recipe(exact_family,exact_family['search_vertices'].mean(axis=0),exact)
+    assert row['temp_assembly_low_c']==24.85 and row['time_assembly_h']==.515
+    checks.append('explicit_fixed_values_are_not_rounded_to_the_search_grid')
+    no_grid=engine.generate({**query,'bounds':{'cargo_primary_ratio':[.18000001,.18000002]}})
+    assert no_grid['status']=='abstained' and no_grid['forward_evaluations']==0
+    assert any(x['code']=='no_representable_value' for x in no_grid['excluded_families'])
+    checks.append('ranges_with_no_representable_search_value_abstain')
     if args.stage!='numeric':
         availability={'apo':['22A_peptide'],'phos':['eSM'],'cargo':['docetaxel'],
                       'helper_lipid':[],'neutral_lipid':[],'surface_ligand':[],'solvent':['acetic_acid']}

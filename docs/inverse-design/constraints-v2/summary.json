@@ -1,0 +1,75 @@
+{
+  "status": "computational_candidates",
+  "fixed": {
+    "apo_type": "22A_peptide",
+    "temp_assembly_low_c": 24,
+    "time_assembly_h": 0.6
+  },
+  "available_materials": {
+    "apo": [
+      "22A_peptide"
+    ],
+    "phos": [
+      "eSM"
+    ],
+    "cargo": [
+      "docetaxel"
+    ],
+    "helper_lipid": [],
+    "neutral_lipid": [],
+    "surface_ligand": [],
+    "solvent": [
+      "acetic_acid"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "G0001",
+      "size_nm": 11.116806515026266,
+      "shape_score": 0.9455380766999526,
+      "cargo_primary_ratio": 0.160912,
+      "temperature_c": 24.0,
+      "assembly_time_h": 0.6,
+      "feasible_reference_papers": [
+        "002",
+        "182"
+      ],
+      "experiment_ready": false
+    },
+    {
+      "candidate_id": "G0002",
+      "size_nm": 11.08169665351471,
+      "shape_score": 0.9455380766999526,
+      "cargo_primary_ratio": 0.177054,
+      "temperature_c": 24.0,
+      "assembly_time_h": 0.6,
+      "feasible_reference_papers": [
+        "002",
+        "182"
+      ],
+      "experiment_ready": false
+    }
+  ],
+  "conflicting_query": {
+    "status": "abstained",
+    "forward_evaluations": 0,
+    "reasons": [
+      {
+        "code": "joint_constraints_infeasible_in_supported_hull",
+        "count": 1,
+        "message": "在已有数据支持的组合范围内无法同时满足这些条件"
+      },
+      {
+        "code": "insufficient_paper_support",
+        "count": 21,
+        "message": "该系列的文献支持数量不足"
+      },
+      {
+        "code": "fixed_context_mismatch",
+        "count": 2,
+        "message": "已有系列的固定材料或工艺与请求不一致"
+      }
+    ]
+  },
+  "experimental_hit_rate": null
+}

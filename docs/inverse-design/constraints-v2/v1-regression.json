@@ -1524,6 +1524,10 @@
       "uncertainty": "not_calibrated",
       "experimental_hit_rate": null
     },
+    "experiment_policy": {
+      "independent_preparations_per_formulation": 3,
+      "formulation_hit_requires_all_batches": true
+    },
     "searched_families": [
       {
         "family_id": "F0012",
@@ -2215,6 +2219,10 @@
         "uncertainty": "not_calibrated",
         "experimental_hit_rate": null
       },
+      "experiment_policy": {
+        "independent_preparations_per_formulation": 3,
+        "formulation_hit_requires_all_batches": true
+      },
       "searched_families": [],
       "candidates": []
     },
@@ -2418,6 +2426,10 @@
         "min_output_distance": 0.1,
         "uncertainty": "not_calibrated",
         "experimental_hit_rate": null
+      },
+      "experiment_policy": {
+        "independent_preparations_per_formulation": 3,
+        "formulation_hit_requires_all_batches": true
       },
       "searched_families": [
         {
@@ -2683,6 +2695,10 @@
         "min_output_distance": 0.1,
         "uncertainty": "not_calibrated",
         "experimental_hit_rate": null
+      },
+      "experiment_policy": {
+        "independent_preparations_per_formulation": 3,
+        "formulation_hit_requires_all_batches": true
       },
       "searched_families": [
         {
@@ -2961,6 +2977,10 @@
         "uncertainty": "not_calibrated",
         "experimental_hit_rate": null
       },
+      "experiment_policy": {
+        "independent_preparations_per_formulation": 3,
+        "formulation_hit_requires_all_batches": true
+      },
       "searched_families": [],
       "candidates": []
     }
@@ -3152,6 +3172,10 @@
       "min_output_distance": 0.1,
       "uncertainty": "not_calibrated",
       "experimental_hit_rate": null
+    },
+    "experiment_policy": {
+      "independent_preparations_per_formulation": 3,
+      "formulation_hit_requires_all_batches": true
     },
     "searched_families": [
       {
@@ -3683,6 +3707,10 @@
       "min_output_distance": 0.1,
       "uncertainty": "not_calibrated",
       "experimental_hit_rate": null
+    },
+    "experiment_policy": {
+      "independent_preparations_per_formulation": 3,
+      "formulation_hit_requires_all_batches": true
     },
     "searched_families": [
       {

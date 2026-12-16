@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "comparisons": [
+    {
+      "example": "example_10_15",
+      "same_recipes_and_predictions": true,
+      "old_count": 3,
+      "new_count": 3
+    },
+    {
+      "example": "example_core_shell",
+      "same_recipes_and_predictions": true,
+      "old_count": 3,
+      "new_count": 3
+    },
+    {
+      "example": "example_lovastatin",
+      "same_recipes_and_predictions": true,
+      "old_count": 3,
+      "new_count": 3
+    }
+  ]
+}
