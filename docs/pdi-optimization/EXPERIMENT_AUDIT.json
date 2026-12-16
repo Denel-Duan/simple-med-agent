@@ -1,0 +1,33 @@
+{
+  "audit_skill": "experiment-audit",
+  "date": "2026-12-17",
+  "agent_id": "/root/pdi_optimization_integrity",
+  "verdict_id": "/root/pdi_optimization_integrity/round1",
+  "trace_path": "docs/pdi-optimization/EXPERIMENT_AUDIT.md",
+  "reviewer_model": "unknown",
+  "reviewer_reasoning_requested": "ultra",
+  "reviewer_reasoning_observed": "unknown",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "audited_commit": "83ac766bbdf5bee339bdccf114d2d1f5823cf991",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "reason_code": "reused_internal_development_validation",
+  "checks": {
+    "gt_provenance": {"status": "PASS", "details": "All 229 measured worksheet labels, paper IDs, input-only features and grouped boundaries verified."},
+    "score_normalization": {"status": "PASS", "details": "Raw PDI errors and accepted-count risk denominators."},
+    "result_existence": {"status": "PASS", "details": "27 metrics, nine summaries, 198 risk rows and all diagnostics recomputed; models exist locally; 687 v3/v3b predictions identical."},
+    "dead_code": {"status": "PASS", "details": "Configured selections, reported metrics and post hoc diagnostics are on executed paths."},
+    "scope": {"status": "WARN", "details": "One dataset, reused development folds and sequential fixed TabPFN addition; no new external/prospective validation."},
+    "eval_type": "real_gt_internal_development_oof"
+  },
+  "claims": [
+    {"id": "descriptively_better_tabpfn_point_scores_on_reused_folds", "impact": "supported_with_qualifiers"},
+    {"id": "reliable_low_pdi_screening", "impact": "unsupported"},
+    {"id": "calibrated_experimental_success_probability", "impact": "unsupported"},
+    {"id": "external_generalization_or_joint_three_endpoint_success", "impact": "unsupported"}
+  ],
+  "blocking_numerical_or_implementation_corrections": [],
+  "external_validation": false,
+  "prospective_experiments": 0
+}

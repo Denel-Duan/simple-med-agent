@@ -16,3 +16,5 @@
 ## 科学审计
 
 按 experiment-audit 采用fresh原生审阅者、ultra、新上下文。无用户reviewer覆盖、无项目`.aris/reviewer.json`，此前确认`reviewer_route.py`辅助工具缺失；按宿主模型继承，不虚构实际版本。记录same-family/provisional，不作为科学有效性或独立跨模型验收。
+
+最终审阅：总体WARN，A/B/C/D/F通过，E因复用内部开发验证保留WARN；无阻塞性数值或实现问题。原始回复和结构化结果保存在 `docs/pdi-optimization/EXPERIMENT_AUDIT.md/json`。原生请求effort=ultra，审阅者实际版本与实际effort未暴露；不声称独立跨模型验收。

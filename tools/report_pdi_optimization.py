@@ -153,6 +153,12 @@ def main():
         'python tools/run_pdi_tabpfn.py --output <新目录>',
         'python tools/predict_pdi_tabpfn.py --model <结果目录>/pdi_tabpfn.joblib --recipes examples/pdi/generated_candidates.json --output <新CSV>',
         '```', '']
+    if (dest/'EXPERIMENT_AUDIT.json').exists():
+        lines+=['## 实验完整性审计', '',
+                '总体WARN：数值、标签、分组、文件和执行路径核查通过，但仍为复用数据的内部开发比较。'
+                '没有阻塞性数值/实现问题；不构成外部验证、实验成功或可靠低PDI筛选的证明。'
+                '审阅为same-family/provisional，实际模型版本和实际effort未暴露；完整意见见 '
+                '[审计报告](EXPERIMENT_AUDIT.md)。', '']
     (dest/'REPORT.md').write_text('\n'.join(lines),encoding='utf-8')
     print(summary.to_string(index=False))
 

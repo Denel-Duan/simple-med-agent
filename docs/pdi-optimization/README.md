@@ -9,6 +9,7 @@
 - `evidence/tabpfn/`：固定规格TabPFN的逐条折外预测、分组、训练折选列、环境、v3/v3b差异及dtype提示说明。
 - `comparison.png/pdf`、`risk_coverage.png/pdf`：完整结果图。
 - `local_model_paths.json`：实际本地模型路径。TabPFN约335MB，未添加到Git或在线服务。
+- [审计报告](EXPERIMENT_AUDIT.md)：总体WARN来自复用内部开发验证；未发现阻塞性数值/实现问题。审阅为同家族provisional，不代表科学效果验收。
 
 ## 复跑
 
