@@ -16,3 +16,7 @@
 ## 审计路由
 
 按 experiment-audit 使用 fresh native reviewer；用户无 reviewer 覆盖，项目无 `.aris/reviewer.json`，ARIS_REPO 未设置，工具目录及技能目录无 `reviewer_route.py`。原生新上下文、ultra；遵守宿主模型继承约束，不虚构具体版本。记录 same-family/provisional，不能描述为独立跨模型或科学验收。
+
+## 审计修正记录
+
+第一轮 WARN 的三项修正均不改变已保存模型或 OOF 数字：澄清全缺失数值输入列的零编码（不是目标标签填零）；图表明确误推荐率只对有接收的重复取均值并展示有效重复数；接通 inner_folds/residual_quantile 配置，值保持原实验的 3/.9。自动复核新增编码和配置传递检查并通过；原始执行源快照未覆盖，保留审计前的真实运行代码。

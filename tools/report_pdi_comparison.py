@@ -48,11 +48,12 @@ def main():
         ax.legend(fontsize=8)
     fig.suptitle('Internal grouped OOF, seed 17; 229 records / 74 papers')
     fig.savefig(dest/'pdi_oof.png',dpi=200);fig.savefig(dest/'pdi_oof.pdf');plt.close(fig)
-    fig,axes=plt.subplots(1,2,figsize=(9,4.8))
-    fig.subplots_adjust(left=.08,right=.98,bottom=.30,top=.83,wspace=.28)
+    fig,axes=plt.subplots(1,2,figsize=(9,5.1))
+    fig.subplots_adjust(left=.08,right=.98,bottom=.30,top=.78,wspace=.28)
     colors={'Neighbor':'#216b99','Regression':'#bb6339'}
     markers={'margin_0.00':'o','margin_0.03':'^','margin_0.05':'D','inner_residual90':'s'}
     for ax,threshold in zip(axes,[.2,.3]):
+        small=[]
         for route in colors:
             part=table[(table.scope=='full_229')&(table.route==route)&(table.pdi_threshold==threshold)]
             for _,row in part.iterrows():
@@ -60,14 +61,20 @@ def main():
                 marker=markers[row.policy]
                 ax.scatter(100*row.coverage_mean,100*row.false_low_rate_mean,color=colors[route],marker=marker,
                            s=45,alpha=.8)
+                if row.n_seeds_with_acceptance<3:
+                    small.append(f'{route} {row.policy}: n={int(row.n_seeds_with_acceptance)}')
         ax.set(xlabel='Accepted fraction (%)',ylabel='False-low rate among accepted (%)',
                title=f'PDI upper threshold = {threshold:.2f}',xlim=(-2,102),ylim=(-2,102))
         ax.grid(alpha=.2)
+        if small:
+            ax.text(.98,.98,'\n'.join(small),ha='right',va='top',transform=ax.transAxes,fontsize=6.5,
+                    bbox={'facecolor':'white','alpha':.8,'edgecolor':'#dddddd'})
     handles=[Line2D([0],[0],marker='o',color=color,linestyle='none',label=route) for route,color in colors.items()]
     handles += [Line2D([0],[0],marker=marker,color='#555555',linestyle='none',label=policy)
                 for policy,marker in markers.items()]
     fig.legend(handles=handles,loc='lower center',ncol=3,fontsize=8,bbox_to_anchor=(.5,.04))
-    fig.suptitle('Mean of 3 grouped repetitions; not experimental success probabilities',fontsize=12)
+    fig.suptitle('Coverage: mean over all 3 repetitions; false-low rate: mean over nonempty repetitions\n'
+                 'n labels show fewer than 3 defined rates; not experimental success probabilities',fontsize=10)
     fig.savefig(dest/'pdi_risk_coverage.png',dpi=200);fig.savefig(dest/'pdi_risk_coverage.pdf');plt.close(fig)
     lines=['# PDI 近邻估计与独立回归对照', '',
            '这是一轮使用文献实测 PDI 标签的内部重复分组验证，不是新处方实验或独立外部验证。'
@@ -85,13 +92,14 @@ def main():
             '不使用最终实测 Size/Shape 或其他输出作输入。', '',
             '## 低 PDI 误推荐与覆盖率', '',
             '阈值 0.20/0.30 是预先固定的计算示例，不是行业统一界值。误推荐率=接收且实测超阈值的数目÷接收数。'
-            '不接收任何样本时误推荐率为空，不记为 0%。以下计数顺序为种子 17/42/83。', '',
-            '| PDI 上限 | 方法 | 规则 | 接收数/次 | 误推荐数/次 | 平均覆盖率 | 平均误推荐率 |',
-            '|---|---|---|---|---|---:|---:|']
+            '不接收任何样本时误推荐率为空，不记为 0%。覆盖率对全部三次取均值，误推荐率仅对有接收的重复取均值；'
+            '“有效重复数”列给出该分母，不能把一次零误推荐当作三次均验证。以下计数顺序为种子 17/42/83。', '',
+            '| PDI 上限 | 方法 | 规则 | 接收数/次 | 误推荐数/次 | 平均覆盖率 | 平均误推荐率 | 有效重复数 |',
+            '|---|---|---|---|---|---:|---:|---:|']
     for _,r in table[(table.scope=='full_229')&table.route.isin(['Neighbor','Regression'])].iterrows():
         rate='无接收' if pd.isna(r.false_low_rate_mean) else f'{100*r.false_low_rate_mean:.1f}%'
         lines.append(f'| {r.pdi_threshold:.2f} | {r.route} | {r.policy} | {r.accepted_per_seed} | '
-                     f'{r.false_low_per_seed} | {100*r.coverage_mean:.1f}% | {rate} |')
+                     f'{r.false_low_per_seed} | {100*r.coverage_mean:.1f}% | {rate} | {r.n_seeds_with_acceptance}/3 |')
     lines+=['', 'inner_residual90 是根据内层折外正残差加的经验余量，不是经独立校准的置信上界；'
             '内层参数选择可能使余量乐观，因此必须看外层风险表现。表中所有规则均展示，不事后挑一条宣称已验证。'
             '少数规则出现零次误推荐，但接收数量极少，且有些重复完全不接收；不能据此宣称零风险或稳定可靠。', '',

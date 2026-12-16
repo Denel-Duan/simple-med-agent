@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -68,8 +69,39 @@ def main():
         predictor=PDIPredictor.load(dest/f'pdi_{name}.joblib')
         pd.testing.assert_frame_equal(predictor.predict(rows),predictor.predict(contaminated))
     checks.append('both_saved_models_ignore_final_measured_outputs_and_ids_at_inference')
+    # Verify the internal all-missing-column fallback is explicit and remains input-only.
+    neighbor=PDIPredictor.load(dest/'pdi_neighbor.joblib').bundle['model']
+    numeric=neighbor.preprocessor.named_transformers_['numeric']
+    imputer=numeric.named_steps['impute']
+    numeric_columns=neighbor.preprocessor.transformers_[0][2]
+    from rhdl_tier1.pdi_models import feature_frame
+    full_frame,_=feature_frame([r for r in tool.rows if r.get('PDI') is not None],tool.dictionary,tool.fields)
+    empty=full_frame[numeric_columns].isna().all().to_numpy()
+    assert empty.sum()==8
+    assert np.all(imputer.statistics_[empty]==0)
+    assert set(np.flatnonzero(empty))<=set(imputer.indicator_.features_)
+    checks.append('eight_all_missing_numeric_inputs_have_zero_encoding_and_missing_indicators_not_zero_labels')
+    from run_pdi_comparison import select_route
+    tiny=pd.DataFrame({'x':np.arange(12,dtype=float)})
+    yy=np.asarray([.1,.2,.4,.3,.5,.2,.1,.6,.5,.7,.4,.3]);gg=np.repeat(np.arange(4),3)
+    def median_prediction(params,frame,y,cats,train,test,seed):return np.full(len(test),np.median(y[train]))
+    with patch('run_pdi_comparison.fit_predict',side_effect=median_prediction) as mock:
+        _,margin,_,splits=select_route([{'algorithm':'test'}],tiny,yy,gg,[],17,inner_folds=2,residual_quantile=0.)
+        assert len(splits)==2 and mock.call_count==2
+        pred=np.empty(len(yy))
+        for a,b in splits:pred[b]=np.median(yy[a])
+        assert margin==float(np.maximum(yy-pred,0).min())
+    # These are the exact values recorded for the completed experiment.
+    cfg=json.loads((dest/'config.json').read_text(encoding='utf-8'))
+    assert cfg['inner_folds']==3 and cfg['residual_quantile']==.9
+    import ast
+    tree=ast.parse((ROOT/'tools/run_pdi_comparison.py').read_text(encoding='utf-8'))
+    calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='select_route']
+    assert len(calls)==2 and all({'inner_folds','residual_quantile'}<=set(k.arg for k in n.keywords) for n in calls)
+    checks.append('inner_fold_and_residual_quantile_configurations_reach_both_selection_calls')
     result={'status':'PASS','checks':checks,'primary_distinct_records':229,'repeats_are_not_independent_samples':True,
-            'external_validation':False,'experimental_hit_rate':None}
+            'external_validation':False,'experimental_hit_rate':None,
+            'all_missing_numeric_features':[c for c,flag in zip(numeric_columns,empty) if flag]}
     (dest/'independent_recompute.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(json.dumps(result))
 

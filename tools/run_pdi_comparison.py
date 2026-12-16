@@ -31,8 +31,8 @@ def fit_predict(params,frame,y,cats,train,test,seed):
     return model.predict(frame.iloc[test])
 
 
-def select_route(options,frame,y,groups,cats,seed):
-    splits=list(GroupKFold(n_splits=3,shuffle=True,random_state=seed).split(frame,y,groups))
+def select_route(options,frame,y,groups,cats,seed,inner_folds=3,residual_quantile=.9):
+    splits=list(GroupKFold(n_splits=inner_folds,shuffle=True,random_state=seed).split(frame,y,groups))
     candidates=[];oofs=[]
     for params in options:
         pred=np.full(len(y),np.nan)
@@ -44,7 +44,7 @@ def select_route(options,frame,y,groups,cats,seed):
     index=int(np.argmin([c['inner_mae'] for c in candidates]))
     selected=candidates[index]
     residual=np.maximum(y-oofs[index],0)
-    margin=float(np.quantile(residual,.9,method='higher'))
+    margin=float(np.quantile(residual,residual_quantile,method='higher'))
     return selected['params'],margin,candidates,splits
 
 
@@ -101,7 +101,8 @@ def main():
                                'Nearest1':(fit_predict({'algorithm':'Neighbor','k':1},frame,y,cats,train,test,seed),0.,
                                            {'algorithm':'Neighbor','k':1})}
                 for route,grid in options.items():
-                    params,margin,candidates,inner=select_route(grid,xtrain,yt,groups,cats,seed+fold)
+                    params,margin,candidates,inner=select_route(grid,xtrain,yt,groups,cats,seed+fold,
+                        inner_folds=cfg['inner_folds'],residual_quantile=cfg['residual_quantile'])
                     prediction=fit_predict(params,frame,y,cats,train,test,seed+fold)
                     route_results[route]=(prediction,margin,params)
                     selection.append({'scope':scope,'seed':seed,'outer_fold':fold,'route':route,
@@ -158,7 +159,8 @@ def main():
     pd.DataFrame(summaries).to_csv(dest/'metrics_summary.csv',index=False)
     # Fit both routes on all PDI-labeled records; this fit is not validation evidence.
     for route,grid in options.items():
-        params,margin,candidates,splits=select_route(grid,frame,y,refs,cats,cfg['final_model_seed'])
+        params,margin,candidates,splits=select_route(grid,frame,y,refs,cats,cfg['final_model_seed'],
+            inner_folds=cfg['inner_folds'],residual_quantile=cfg['residual_quantile'])
         model=PDIRegressor(params,cats,cfg['final_model_seed']).fit(frame,y)
         bundle={'version':'rhdl-pdi-exploratory-20261217','route':route,'model':model,
                 'dictionary':tool.dictionary,'fields':tool.fields,'training_ids':ids.tolist(),'training_refs':refs.tolist(),

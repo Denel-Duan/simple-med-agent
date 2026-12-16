@@ -5,10 +5,22 @@
     "stored_outer_and_inner_splits_keep_validation_papers_out_of_training",
     "all_229_or_228_records_per_repeat_and_metrics_recompute_exactly",
     "risk_counts_and_empty_acceptance_denominators_recompute",
-    "both_saved_models_ignore_final_measured_outputs_and_ids_at_inference"
+    "both_saved_models_ignore_final_measured_outputs_and_ids_at_inference",
+    "eight_all_missing_numeric_inputs_have_zero_encoding_and_missing_indicators_not_zero_labels",
+    "inner_fold_and_residual_quantile_configurations_reach_both_selection_calls"
   ],
   "primary_distinct_records": 229,
   "repeats_are_not_independent_samples": true,
   "external_validation": false,
-  "experimental_hit_rate": null
+  "experimental_hit_rate": null,
+  "all_missing_numeric_features": [
+    "cargo_tertiary_desc_mw_g_mol",
+    "cargo_tertiary_desc_logp_approx",
+    "cargo_tertiary_desc_cargo_size_nm",
+    "cargo_tertiary_desc_cargo_zeta_mv",
+    "helper_lipid_weighted_mw_g_mol_weight",
+    "helper_lipid_weighted_peg_mw_da_weight",
+    "helper_lipid_weighted_net_charge_weight",
+    "cargo_weighted_logp_approx_weight"
+  ]
 }
