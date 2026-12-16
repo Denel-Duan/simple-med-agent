@@ -27,7 +27,7 @@ result = InverseDesigner().generate({"low":10, "high":15, "shape":"discoidal"})
 
 参考范围为冻结 534 条 ID 中排除文献 111、150 后的 531 条。按类别、整数、溶剂比例和缺失模式分系列，只在同一上下文内搜索。Apo 固定为 1，保持原始 molar/weight basis 和 none/0/空白语义。至少三个不同输入才形成系列；不会根据目标的实测标签挑选参考点。
 
-搜索用参考输入的凸组合，保留配比/温度/时间的联动，避免独立拼接各列极值。算法使用 [SciPy 的差分进化](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.differential_evolution.html)，固定 seed，默认每系列 24 个初始点、8 代。数值先按实验输入精度取整，再用实际输出重新推理；并与全部 610 个历史输入及固定库排除重复。这里的“新”表示新的输入组合，不表示新分子或专利新颖性。
+搜索用参考输入的凸组合，保留配比/温度/时间的联动，避免独立拼接各列极值。算法使用 [SciPy 的差分进化](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.differential_evolution.html)，固定 seed，默认每系列 24 个初始点、8 代。仅可变字段取整（比例 6 位、温度 1 位、pH 2 位、时间 3 位小数），固定字段保留历史原始精度；然后用实际输出重新推理。fixed 数值约束精确匹配历史原值；去重时则对固定及可变字段统一按上述精度建立键，与全部 610 个历史输入及固定库比较。这里的“新”表示新的输入组合，不表示新分子或专利新颖性。
 
 目前有 24 个系列，默认 `min_papers=2` 下可用 3 个系列。这个数量不是查询覆盖率，也不是外部验证结果。显式设为 1 可以做单篇系列探索，会保留相应风险标记。
 
