@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:8503/",
+  "original_project_sidebar": true,
+  "right_chat_beside_core_workspace": true,
+  "chat_composer_in_view": true,
+  "provider_smoke": "not_run",
+  "no_chat_sent": true
+}
