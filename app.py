@@ -7843,7 +7843,7 @@ def run_pareto_recommendation(
 
 def render_real_ml_recommender_panel(df_main: Optional[pd.DataFrame]) -> None:
     """替换旧推荐后端，保留原调用入口。"""
-    from rhdl_tier1.ui import render_inverse
+    from rhdl_tier1.workflow_ui import render_inverse
     render_inverse()
 
 def render_knowledge_tab(df_main: Optional[pd.DataFrame]) -> None:
@@ -8108,7 +8108,7 @@ def _candidate_defaults_from_bundle(bundle: Dict[str, Any]) -> Dict[str, Any]:
 
 def render_real_catboost_prediction_panel(df_main: Optional[pd.DataFrame]) -> None:
     """替换旧预测后端，保留原调用入口。"""
-    from rhdl_tier1.ui import render_forward
+    from rhdl_tier1.workflow_ui import render_forward
     render_forward()
 
 
