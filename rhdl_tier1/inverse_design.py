@@ -300,7 +300,7 @@ class InverseDesigner:
                 rejected['local_stability']+=1
                 continue
             risks=['unmeasured_formulation','heuristic_gates_not_calibrated','protocol_review_required']
-            if len(f['reference_papers'])==1: risks.append('single_paper_support')
+            if len(f['feasible_reference_papers'])==1: risks.append('single_paper_support')
             candidates.append({'candidate_id':f'G{len(candidates)+1:04d}', 'recipe':item['recipe'],
                                'prediction':item['prediction'], 'search_loss':item['loss'],
                                'reference_ids':f['reference_ids'], 'reference_papers':f['reference_papers'],
@@ -338,6 +338,8 @@ class InverseDesigner:
                 'policy':{'min_shape_score':.8,'size_gate':'both_models_in_half_open_target_interval',
                           'local_weight_shift':.02,'min_reference_distance':.05,'min_output_distance':.1,
                           'uncertainty':'not_calibrated','experimental_hit_rate':None},
+                'experiment_policy':{'independent_preparations_per_formulation':3,
+                                     'formulation_hit_requires_all_batches':True},
                 'searched_families':[{**{k:f[k] for k in ('family_id','reference_ids','reference_papers','bounds','output_bounds',
                                                          'feasible_reference_papers','feasible_reference_ids')},
                                       'feasible_weight_vertices':f['search_vertices'].tolist()} for f in families],
@@ -362,6 +364,8 @@ def export_run(result, output):
                         'risk_flags':'|'.join(c['risk_flags'])})
     columns=None if records else ['candidate_id','predicted_size_nm','target_shape','experiment_ready']
     pd.DataFrame(records,columns=columns).to_csv(output/'candidates.csv',index=False,encoding='utf-8-sig')
+    from .inverse_experiments import experiment_template
+    experiment_template(result).to_csv(output/'experiment_log.csv',index=False,encoding='utf-8-sig')
 
 
 def main():

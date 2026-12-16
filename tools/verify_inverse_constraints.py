@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 
 import numpy as np
+import pandas as pd
+import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from rhdl_tier1.inverse_design import InverseDesigner
@@ -72,6 +74,61 @@ def main():
         checks.append('malformed_material_and_query_inputs_raise_clear_errors')
     result={'status':'PASS','checks':checks,'fixed_conditions':run,'jointly_infeasible':impossible,'narrow_bounds':narrow,
             'experimental_hit_rate':None}
+    if args.stage is None:
+        from rhdl_tier1.inverse_experiments import experiment_template, score_experiments
+        from rhdl_tier1.inverse_design import export_run
+        template=experiment_template(run)
+        pending=score_experiments(run,template)
+        assert len(template)==3*len(run['candidates'])
+        assert not pending['complete'] and pending['formulation_joint_hit_rate'] is None
+        assert template.observed_size_nm.eq('').all() and template.observed_shape.eq('').all()
+        checks.append('experiment_template_has_only_pending_batches_and_no_imputed_measurements')
+        # Synthetic TEST annotations exercise the scorer; these are NOT experimental data.
+        measured=template.copy()
+        measured['status']='completed'
+        measured['observed_size_nm']=12.
+        measured['observed_size_nm']=measured['observed_size_nm'].astype(object)
+        measured['observed_shape']='盘状'
+        scored=score_experiments(run,measured)
+        assert scored['complete'] and scored['formulation_joint_hit_rate']==1
+        assert scored['distinct_formulation_count']==len(run['candidates'])
+        checks.append('joint_measurement_scoring_uses_independent_formulations_not_measurement_count')
+        measured.loc[0,['status','observed_size_nm','observed_shape','failure_reason']]=['preparation_failed','','','TEST precipitated']
+        scored=score_experiments(run,measured)
+        assert scored['preparation_failure_batches']==1
+        assert scored['confirmed_failed_formulations']==1
+        assert scored['formulation_joint_hit_rate']==(len(run['candidates'])-1)/len(run['candidates'])
+        checks.append('failed_preparation_stays_in_the_denominator_and_breaks_reproducible_hit')
+        measured.loc[0,['status','observed_size_nm','observed_shape','failure_reason']]=['completed',15.,'discoidal','']
+        scored=score_experiments(run,measured)
+        assert scored['confirmed_failed_formulations']==1 # half-open high boundary
+        measured.loc[0,['observed_size_nm','observed_shape']]=[12.,'mixed']
+        assert score_experiments(run,measured)['confirmed_failed_formulations']==1
+        measured.loc[0,'observed_shape']='uncertain'
+        assert score_experiments(run,measured)['confirmed_failed_formulations']==1
+        checks.append('size_boundary_mixed_and_uncertain_shape_do_not_count_as_joint_hits')
+        for bad in (measured.iloc[:-1],pd.concat([measured,measured.iloc[:1]],ignore_index=True)):
+            try: score_experiments(run,bad)
+            except ValueError: pass
+            else: raise AssertionError('Incomplete/duplicated plan accepted')
+        checks.append('missing_and_duplicate_experiment_rows_cannot_inflate_hit_rate')
+        partial=measured.copy()
+        partial.loc[0,['status','observed_size_nm','observed_shape','failure_reason']]=['pending','','','']
+        assert score_experiments(run,partial)['formulation_joint_hit_rate'] is None
+        # Poisoning model predictions must not alter the experimental score.
+        import copy
+        poisoned=copy.deepcopy(run)
+        for c in poisoned['candidates']: c['prediction']={k:999999 for k in c['prediction']}
+        assert score_experiments(poisoned,measured)==score_experiments(run,measured)
+        checks.append('pending_prevents_final_rate_and_model_predictions_are_not_experimental_truth')
+        with tempfile.TemporaryDirectory() as temp:
+            dest=Path(temp)/'export'
+            export_run(run,dest)
+            actual=pd.read_csv(dest/'experiment_log.csv',keep_default_na=False)
+            assert score_experiments(run,actual)==pending
+            empty=experiment_template(impossible)
+            assert score_experiments(impossible,empty)['formulation_joint_hit_rate'] is None
+        checks.append('experiment_csv_roundtrip_and_empty_recommendation_remain_unscored')
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
