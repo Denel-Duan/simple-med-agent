@@ -17,7 +17,9 @@ for name in ('example_10_15','example_core_shell','example_lovastatin'):
                                    'missing_input_fields':c['missing_input_fields']} for c in run['candidates']]})
 (dest/'summary.json').write_text(json.dumps({'computational_examples':records,
     'experimental_hit_rate':None,'external_validation':False},ensure_ascii=False,indent=2),encoding='utf-8')
+versions={p:importlib.metadata.version(p) for p in ('numpy','pandas','scipy','catboost','openpyxl')}
 (dest/'environment.json').write_text(json.dumps({'python':platform.python_version(),
-    'packages':{p:importlib.metadata.version(p) for p in ('numpy','pandas','scipy','catboost')}},indent=2),encoding='utf-8')
+    'packages':versions},indent=2),encoding='utf-8')
+(dest/'requirements.txt').write_text(''.join(f'{p}=={v}\n' for p,v in versions.items()),encoding='utf-8')
 for r in records:
     print(r['example'],r['status'],[(c['candidate_id'],round(c['predicted_size_nm'],3)) for c in r['candidates']])

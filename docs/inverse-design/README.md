@@ -4,9 +4,10 @@
 
 ## 运行
 
-在仓库目录、安装现有 `requirements.txt` 的环境中执行（本次具体依赖版本见 `environment.json`）：
+在仓库目录、Python 3.11 环境中执行（本次具体依赖版本见 `environment.json`）：
 
 ```powershell
+python -m pip install -r docs/inverse-design/requirements.txt
 python -m rhdl_tier1.inverse_design --query examples/inverse-design/discoidal_10_15.json --output runs/my_inverse_01
 python tools/verify_inverse_design.py --output runs/verification.json
 ```
