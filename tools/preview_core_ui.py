@@ -34,6 +34,7 @@ def main():
         page.wait_for_timeout(1200)
         skip=app.get_by_role('button',name='跳过教程',exact=True)
         if skip.count() and skip.is_visible():skip.click();page.wait_for_timeout(1000)
+        app.get_by_text('预测摘要',exact=True).wait_for(timeout=60000)
         app.get_by_role('button',name='运行预测',exact=True).click()
         app.get_by_text('12.32 nm',exact=True).wait_for(timeout=60000)
         app.get_by_role('button',name='下载处方和预测',exact=True).wait_for()

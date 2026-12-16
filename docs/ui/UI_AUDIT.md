@@ -62,3 +62,13 @@ The UI persistence, provenance, conservative abstention and tested input semanti
 Full mobile scrolling to results, every tutorial step, authenticated pages, live chat/backend behavior, remote PFN inference and cross-browser behavior were not independently exercised. Stable tutorial selector keys and routing were checked in source. These are scope limits, not observed failures.
 
 Exact source/artifact hashes and A–F evidence are recorded in `UI_AUDIT.json`. Only the two requested audit reports were written by this reviewer.
+
+## Incremental deployment-entry review: PASS
+
+Reviewed at 2026-12-16T13:21:32.492874+00:00 against `f5816e97b62d080a4e8a43c6723a1a7be60f3d2c`. The executor reported a deployed new-navigation/old-body mismatch associated with cached `rhdl_tier1.ui` rendering wrappers. The production change is exactly two import lines: `app.py:7846` now imports `workflow_ui.render_inverse`, and `app.py:8111` imports `workflow_ui.render_forward`. Public `ui.py` wrappers remain compatible. Independently confirmed `ui.py`, `workflow_ui.py` and `runtime.py` are unchanged from that commit. No algorithm, asset, threshold or parameter change is part of this increment.
+
+Independent bounded verification extracted and executed the two actual app entry functions with mocked `workflow_ui` render targets and legacy `ui` wrappers configured to raise if called. Both dispatched successfully to the new targets; neither legacy wrapper ran. This verifies import dispatch, not the production server cache lifecycle.
+
+The existing AppTest suite covers the public wrappers (`tools/test_core_workflows_ui.py:24`, `:78`) and actual app navigation through both entries (`:102`). The executor reports the full existing core AppTest rerun passed after this increment; its verification JSON is unchanged. This reviewer did not repeat that whole suite. `tools/preview_core_ui.py:37` additionally waits for “预测摘要”, so subsequent browser checks must observe the new workflow body before testing prediction. No post-increment production browser refresh is independently certified here.
+
+Scoped PASS and same-family/provisional acceptance remain unchanged. Source/artifact hashes in the JSON are refreshed to this incremental snapshot.
