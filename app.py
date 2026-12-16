@@ -8214,6 +8214,26 @@ def render_page_navigation() -> str:
     if st.session_state.get("active_page") not in pages:
         st.session_state.active_page = "首页概览"
 
+    st.markdown('''<style>
+    .st-key-main-function-nav [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important; gap: 10px !important;
+    }
+    .st-key-main-function-nav [data-testid="stColumn"] {
+        flex: 1 0 138px !important; width: auto !important;
+        min-width: 138px !important;
+    }
+    .st-key-main-function-nav .stButton > button {
+        height: auto !important; min-height: 44px !important;
+        padding: 9px 12px !important;
+    }
+    .st-key-main-function-nav .stButton > button,
+    .st-key-main-function-nav [data-testid="stMarkdownContainer"],
+    .st-key-main-function-nav .stButton > button p {
+        white-space: normal !important; overflow: visible !important;
+        text-overflow: clip !important; word-break: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+    </style>''', unsafe_allow_html=True)
     st.markdown('<div class="nav-panel">', unsafe_allow_html=True)
     with st.container(key="main-function-nav"):
         cols = st.columns(len(pages))
