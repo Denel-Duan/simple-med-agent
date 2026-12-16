@@ -1,0 +1,10 @@
+{
+  "kind": "forward_smoke_only",
+  "model_version": "rhdl-tier1-20261216",
+  "prediction": {
+    "predicted_size_nm": 12.317536328523857,
+    "p_discoidal": 0.950892408914233,
+    "p_spherical": 0.03905089923885651,
+    "p_core_shell_structure": 0.010056691846910458
+  }
+}
