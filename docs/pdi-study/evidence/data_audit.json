@@ -1,0 +1,11 @@
+{
+  "records": 229,
+  "papers": 74,
+  "missing_pdi": 381,
+  "quality_flag_id": "F0312",
+  "quality_flag_value": 1.227,
+  "no_output_or_id_features": true,
+  "excel_label_match": true,
+  "feature_columns": 211,
+  "missing_numeric_features": 18366
+}

@@ -1,0 +1,17 @@
+# PDI 实验记录
+
+状态：DONE（计算实验；新处方实测为 0）。
+
+- 主分析：229 条、74 篇文献、外层 5 折×3 种子；每折内层 3 折选参。
+- 对照：Median、Nearest1、Neighbor、Regression；主分析与标记值敏感性分析均已完成。
+- 本地完整输出：`D:/desktop/rhdl药物设计/Tier1/results/pdi_routes_20261217_v1`。
+- 结果：两条路线当前均不支持可靠的跨文献 PDI 预测；不作为线上逆向推荐硬门槛。
+- 规则：未修改原始 Excel，未沿用 Size 的删行，没有按 OOF 误差追加删样本。
+- 配置范围在训练前写定，未因外层结果追加搜索；最终独立回归在全量 229 条上选中 CatBoost（深度 5，350 轮），最终近邻选中 k=5。
+- 自动复核：逐条真值、原始指标、风险计数及全部划分独立重算，保存 `independent_recompute.json`。
+- 产物：最终模型、逐条 OOF、完整参数/划分、阈值规则、PNG/PDF 图、复跑代码及环境。
+- 结果仅为内部验证。正残差余量只是经验规则，不是独立校准或正式覆盖率保证。
+
+## 审计路由
+
+按 experiment-audit 使用 fresh native reviewer；用户无 reviewer 覆盖，项目无 `.aris/reviewer.json`，ARIS_REPO 未设置，工具目录及技能目录无 `reviewer_route.py`。原生新上下文、ultra；遵守宿主模型继承约束，不虚构具体版本。记录 same-family/provisional，不能描述为独立跨模型或科学验收。

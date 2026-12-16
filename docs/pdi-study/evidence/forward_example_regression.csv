@@ -1,0 +1,6 @@
+predicted_pdi,empirical_screening_upper,route,model_version,status,requested_pdi_max,passes_empirical_screen
+0.19446669558061086,0.32596286090499044,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False
+0.19397723878133322,0.3254734041057128,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False
+0.19446669558061086,0.32596286090499044,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False
+0.2092631291378842,0.3407592944622638,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False
+0.19446669558061086,0.32596286090499044,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False

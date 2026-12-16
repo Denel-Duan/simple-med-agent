@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    "every_oof_target_equals_original_label_not_model_output",
+    "stored_outer_and_inner_splits_keep_validation_papers_out_of_training",
+    "all_229_or_228_records_per_repeat_and_metrics_recompute_exactly",
+    "risk_counts_and_empty_acceptance_denominators_recompute",
+    "both_saved_models_ignore_final_measured_outputs_and_ids_at_inference"
+  ],
+  "primary_distinct_records": 229,
+  "repeats_are_not_independent_samples": true,
+  "external_validation": false,
+  "experimental_hit_rate": null
+}
