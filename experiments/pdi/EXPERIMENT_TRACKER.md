@@ -20,3 +20,5 @@
 ## 审计修正记录
 
 第一轮 WARN 的三项修正均不改变已保存模型或 OOF 数字：澄清全缺失数值输入列的零编码（不是目标标签填零）；图表明确误推荐率只对有接收的重复取均值并展示有效重复数；接通 inner_folds/residual_quantile 配置，值保持原实验的 3/.9。自动复核新增编码和配置传递检查并通过；原始执行源快照未覆盖，保留审计前的真实运行代码。
+
+最终审计：同一 fresh 审阅者二轮核查 A–F 均 PASS（仅实验完整性），剩余必改项 0。same-family/provisional、实际版本 unknown；不证明模型有效。报告已保存 `docs/pdi-study/EXPERIMENT_AUDIT.md/json`，原始第一轮意见另存。未重新拟合或修改原始 OOF 数字。

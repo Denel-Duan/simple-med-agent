@@ -3,6 +3,7 @@
 本目录保存两条已运行的探索性模型、逐条折外预测、全部分组/选参证据和图表。结果尚不支持可靠跨文献 PDI 预测，未接入线上推荐。
 
 - [结果报告](REPORT.md)：229 条、74 篇文献，3 次文献分组验证及 228 条质量标记敏感性分析。
+- [实验完整性审计](EXPERIMENT_AUDIT.md)：三项披露/配置修正后，A–F 均通过；同家族 provisional 审阅，不代表预测有效性或实验验收。
 - `models/pdi_neighbor.joblib`：最终 k=5 近邻估计。
 - `models/pdi_regression.joblib`：最终 CatBoost 独立回归。
 - `evidence/`：完整 OOF、内外层分组、每次选参、指标与风险计数、环境和验证。

@@ -1,0 +1,33 @@
+{
+  "audit_skill": "experiment-audit",
+  "date": "2026-12-17",
+  "agent_id": "/root/pdi_experiment_integrity",
+  "verdict_id": "/root/pdi_experiment_integrity/round2",
+  "trace_path": "docs/pdi-study/EXPERIMENT_AUDIT.md",
+  "round1_trace_path": "docs/pdi-study/EXPERIMENT_AUDIT.round1.md",
+  "reviewer_model": "unknown",
+  "reviewer_reasoning": "ultra",
+  "executor_model": "unknown",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "verdict": "PASS",
+  "integrity_status": "pass",
+  "scope": "Integrity of exploratory internal paper-grouped PDI comparison, not predictive effectiveness",
+  "checks": {
+    "gt_provenance": {"status": "PASS", "details": "Worksheet labels and input-only features; zero fallback for wholly missing input columns disclosed."},
+    "score_normalization": {"status": "PASS", "details": "Raw metrics and explicit accepted-count denominators."},
+    "result_existence": {"status": "PASS", "details": "24 metric groups, 8 summaries, 168 risk rows and 72 shape rows independently recomputed; saved model inference reproduced."},
+    "dead_code": {"status": "PASS", "details": "Both recorded configuration fields now feed inner selection; executed experimental values remain 3 and 0.9."},
+    "scope": {"status": "PASS", "details": "229 records/74 paper groups, 3 repeated grouped partitions; denominator annotations fixed; no external or prospective claims."},
+    "eval_type": "real_gt_internal_grouped_oof"
+  },
+  "claims": [
+    {"id": "numeric_comparison", "impact": "supported"},
+    {"id": "reliable_cross_paper_pdi_prediction", "impact": "unsupported"},
+    {"id": "stable_superiority_over_median", "impact": "unsupported"},
+    {"id": "prospective_joint_inverse_success", "impact": "unsupported"}
+  ],
+  "remaining_required_corrections": [],
+  "prospective_experiments": 0,
+  "external_validation": false
+}
