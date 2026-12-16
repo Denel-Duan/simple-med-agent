@@ -8076,7 +8076,8 @@ def render_literature_page(df_main: Optional[pd.DataFrame]) -> None:
 
 def render_formulation_design_page() -> None:
     """在原处方设计入口使用更新后的模型。"""
-    render_module_header("目标处方推荐", "根据目标粒径和形态筛选处方；证据不足时不推荐。")
+    st.markdown("### 目标处方推荐")
+    st.caption("根据目标粒径和形态筛选处方；证据不足时不推荐。")
     render_real_ml_recommender_panel(get_active_df())
 
 
@@ -8114,7 +8115,8 @@ def render_real_catboost_prediction_panel(df_main: Optional[pd.DataFrame]) -> No
 
 def render_formulation_prediction_page(df_main: Optional[pd.DataFrame]) -> None:
     """在原处方预测入口使用更新后的模型。"""
-    render_module_header("处方性质预测", "输入配方和制备条件，预测粒径与形态。")
+    st.markdown("### 处方性质预测")
+    st.caption("输入配方和制备条件，预测粒径与形态。")
     render_real_catboost_prediction_panel(df_main)
 
 
@@ -8237,8 +8239,9 @@ def render_page_navigation() -> str:
     return st.session_state.active_page
 
 @st.fragment
-def render_workspace_content(df_main: Optional[pd.DataFrame]) -> None:
-    selected_page = render_page_navigation()
+def render_workspace_content(df_main: Optional[pd.DataFrame], selected_page: Optional[str] = None) -> None:
+    if selected_page is None:
+        selected_page = render_page_navigation()
     if selected_page == "首页概览":
         render_home_page(df_main)
     elif selected_page == "文献解析中心":
@@ -8263,22 +8266,16 @@ def render_workspace_chat() -> None:
 
 
 def render_main_area(df_main: Optional[pd.DataFrame]) -> None:
-    if st.session_state.get('active_page') in {'rHDL纳米制剂处方设计', 'rHDL纳米制剂处方预测'}:
-        st.markdown('''<style>
-        @media (max-width: 700px) {
-            .st-key-main-function-nav [data-testid="stHorizontalBlock"] {
-                flex-wrap: nowrap !important; overflow-x: auto; gap: 8px !important; padding-bottom: 5px;
-            }
-            .st-key-main-function-nav [data-testid="stColumn"] {
-                flex: 0 0 auto !important; min-width: 112px !important; width: auto !important;
-            }
-            .st-key-workspace-account-nav [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 8px !important; }
-            .st-key-workspace-account-nav [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 calc(33% - 8px) !important; }
-            .st-key-workspace-account-nav [data-testid="stColumn"]:first-child { flex: 0 0 100% !important; }
-        }
-        </style>''', unsafe_allow_html=True)
-        render_workspace_content(df_main)
-        with st.expander('需要帮助？打开智能体助手'):
+    core_page = st.session_state.get('active_page') in {'rHDL纳米制剂处方设计', 'rHDL纳米制剂处方预测'}
+    if core_page:
+        from rhdl_tier1.panel_layout import render_panel_styles
+        render_panel_styles()
+        selected_page = render_page_navigation()
+        with st.container(key='core-workspace-grid'):
+            content_col, chat_col = st.columns([3.5, 1.25], gap='large')
+        with content_col, st.container(key='core-workspace-content'):
+            render_workspace_content(df_main, selected_page)
+        with chat_col, st.container(key='core-workspace-assistant'):
             render_workspace_chat()
     else:
         left_col, right_col = st.columns([3.9, 2.9], gap="large")
@@ -8305,7 +8302,8 @@ def render_chat_panel() -> None:
         unsafe_allow_html=True,
     )
 
-    chat_history = st.container(height=760)
+    core_page = st.session_state.get('active_page') in {'rHDL纳米制剂处方设计', 'rHDL纳米制剂处方预测'}
+    chat_history = st.container(height=360 if core_page else 760)
     with chat_history:
         if not st.session_state.messages:
             st.markdown(

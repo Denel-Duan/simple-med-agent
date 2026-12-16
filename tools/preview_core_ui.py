@@ -28,17 +28,22 @@ def main():
         nav=app.get_by_role('button',name='处方性质预测',exact=True)
         nav.wait_for(timeout=90000)
         skip=app.get_by_role('button',name='跳过教程',exact=True)
-        if skip.count():skip.click();page.wait_for_timeout(1000)
+        page.add_locator_handler(skip,lambda locator:locator.click())
         nav.click()
         app.get_by_role('button',name='运行预测',exact=True).wait_for(timeout=60000)
         page.wait_for_timeout(1200)
-        skip=app.get_by_role('button',name='跳过教程',exact=True)
-        if skip.count() and skip.is_visible():skip.click();page.wait_for_timeout(1000)
         app.get_by_text('预测摘要',exact=True).wait_for(timeout=60000)
+        assistant=app.locator('.st-key-core-workspace-assistant')
+        workspace=app.locator('.st-key-core-workspace-content')
+        assistant.get_by_role('textbox',name='输入问题',exact=True).wait_for()
+        content_box,chat_box=workspace.bounding_box(),assistant.bounding_box()
+        assert chat_box['x']>=content_box['x']+content_box['width']-2, (content_box,chat_box)
         app.get_by_role('button',name='运行预测',exact=True).click()
         app.get_by_text('12.32 nm',exact=True).wait_for(timeout=60000)
         app.get_by_role('button',name='下载处方和预测',exact=True).wait_for()
         page.wait_for_timeout(500)
+        size_value=app.locator('.st-key-tier1-forward-result-panel [data-testid="stMetricValue"]').first
+        assert size_value.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'), 'Predicted size is clipped'
         app.locator('[data-testid="stMain"]').evaluate('(el)=>el.scrollTop=0')
         page.screenshot(path=str(args.output/'forward_desktop.png'),full_page=True)
         with page.expect_download() as pending:
@@ -52,6 +57,7 @@ def main():
         page.screenshot(path=str(args.output/'forward_previous_result.png'),full_page=True)
         app.get_by_role('button',name='目标处方推荐',exact=True).click()
         app.get_by_role('button',name='生成推荐处方',exact=True).wait_for(timeout=60000)
+        assert assistant.get_by_role('textbox',name='输入问题',exact=True).count()==1
         app.get_by_role('button',name='生成推荐处方',exact=True).click()
         download=app.get_by_role('button',name='下载候选与完整输入',exact=True)
         download.wait_for(timeout=60000)
@@ -82,11 +88,13 @@ def main():
         app.get_by_text('输入已改变：以下为上次计算结果，请重新运行预测。',exact=True).wait_for()
         app.locator('[data-testid="stMain"]').evaluate('(el)=>el.scrollTop=0')
         page.screenshot(path=str(args.output/'forward_mobile.png'),full_page=True)
+        content_box,chat_box=workspace.bounding_box(),assistant.bounding_box()
+        assert chat_box['y']>=content_box['y']+content_box['height']-2, (content_box,chat_box)
         assert not app.locator('[data-testid="stException"]').count()
         status=dict(status='PASS',url=args.url,forward_default_nm=12.32,CSV_downloads=True,
             downloads_keep_results=True,dirty_input_explicit=True,navigation_restores_draft_and_result=True,
             conservative_candidate_ids=candidates.candidate_id.tolist(),empty_recommendation=True,
-            mobile_viewport_width=390)
+            mobile_viewport_width=390,persistent_right_chat=True,mobile_chat_below_workspace=True)
         (args.output/'browser_verification.json').write_text(json.dumps(status,indent=2),encoding='utf-8')
         print(json.dumps(status),flush=True)
         browser.close()

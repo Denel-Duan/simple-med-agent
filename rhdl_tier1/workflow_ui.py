@@ -152,8 +152,9 @@ def render_forward():
     tool=runtime()
     model_fingerprint=signature(tool.manifest)
     st.caption('填写处方 → 计算粒径与形态 → 对照实测结果。模型预测用于辅助实验决策。')
-    left,right=st.columns([1.18,1],gap='large')
-    with left:
+    with st.container(key='tier1-forward-workbench'):
+        left,right=st.columns([1.4,1],gap='medium')
+    with left,st.container(border=True,key='tier1-forward-input-panel'):
         st.markdown('#### 处方与制备条件')
         ids=[None]+[r['formulation_id'] for r in tool.rows]
         template_id=st.selectbox('处方模板',ids,index=ids.index('F0058'),
@@ -169,7 +170,7 @@ def render_forward():
         models=['冻结CatBoost＋ExtraTrees']
         if secret('RHDL_INFERENCE_URL') and secret('RHDL_INFERENCE_TOKEN'):models.append('TabPFN209独立推理服务')
         model=models[0] if len(models)==1 else st.selectbox('粒径预测模型',models,key='tier1-forward-model')
-        with st.container(height=600,border=True,key='core-recipe-editor'):
+        with st.container(key='core-recipe-editor'):
             st.markdown('**主要组分**')
             a,b=st.columns(2)
             with a:component(tool,draft,'phos_primary',template_id)
@@ -215,7 +216,7 @@ def render_forward():
                         template_id=template_id,template=template,observed=observed)
                 except Exception as exc:
                     st.error(str(exc) if isinstance(exc,ValueError) else '计算未完成，请检查推理服务或模型配置。')
-    with right:
+    with right,st.container(border=True,key='tier1-forward-result-panel'):
         st.markdown('#### 预测摘要')
         saved=st.session_state.get('_rhdl_forward_result')
         if not saved:
@@ -291,10 +292,11 @@ def render_inverse():
     tool=runtime()
     model_fingerprint=signature(tool.manifest)
     st.caption('设定粒径和形态 → 保守筛选 → 查看配比与实验依据。分数不是实验成功率。')
-    left,right=st.columns([.85,1.65],gap='large')
+    with st.container(key='tier1-inverse-workbench'):
+        right,left=st.columns([1.9,1],gap='medium')
     defaults=st.session_state.get('_rhdl_inverse_target',dict(low=10.,high=15.,shape='discoidal',cargo=None,
         source='interpolated',limit=5,strict=True))
-    with left:
+    with left,st.container(border=True,key='tier1-inverse-goals'):
         st.markdown('#### 实验目标')
         a,b=st.columns(2)
         low=a.number_input('目标最小粒径（nm）',value=float(defaults['low']),min_value=0.,key='tier1-low')
@@ -328,7 +330,7 @@ def render_inverse():
             st.write('固定候选库：289条历史处方、46条未实测插值处方。')
             st.write('历史TabPFN普通排序前5条平均达标32.3%；保守筛选75个查询仅15个返回候选，39次推荐37次达标。')
             st.caption('37/39主要由盘状33/33贡献，球状4/4、核壳0/2。不能当作新实验95%成功率；新候选尚未验证。')
-    with right:
+    with right,st.container(border=True,key='tier1-inverse-results'):
         st.markdown('#### 候选与配比')
         saved=st.session_state.get('_rhdl_inverse_result')
         if not saved:

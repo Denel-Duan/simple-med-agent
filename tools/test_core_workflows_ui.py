@@ -103,15 +103,21 @@ def main():
     app.session_state['route']='workspace';app.session_state['onboarding_completed']=True
     app.run();check(app)
     button(app,'处方性质预测').click().run();check(app)
-    assert any(x.label=='需要帮助？打开智能体助手' for x in app.expander)
+    assert app.button(key='right_summary_btn').label=='创建此页摘要'
+    assert not any(x.label=='需要帮助？打开智能体助手' for x in app.expander)
     app.number_input(key='tier1-F0058-temp_assembly_high_c').set_value(39.).run();check(app)
     button(app,'运行预测').click().run();check(app)
     saved_size=next(m.value for m in app.metric if m.label=='预测粒径')
     button(app,'目标处方推荐').click().run();check(app)
+    assert app.button(key='right_summary_btn').label=='创建此页摘要'
+    chat_snapshot=[{'role':'user','content':'界面状态保留测试'},
+                   {'role':'assistant','content':'仅用于验证历史消息在切页后保留，不调用模型。'}]
+    app.session_state['messages']=chat_snapshot
     button(app,'生成推荐处方').click().run();check(app)
     button(app,'处方性质预测').click().run();check(app)
     assert app.number_input(key='tier1-F0058-temp_assembly_high_c').value==39.
     assert next(m.value for m in app.metric if m.label=='预测粒径')==saved_size
+    assert app.session_state['messages']==chat_snapshot
     report=dict(status='PASS',fields_preserved=54,F0058_default_input_exact_parity=True,
         F0058_size_nm=12.32,edited_40C_chol1_size_nm=28.96,
         none_zero_unknown_semantics=True,re_added_material_ratio_remains_unknown=True,
@@ -119,9 +125,11 @@ def main():
         forward_and_reverse_persistent_results=True,edited_inputs_mark_previous_result=True,
         inverse_ids_match_unchanged_runtime=True,candidate_selection_keeps_results=True,
         invalid_interval_cannot_run=True,empty_target_abstains_without_old_download=True,
-        actual_navigation_and_draft_persistence=True,model_and_threshold_changes=False)
+        actual_navigation_and_draft_persistence=True,persistent_original_right_chat=True,
+        chat_history_preserved_on_navigation=True,
+        model_and_threshold_changes=False)
     report['weighted_template_fields_preserved']=weighted['formulation_id']
-    dest=ROOT/'docs/ui';dest.mkdir(parents=True,exist_ok=True)
+    dest=ROOT/'docs/panel-integration';dest.mkdir(parents=True,exist_ok=True)
     (dest/'workflow_verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps(report),flush=True)
 

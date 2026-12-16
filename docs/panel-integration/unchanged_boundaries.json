@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "baseline": "5cccc5efbbf282d7a2142b68afec96b0f09f5839",
+  "protected_sha256": {
+    "rhdl_tier1/assets/candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+    "rhdl_tier1/assets/config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+    "rhdl_tier1/assets/dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+    "rhdl_tier1/assets/extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+    "rhdl_tier1/assets/library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+    "rhdl_tier1/assets/manifest.json": "e5bd399bd7e01d2e970250844910284918dee97f1bd8e2cad21d0bb45ed28393",
+    "rhdl_tier1/assets/metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+    "rhdl_tier1/assets/pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+    "rhdl_tier1/assets/recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+    "rhdl_tier1/assets/shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+    "rhdl_tier1/assets/size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+    "rhdl_tier1/assets/size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55",
+    "rhdl_tier1/runtime.py": "30b6d65d53f24f33b53def395cf13e94ab1a6c821b008601dc43f466767cee80",
+    "rhdl_tier1/features.py": "9382d10ec4504c357724681e1083bc3a3574f420d7e5cd95b7d40df6975de2ab",
+    "rhdl_tier1/phospholipid_input.py": "86ea3040b7eca84ae97e3b10ca1af26cea838aab096d79b345b299d70e3095b6",
+    "rhdl_tier1/forward_fields.py": "6714c9f7f59c395835e8761629aea4cce0bd83d21263d05bda0bda1251c4d4c1",
+    "models/rhdl_model_bundle.pkl": "1cc1eb927928bba19e8047a2c2648b1b7e648f1d2344f24bebd60a3e5a3935de",
+    "data/rHDL脂质组成表最新版.xlsx": "544e9478e3fea243e8038eb0fa0476b56c3cfca34c4ca0af5c40a2bf3e5f05b2"
+  },
+  "unchanged_function_bodies": [
+    "get_secret",
+    "run_agent",
+    "build_system_prompt",
+    "render_workspace_chat",
+    "render_sidebar",
+    "render_workspace_topbar"
+  ],
+  "chat_renderer_only_delta": "native container height on core pages",
+  "chat_live_provider_test": false,
+  "scope": "Byte equality and AST checks; no new model-performance claim"
+}
