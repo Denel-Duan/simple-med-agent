@@ -177,9 +177,12 @@ class InverseDesigner:
                 continue
             # Quantize first; evaluate and export exactly this recipe.
             scale=10**precision(k)
-            lo,hi=f.get('output_bounds',f['bounds'])[k]
-            row[k]=float(np.clip(round(float(value),precision(k)),
-                                np.ceil(lo*scale)/scale,np.floor(hi*scale)/scale))
+            if 'output_bounds' in f:
+                lo,hi=f['output_bounds'][k] # Already quantized; do not ceil/floor twice.
+            else:
+                a,b=f['bounds'][k]
+                lo,hi=np.ceil(a*scale)/scale,np.floor(b*scale)/scale
+            row[k]=float(np.clip(round(float(value),precision(k)),lo,hi))
         return clean_recipe(row,self.tool.numeric), weights
 
     def _predict(self, rows):
@@ -246,9 +249,12 @@ class InverseDesigner:
                 vectors=np.atleast_2d(x.T if x.ndim==2 else x)
                 pairs=[]
                 for w in vectors:
-                    w=np.maximum(w,0)
-                    w=w/w.sum() if w.sum()>0 else np.full(len(w),1/len(w))
-                    pairs.append(self._recipe(f,w@f['search_vertices'],q))
+                    if f['constraint_active']:
+                        w=np.maximum(w,0)
+                        w=w/w.sum() if w.sum()>0 else np.full(len(w),1/len(w))
+                        pairs.append(self._recipe(f,w@f['search_vertices'],q))
+                    else:
+                        pairs.append(self._recipe(f,w,q)) # Preserve the v1 normalization path.
                 predictions=self._predict([r for r,_ in pairs])
                 evaluations+=len(pairs)
                 losses=[]

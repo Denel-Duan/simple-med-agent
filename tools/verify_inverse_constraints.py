@@ -53,6 +53,17 @@ def main():
     assert no_grid['status']=='abstained' and no_grid['forward_evaluations']==0
     assert any(x['code']=='no_representable_value' for x in no_grid['excluded_families'])
     checks.append('ranges_with_no_representable_search_value_abstain')
+    for fid,key in [('F0381','surface_ligand_ratio'),('F0384','helper_lipid_primary_ratio'),
+                    ('F0384','surface_ligand_ratio')]:
+        f=next(f for f in engine.families if f['family_id']==fid)
+        q=engine.validate_query({'low':10,'high':15,'shape':'discoidal','min_papers':1})
+        prepared=next(f for f in engine._families_for(q) if f['family_id']==fid)
+        index=f['variables'].index(key)
+        w=np.eye(len(f['anchors']))[f['anchors'][:,index].argmin()]
+        old,_=engine._recipe(f,w)
+        current,_=engine._recipe(prepared,w,q)
+        assert current==old and current[key]==.254238
+    checks.append('historical_ligand_and_helper_boundaries_are_quantized_only_once')
     if args.stage!='numeric':
         availability={'apo':['22A_peptide'],'phos':['eSM'],'cargo':['docetaxel'],
                       'helper_lipid':[],'neutral_lipid':[],'surface_ligand':[],'solvent':['acetic_acid']}
