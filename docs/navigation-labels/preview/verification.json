@@ -1,0 +1,585 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:8504/",
+  "layouts_checked": 12,
+  "complete_labels": true,
+  "sidebar_open_tested": true,
+  "checks": [
+    {
+      "width": 1920,
+      "page": "首页",
+      "labels": [
+        {
+          "text": "● 首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 153.0625,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 153.078125,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 153.0625,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 153.078125,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 153.0625,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 805.34375,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "page": "处方性质预测",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "● 处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "page": "目标处方推荐",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "● 目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 235,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "首页",
+      "labels": [
+        {
+          "text": "● 首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 170.015625,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 170.015625,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 170.015625,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 170.015625,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 170.015625,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 170.015625,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "处方性质预测",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "● 处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "page": "目标处方推荐",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "● 目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 155,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "page": "首页",
+      "labels": [
+        {
+          "text": "● 首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 139.421875,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 139.4375,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 139.421875,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 139.421875,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 139.4375,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 139.421875,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "page": "处方性质预测",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "● 处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 820,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "page": "目标处方推荐",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "● 目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 156,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 820,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "首页",
+      "labels": [
+        {
+          "text": "● 首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "处方性质预测",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "● 处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "page": "目标处方推荐",
+      "labels": [
+        {
+          "text": "首页",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "文献解析",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "● 目标处方推荐",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "处方性质预测",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "实验小助手",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        },
+        {
+          "text": "我的空间",
+          "fully_fits": true,
+          "no_ellipsis": true,
+          "width": 174,
+          "height": 44
+        }
+      ]
+    }
+  ]
+}
