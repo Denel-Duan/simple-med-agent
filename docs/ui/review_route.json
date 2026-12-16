@@ -1,0 +1,12 @@
+{
+  "skill": "experiment-audit",
+  "backend": "codex-native",
+  "agent": "/root/core_workflow_ui_audit",
+  "fork_turns": "none",
+  "model_override": null,
+  "actual_model_identity_exposed": false,
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "routing_helper": "documented native fallback; ARIS_REPO and projectreviewerconfiguration absent",
+  "scope": "UI state and scientific provenance; no new validation accuracy"
+}

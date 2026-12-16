@@ -1,0 +1,185 @@
+{
+  "audit_skill": "experiment-audit",
+  "scope": "Fresh scoped UI/data-integrity audit; no new training or full PFN inference",
+  "baseline": "e66ef1ae45895e5d77e533dd74e00d81ee4efb50",
+  "generated_at": "2026-12-16T13:01:22.273321+00:00",
+  "verdict": "PASS",
+  "overall_verdict": "pass",
+  "integrity_status": "pass",
+  "blocking_findings": [],
+  "agent_id": "/root/core_workflow_ui_audit",
+  "verdict_id": "/root/core_workflow_ui_audit",
+  "executor_family": "openai",
+  "reviewer_family": "openai",
+  "requested_reviewer_backend": "codex native fresh agent",
+  "requested_reviewer_model": "inherit host; no task-specific override",
+  "requested_reviewer_reasoning": "inherit host; no task-specific override",
+  "reviewer_model": "exact serving model unexposed by host",
+  "reviewer_reasoning": "exact effective effort unexposed by host",
+  "auditor": "Fresh native Codex reviewer; requested/inherited identity distinguished from observed metadata",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "checks": {
+    "A": {
+      "name": "Ground truth and historical reference provenance",
+      "status": "PASS",
+      "evidence": [
+        "rhdl_tier1/workflow_ui.py:246",
+        "rhdl_tier1/workflow_ui.py:248",
+        "rhdl_tier1/workflow_ui.py:366",
+        "rhdl_tier1/workflow_ui.py:367",
+        "rhdl_tier1/runtime.py:155"
+      ],
+      "details": "No new ground truth or evaluation labels introduced. Forward historical fit and OOF observations are labeled internal; interpolated candidates explicitly lack measurements, and displayed measurements belong only to reference formulations."
+    },
+    "B": {
+      "name": "Scores and conservative thresholds",
+      "status": "PASS",
+      "evidence": [
+        "rhdl_tier1/runtime.py:122",
+        "rhdl_tier1/runtime.py:140",
+        "rhdl_tier1/runtime.py:147",
+        "rhdl_tier1/workflow_ui.py:234",
+        "rhdl_tier1/workflow_ui.py:307",
+        "rhdl_tier1/workflow_ui.py:360"
+      ],
+      "details": "Runtime unchanged. No new self-max/min/mean score normalization. Interval distribution support, morphology scores and their product are not represented as calibrated experiment success probabilities. Existing 0.8/0.8 and in-range conservative gates preserved; no filling to requested count."
+    },
+    "C": {
+      "name": "Persistent results and snapshot/export integrity",
+      "status": "PASS",
+      "evidence": [
+        "rhdl_tier1/workflow_ui.py:202",
+        "rhdl_tier1/workflow_ui.py:211",
+        "rhdl_tier1/workflow_ui.py:226",
+        "rhdl_tier1/workflow_ui.py:237",
+        "rhdl_tier1/workflow_ui.py:321",
+        "rhdl_tier1/workflow_ui.py:340",
+        "rhdl_tier1/workflow_ui.py:342",
+        "rhdl_tier1/workflow_ui.py:372",
+        "tools/test_core_workflows_ui.py:89",
+        "tools/test_core_workflows_ui.py:99"
+      ],
+      "details": "Saved sample/model/version/fingerprint/OOF and inverse target/entries/export retain computation-time provenance. Changed inputs/target show prior-result warnings. Independent AppTest captured identical original CSV after edits in both workflows; empty rerun produced no download invocation. Existing JSON result files and all five images exist and were read/viewed."
+    },
+    "D": {
+      "name": "Reachability, field preservation and bounded regression evidence",
+      "status": "PASS",
+      "evidence": [
+        "rhdl_tier1/ui.py:52",
+        "rhdl_tier1/ui.py:57",
+        "rhdl_tier1/workflow_ui.py:55",
+        "rhdl_tier1/workflow_ui.py:82",
+        "rhdl_tier1/workflow_ui.py:104",
+        "rhdl_tier1/workflow_ui.py:112",
+        "rhdl_tier1/workflow_ui.py:129",
+        "rhdl_tier1/workflow_ui.py:172",
+        "tools/test_core_workflows_ui.py:26",
+        "tools/test_core_workflows_ui.py:43",
+        "tools/test_core_workflows_ui.py:74",
+        "tools/test_core_workflows_ui.py:102"
+      ],
+      "details": "Both wrappers remain connected to app paths. Independent AST/data coverage found all 54 raw input fields represented; four component counts are computed, with unknown preserved. Tests exercise absence/zero/unknown, re-addition, Apo, solvent and F0114 mass/molar parity. Results persist for selection/navigation and download. No dead new metric pipeline is claimed."
+    },
+    "E": {
+      "name": "Scope, visuals and app integration",
+      "status": "PASS",
+      "evidence": [
+        "app.py:7922",
+        "app.py:8216",
+        "app.py:8265",
+        "app.py:8281",
+        "app.py:8407",
+        "app.py:8447",
+        "app.py:8543",
+        "tools/preview_core_ui.py:95",
+        "docs/ui/preview/browser_verification.json:1",
+        "docs/ui/workflow_verification.json:1"
+      ],
+      "details": "Scope is software/UI regression, not new model validation. Five supplied screenshots visually inspected: desktop core area uses full available width; prior result and empty abstention explicit; mobile first screen is legible with horizontal nav. Core chat is retained in help expander; other pages keep chat columns. Tour selector keys retained; chat tour routes to experiment helper page. No exhaustive mobile scrolling, every tour step, authenticated routes, live chat/backend or remote PFN service was independently exercised."
+    },
+    "F": {
+      "name": "Evaluation type and immutable computation boundary",
+      "status": "PASS",
+      "classification": "software_regression_with_historical_fixtures",
+      "evidence": [
+        "rhdl_tier1/runtime.py:72",
+        "rhdl_tier1/runtime.py:147",
+        "rhdl_tier1/ui.py:24",
+        "rhdl_tier1/ui.py:28",
+        "rhdl_tier1/workflow_ui.py:35",
+        "rhdl_tier1/workflow_ui.py:328"
+      ],
+      "details": "Not a new GT performance experiment. Historical evaluation numbers are inherited internal results, not recomputed or certified here. Byte comparison confirmed 12 tracked Tier1 assets unchanged; normalized-line comparison confirmed runtime/features/forward_fields/phospholipid_input unchanged against baseline. No new unsafe user-derived HTML or secret handling; added app HTML/CSS is static and existing HTTPS/token inference transport unchanged."
+    }
+  },
+  "independent_verification": {
+    "asset_files_byte_identical_to_baseline": 12,
+    "computation_modules_line_normalized_identical": [
+      "runtime.py",
+      "features.py",
+      "forward_fields.py",
+      "phospholipid_input.py"
+    ],
+    "raw_field_count": 54,
+    "unexposed_raw_fields": [],
+    "initial_forward_download_absent": true,
+    "forward_stale_csv_exact_match": true,
+    "inverse_stale_csv_exact_match": true,
+    "empty_has_no_download_call": true,
+    "default_conservative_candidate_count": 3,
+    "test_interpreter": "C:/Users/duanz/.codex/worktrees/rhdl-model-update/simple-med-agent/.venv-cloud/Scripts/python.exe",
+    "note": "Independent in-memory AppTest captured download bytes. First system-Python attempt failed for missing pandas; rerun with supplied venv completed successfully. No report files were changed by those checks."
+  },
+  "artifacts_reviewed": [
+    "app.py",
+    "rhdl_tier1/ui.py",
+    "rhdl_tier1/workflow_ui.py",
+    "rhdl_tier1/runtime.py",
+    "rhdl_tier1/features.py",
+    "rhdl_tier1/forward_fields.py",
+    "rhdl_tier1/phospholipid_input.py",
+    "tools/test_core_workflows_ui.py",
+    "tools/preview_core_ui.py",
+    "docs/ui/workflow_verification.json",
+    "docs/ui/preview/browser_verification.json",
+    "docs/ui/preview/forward_desktop.png",
+    "docs/ui/preview/forward_mobile.png",
+    "docs/ui/preview/forward_previous_result.png",
+    "docs/ui/preview/inverse_desktop.png",
+    "docs/ui/preview/inverse_empty.png"
+  ],
+  "audited_input_hashes": {
+    "app.py": "sha256:e13d8dacb54e2a910463423109a3727e8c335f866fc4fff4c1cdb2be4050b685",
+    "rhdl_tier1/ui.py": "sha256:a5c7576b2564dd4780c40fe795120a55005b6353e4e4b8737aeb7c5bf04b7017",
+    "rhdl_tier1/workflow_ui.py": "sha256:547115deb97afd3e1503b37c9af98b241c8c93e5f1c7fe6a2fa58ad73c89a634",
+    "rhdl_tier1/runtime.py": "sha256:30b6d65d53f24f33b53def395cf13e94ab1a6c821b008601dc43f466767cee80",
+    "rhdl_tier1/features.py": "sha256:9382d10ec4504c357724681e1083bc3a3574f420d7e5cd95b7d40df6975de2ab",
+    "rhdl_tier1/forward_fields.py": "sha256:6714c9f7f59c395835e8761629aea4cce0bd83d21263d05bda0bda1251c4d4c1",
+    "rhdl_tier1/phospholipid_input.py": "sha256:86ea3040b7eca84ae97e3b10ca1af26cea838aab096d79b345b299d70e3095b6",
+    "tools/test_core_workflows_ui.py": "sha256:2d06d417c62365c040713fb214fff1c922c9faecce48a9c04fc32f9511197e23",
+    "tools/preview_core_ui.py": "sha256:07a4884871f70e161d9c95baa8749cec8bd96620c84eb6857e48363f299def11",
+    "docs/ui/workflow_verification.json": "sha256:c32b68fd0ae3dd524d58758adb02094bd400136a009ae0f44e54993f8d03a3b7",
+    "docs/ui/preview/browser_verification.json": "sha256:8bf8a266014920f4eaa82f8c4ff4090da197ea5a6110d01b1100589045ae2933",
+    "docs/ui/preview/forward_desktop.png": "sha256:ddfc46de30a7a9fa9fa823d3a9a3f6f76d99340b88763246a8e60f45aa597f14",
+    "docs/ui/preview/forward_mobile.png": "sha256:29fb39f1c5a6916e51e8e04ff7c82b4ebabf9a6c0b1c37911b27f5df255555a2",
+    "docs/ui/preview/forward_previous_result.png": "sha256:621986cbbd5a4bab73e5bc004b78ac7a44989bffb36650786324b404220d37cf",
+    "docs/ui/preview/inverse_desktop.png": "sha256:2f65a161012a3fb42b535e4c2861e6412159ff7b4c5e11088066d1da944a5181",
+    "docs/ui/preview/inverse_empty.png": "sha256:9d33274d704a93eaf9d690c695b11b937ea6d3b2a672e68846415347d7252826"
+  },
+  "limitations": [
+    "This is a scoped UI/software regression review, not a repeat or certification of historical model performance.",
+    "Only one 390 px mobile first-screen image was visually reviewed; full mobile result scrolling was not independently verified.",
+    "Authenticated routes, every tour step, chat network calls, remote PFN service and browser engine diversity not independently exercised."
+  ],
+  "claims": [
+    {
+      "id": "UI_PERSISTENCE_AND_ABSTENTION",
+      "impact": "supported within tested scenarios"
+    },
+    {
+      "id": "MODEL_PERFORMANCE_OR_NEW_EXPERIMENT_SUCCESS",
+      "impact": "not evaluated; internal historical qualifiers must remain"
+    }
+  ]
+}

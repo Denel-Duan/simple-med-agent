@@ -57,7 +57,7 @@ st.set_page_config(
     page_title="仿生rHDL纳米制剂开发助手",
     page_icon="🧪",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 
@@ -6081,38 +6081,39 @@ def render_register_page() -> None:
 
 
 def render_workspace_topbar() -> None:
-    st.markdown('<div class="nav-panel">', unsafe_allow_html=True)
-    c1, c2, c3, c4 = st.columns([2.2, 1, 1, 1])
-    with c1:
-        if st.session_state.get("is_logged_in"):
-            email = st.session_state.get("user_email") or "已登录用户"
-            st.caption(f"当前用户：{email} · 角色：{st.session_state.get('user_role', 'user')}")
-        else:
-            st.caption("当前模式：游客体验 · 登录后可保存项目、推荐历史和报告")
-    with c2:
-        if st.button("返回首页", use_container_width=True, key="workspace_back_landing_btn"):
-            set_route("landing")
-            st.rerun()
-    with c3:
-        if st.session_state.get("is_logged_in"):
-            if st.button("我的空间", use_container_width=True, key="workspace_profile_btn"):
-                st.session_state.active_page = "我的空间"
-                set_route("workspace")
+    with st.container(key="workspace-account-nav"):
+        st.markdown('<div class="nav-panel">', unsafe_allow_html=True)
+        c1, c2, c3, c4 = st.columns([2.2, 1, 1, 1])
+        with c1:
+            if st.session_state.get("is_logged_in"):
+                email = st.session_state.get("user_email") or "已登录用户"
+                st.caption(f"当前用户：{email} · 角色：{st.session_state.get('user_role', 'user')}")
+            else:
+                st.caption("当前模式：游客体验 · 登录后可保存项目、推荐历史和报告")
+        with c2:
+            if st.button("返回首页", use_container_width=True, key="workspace_back_landing_btn"):
+                set_route("landing")
                 st.rerun()
-        else:
-            if st.button("登录", use_container_width=True, key="workspace_guest_login_btn"):
-                set_route("login")
-                st.rerun()
-    with c4:
-        if st.session_state.get("is_logged_in"):
-            if st.button("退出登录", use_container_width=True, key="workspace_logout_btn"):
-                sign_out_user()
-                st.rerun()
-        else:
-            if st.button("注册", use_container_width=True, key="workspace_guest_register_btn"):
-                set_route("register")
-                st.rerun()
-    st.markdown("</div>", unsafe_allow_html=True)
+        with c3:
+            if st.session_state.get("is_logged_in"):
+                if st.button("我的空间", use_container_width=True, key="workspace_profile_btn"):
+                    st.session_state.active_page = "我的空间"
+                    set_route("workspace")
+                    st.rerun()
+            else:
+                if st.button("登录", use_container_width=True, key="workspace_guest_login_btn"):
+                    set_route("login")
+                    st.rerun()
+        with c4:
+            if st.session_state.get("is_logged_in"):
+                if st.button("退出登录", use_container_width=True, key="workspace_logout_btn"):
+                    sign_out_user()
+                    st.rerun()
+            else:
+                if st.button("注册", use_container_width=True, key="workspace_guest_register_btn"):
+                    set_route("register")
+                    st.rerun()
+        st.markdown("</div>", unsafe_allow_html=True)
 
 
 def render_profile_page() -> None:
@@ -6188,7 +6189,9 @@ def render_admin_page() -> None:
 # 页面模块
 # =========================
 def render_sidebar() -> None:
-    with st.sidebar:
+    core_page = st.session_state.get('active_page') in {'rHDL纳米制剂处方设计', 'rHDL纳米制剂处方预测'}
+    settings = st.sidebar.expander('项目、数据与知识库设置', expanded=not core_page or bool(st.session_state.get('onboarding_active')))
+    with settings:
         st.markdown(
             """
             <div style="font-size:22px;font-weight:900;margin-bottom:4px;">纳米制剂开发助手</div>
@@ -7918,7 +7921,7 @@ def get_home_metrics(df_main: Optional[pd.DataFrame]) -> List[Tuple[str, Any]]:
 
 def switch_page(page_name: str) -> None:
     st.session_state.active_page = page_name
-    rerun_prefer_fragment()
+    st.rerun()
 
 
 def render_module_header(title: str, subtitle: str) -> None:
@@ -8073,7 +8076,7 @@ def render_literature_page(df_main: Optional[pd.DataFrame]) -> None:
 
 def render_formulation_design_page() -> None:
     """在原处方设计入口使用更新后的模型。"""
-    render_module_header("rHDL纳米制剂处方设计", "根据目标粒径和形态筛选处方；证据不足时不推荐。")
+    render_module_header("目标处方推荐", "根据目标粒径和形态筛选处方；证据不足时不推荐。")
     render_real_ml_recommender_panel(get_active_df())
 
 
@@ -8111,7 +8114,7 @@ def render_real_catboost_prediction_panel(df_main: Optional[pd.DataFrame]) -> No
 
 def render_formulation_prediction_page(df_main: Optional[pd.DataFrame]) -> None:
     """在原处方预测入口使用更新后的模型。"""
-    render_module_header("rHDL纳米制剂处方预测", "输入配方和制备条件，预测粒径与形态。")
+    render_module_header("处方性质预测", "输入配方和制备条件，预测粒径与形态。")
     render_real_catboost_prediction_panel(df_main)
 
 
@@ -8199,8 +8202,8 @@ def render_page_navigation() -> str:
     page_labels = {
         "首页概览": "首页",
         "文献解析中心": "文献解析",
-        "rHDL纳米制剂处方设计": "处方设计",
-        "rHDL纳米制剂处方预测": "处方预测",
+        "rHDL纳米制剂处方设计": "目标处方推荐",
+        "rHDL纳米制剂处方预测": "处方性质预测",
         "实验小助手": "实验小助手",
         "我的空间": "我的空间",
         "管理后台": "管理后台",
@@ -8210,19 +8213,20 @@ def render_page_navigation() -> str:
         st.session_state.active_page = "首页概览"
 
     st.markdown('<div class="nav-panel">', unsafe_allow_html=True)
-    cols = st.columns(len(pages))
-    for i, page in enumerate(pages):
-        active = st.session_state.active_page == page
-        label = page_labels.get(page, page)
-        button_label = f"● {label}" if active else label
-        if cols[i].button(
-            button_label,
-            use_container_width=True,
-            key=f"main_nav_button_{i}",
-            type="primary" if active else "secondary",
-        ):
-            if st.session_state.active_page != page:
-                switch_page(page)
+    with st.container(key="main-function-nav"):
+        cols = st.columns(len(pages))
+        for i, page in enumerate(pages):
+            active = st.session_state.active_page == page
+            label = page_labels.get(page, page)
+            button_label = f"● {label}" if active else label
+            if cols[i].button(
+                button_label,
+                use_container_width=True,
+                key=f"main_nav_button_{i}",
+                type="primary" if active else "secondary",
+            ):
+                if st.session_state.active_page != page:
+                    switch_page(page)
     st.markdown('</div>', unsafe_allow_html=True)
 
     current_page = st.session_state.active_page
@@ -8259,11 +8263,29 @@ def render_workspace_chat() -> None:
 
 
 def render_main_area(df_main: Optional[pd.DataFrame]) -> None:
-    left_col, right_col = st.columns([3.9, 2.9], gap="large")
-    with left_col:
+    if st.session_state.get('active_page') in {'rHDL纳米制剂处方设计', 'rHDL纳米制剂处方预测'}:
+        st.markdown('''<style>
+        @media (max-width: 700px) {
+            .st-key-main-function-nav [data-testid="stHorizontalBlock"] {
+                flex-wrap: nowrap !important; overflow-x: auto; gap: 8px !important; padding-bottom: 5px;
+            }
+            .st-key-main-function-nav [data-testid="stColumn"] {
+                flex: 0 0 auto !important; min-width: 112px !important; width: auto !important;
+            }
+            .st-key-workspace-account-nav [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 8px !important; }
+            .st-key-workspace-account-nav [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 calc(33% - 8px) !important; }
+            .st-key-workspace-account-nav [data-testid="stColumn"]:first-child { flex: 0 0 100% !important; }
+        }
+        </style>''', unsafe_allow_html=True)
         render_workspace_content(df_main)
-    with right_col:
-        render_workspace_chat()
+        with st.expander('需要帮助？打开智能体助手'):
+            render_workspace_chat()
+    else:
+        left_col, right_col = st.columns([3.9, 2.9], gap="large")
+        with left_col:
+            render_workspace_content(df_main)
+        with right_col:
+            render_workspace_chat()
 
 
 def render_chat_panel() -> None:
@@ -8518,6 +8540,10 @@ def render_onboarding_target(selector: str) -> None:
             const target = doc.querySelector(selector);
             const coach = doc.querySelector(".st-key-onboarding_coachmark");
             if (target) {
+                if (target.closest('[data-testid="stSidebar"]')) {
+                    const expand = doc.querySelector('[data-testid="stSidebarCollapsedControl"] button') || doc.querySelector('[data-testid="stExpandSidebarButton"] button');
+                    if (expand) expand.click();
+                }
                 target.classList.add("onboarding-tour-target");
 
                 const placeCoach = () => {

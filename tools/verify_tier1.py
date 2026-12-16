@@ -57,7 +57,7 @@ def main():
         assert not list(at.exception),[e.message for e in at.exception]
         assert not list(at.error),[e.value for e in at.error]
     at=AppTest.from_string('from rhdl_tier1.ui import render_forward\nrender_forward()',default_timeout=60).run();check(at)
-    assert len(at.text_input)==54
+    assert set(at.session_state['_rhdl_forward_draft'])==set(cloud.fields)
     next(b for b in at.button if b.label=='运行预测').click().run();check(at)
     assert next(m for m in at.metric if m.label=='预测粒径').value=='12.32 nm'
     at=AppTest.from_string('from rhdl_tier1.ui import render_inverse\nrender_inverse()',default_timeout=60).run();check(at)

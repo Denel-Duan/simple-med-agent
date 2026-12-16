@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:8502/",
+  "forward_default_nm": 12.32,
+  "CSV_downloads": true,
+  "downloads_keep_results": true,
+  "dirty_input_explicit": true,
+  "navigation_restores_draft_and_result": true,
+  "conservative_candidate_ids": [
+    "N-F0088-F0090",
+    "N-F0089-F0090",
+    "N-F0088-F0089"
+  ],
+  "empty_recommendation": true,
+  "mobile_viewport_width": 390
+}
