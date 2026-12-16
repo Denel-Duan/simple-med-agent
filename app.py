@@ -2509,7 +2509,6 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
                 "nan": None,
                 "NaN": None,
                 "None": None,
-                "none": None,
                 "NULL": None,
                 "null": None,
                 "NA": None,
@@ -2582,6 +2581,22 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         except Exception:
             pass
 
+    # 兼容原数据分析/查询入口的字段名，保留新版原始字段与空白含义。
+    for group in ('phos', 'cargo'):
+        for slot, index in (('primary', 1), ('secondary', 2), ('tertiary', 3)):
+            for suffix in ('type', 'ratio'):
+                source = f'{group}_{slot}_{suffix}'
+                alias = f'{group}_{index}_{suffix}'
+                if source in df and alias not in df:
+                    df[alias] = df[source]
+    if 'formulation_id' in df and 'formulation_name' not in df:
+        df['formulation_name'] = df['formulation_id']
+    # 旧百分比展示列明确对应第一个cargo，不合并两个不同cargo的测量值。
+    for group in ('EE', 'DL'):
+        source = group + '_1_fraction'
+        alias = group + '_Percent'
+        if source in df and alias not in df:
+            df[alias] = pd.to_numeric(df[source], errors='coerce') * 100.
     return df
 
 
@@ -4259,7 +4274,7 @@ def render_landing_page_component_backup() -> None:
           <div class="feature-grid">
             <article class="feature"><div class="icon">⌁</div><h3>文献解析</h3><p>解析摘要、Methods 与实验描述，提炼处方字段、工艺条件和可引用摘要。</p></article>
             <article class="feature"><div class="icon">◈</div><h3>公共知识库</h3><p>基于 Supabase / PostgreSQL 的审核式知识库，让团队共享已发布知识片段。</p></article>
-            <article class="feature"><div class="icon">▣</div><h3>CatBoost 预测</h3><p>面向粒径、PDI、EE、DL、flux 等指标进行真实正向机器学习预测。</p></article>
+            <article class="feature"><div class="icon">▣</div><h3>CatBoost 预测</h3><p>使用更新后的模型，依据完整配方与工艺条件预测粒径和形态。</p></article>
             <article class="feature"><div class="icon">◇</div><h3>反向处方推荐</h3><p>用户输入目标指标后，由 Optuna 搜索候选处方并用正向模型排序。</p></article>
             <article class="feature"><div class="icon">✦</div><h3>Pareto 多目标优化</h3><p>同时平衡尺寸、分散性、包封率、载药量和渗透通量，输出多目标前沿。</p></article>
             <article class="feature"><div class="icon">✺</div><h3>AI 实验助手</h3><p>辅助分析沉淀、粒径异常、PDI 偏高等实验问题，给出排查路径。</p></article>
@@ -5164,7 +5179,7 @@ def render_landing_page() -> None:
             <div class="landing-feature-grid-native">
                 <article class="landing-feature-native"><div class="landing-icon-native">⌁</div><h3>文献解析</h3><p>解析摘要、Methods 与实验描述，提炼处方字段、工艺条件和可引用摘要。</p></article>
                 <article class="landing-feature-native"><div class="landing-icon-native">◈</div><h3>公共知识库</h3><p>基于 Supabase / PostgreSQL 的审核式知识库，让团队共享已发布知识片段。</p></article>
-                <article class="landing-feature-native"><div class="landing-icon-native">▣</div><h3>CatBoost 预测</h3><p>面向粒径、PDI、EE、DL、flux 等指标进行真实正向机器学习预测。</p></article>
+                <article class="landing-feature-native"><div class="landing-icon-native">▣</div><h3>CatBoost 预测</h3><p>使用更新后的模型，依据完整配方与工艺条件预测粒径和形态。</p></article>
                 <article class="landing-feature-native"><div class="landing-icon-native">◇</div><h3>反向处方推荐</h3><p>用户输入目标指标后，由 Optuna 搜索候选处方并用正向模型排序。</p></article>
                 <article class="landing-feature-native"><div class="landing-icon-native">✦</div><h3>Pareto 多目标优化</h3><p>同时平衡尺寸、分散性、包封率、载药量和渗透通量，输出多目标前沿。</p></article>
                 <article class="landing-feature-native"><div class="landing-icon-native">✺</div><h3>AI 实验助手</h3><p>辅助分析沉淀、粒径异常、PDI 偏高等实验问题，给出排查路径。</p></article>
@@ -5479,57 +5494,38 @@ def search_knowledge_impl(question: str, top_k: int = 5) -> Dict[str, Any]:
     return {"hits": scored[:top_k]}
 
 
-def predict_formulation_impl(lipid_ratio: float, protein_ratio: float, temperature: float, time_min: float) -> Dict[str, Any]:
-    pred = _toy_formula(lipid_ratio, protein_ratio, temperature, time_min)
-    return {
-        "输入": {
-            "脂质比例": lipid_ratio,
-            "蛋白比例": protein_ratio,
-            "温度": temperature,
-            "时间(min)": time_min,
-        },
-        "预测包封率(%)": pred["predicted_ee"],
-        "预测粒径(nm)": pred["predicted_size_nm"],
-        "预测PDI": pred["predicted_pdi"],
-        "说明": "当前为演示公式，后续可替换为真实 sklearn/xgboost 模型。",
-    }
+def predict_formulation_impl(lipid_ratio=None, protein_ratio=None, temperature=None, time_min=None, recipe=None) -> Dict[str, Any]:
+    """原工具名保持不变，使用更新后的真实模型。"""
+    if not isinstance(recipe, dict):
+        return {"error": "请提供含磷脂种类、比例、Apo和制备条件的完整处方；仅脂质/蛋白总比例和温度时间不足以计算。"}
+    from rhdl_tier1.ui import runtime
+    from rhdl_tier1.runtime import clean_recipe, SHAPES
+    tool = runtime()
+    try:
+        sample = clean_recipe({k: recipe.get(k) for k in tool.fields}, tool.numeric)
+        pred = tool.predict([sample]).iloc[0]
+        shape = max(SHAPES, key=lambda k: pred['p_' + k])
+        return {"输入": sample, "预测粒径(nm)": float(pred.predicted_size_nm),
+                "预测形态": SHAPES[shape], "形态分数": {SHAPES[k]: float(pred['p_' + k]) for k in SHAPES},
+                "模型版本": tool.manifest['version'], "说明": "冻结粒径组合与形态模型；未验证EE/PDI/DL，形态分数不是实验成功率。"}
+    except ValueError as exc:
+        return {"error": str(exc)}
 
 
-def reverse_design_impl(target_ee_min: float = 80.0, target_size_max: float = 120.0, top_k: int = 5) -> Dict[str, Any]:
-    candidates = []
-
-    for _ in range(500):
-        params = {
-            "lipid_ratio": round(random.uniform(1.0, 8.0), 2),
-            "protein_ratio": round(random.uniform(0.4, 2.5), 2),
-            "temperature": round(random.uniform(20.0, 45.0), 1),
-            "time_min": round(random.uniform(5.0, 40.0), 1),
-        }
-
-        pred = _toy_formula(**params)
-
-        if pred["predicted_ee"] >= target_ee_min and pred["predicted_size_nm"] <= target_size_max:
-            score = pred["predicted_ee"] - 0.06 * pred["predicted_size_nm"] - 18.0 * pred["predicted_pdi"]
-            candidates.append(
-                {
-                    "脂质比例": params["lipid_ratio"],
-                    "蛋白比例": params["protein_ratio"],
-                    "温度": params["temperature"],
-                    "时间(min)": params["time_min"],
-                    "预测包封率(%)": pred["predicted_ee"],
-                    "预测粒径(nm)": pred["predicted_size_nm"],
-                    "预测PDI": pred["predicted_pdi"],
-                    "综合评分": round(score, 3),
-                }
-            )
-
-    candidates.sort(key=lambda x: x["综合评分"], reverse=True)
-    return {
-        "目标最低包封率(%)": target_ee_min,
-        "目标粒径上限(nm)": target_size_max,
-        "candidates": candidates[:top_k],
-        "说明": "当前为随机采样 + 演示评分，后续可替换为真实优化算法。",
-    }
+def reverse_design_impl(target_ee_min=None, target_size_max: float = 40.0, top_k: int = 5, target_size_min: float = 0.0, target_shape: str = "discoidal") -> Dict[str, Any]:
+    """原反向工具直接调用更新后的保守推荐，不使用随机演示公式。"""
+    if target_ee_min is not None:
+        return {"error": "当前模型尚未验证包封率，不能据此筛选；请指定粒径范围和形态。"}
+    from rhdl_tier1.ui import runtime
+    tool = runtime()
+    try:
+        ranked = tool.recommend(float(target_size_min), float(target_size_max), target_shape, int(top_k), source='all', conservative=True)
+        candidates = tool.export(ranked).to_json(orient='records', force_ascii=False)
+        return {"目标粒径下限(nm)": target_size_min, "目标粒径上限(nm)": target_size_max,
+                "目标形态": target_shape, "candidates": json.loads(candidates),
+                "说明": "TabPFN保守筛选；不足时少推荐，零条时不推荐，分数不是成功概率。"}
+    except ValueError as exc:
+        return {"error": str(exc)}
 
 
 def query_formulation_database_impl(
@@ -5666,16 +5662,13 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "predict_formulation",
-            "description": "根据输入参数预测包封率、粒径和PDI。",
+            "description": "根据完整处方的材料、比例及工艺条件预测粒径和形态；未知字段留空，不能预测EE/PDI/DL。",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "lipid_ratio": {"type": "number"},
-                    "protein_ratio": {"type": "number"},
-                    "temperature": {"type": "number"},
-                    "time_min": {"type": "number"},
+                    "recipe": {"type": "object", "description": "使用表中字段，如phos_primary_type、phos_primary_ratio、chol_ratio、apo_type、apo_ratio、temp_assembly_high_c、time_assembly_h。Apo归一为1；明确不存在为none/比例0；未知留空。"},
                 },
-                "required": ["lipid_ratio", "protein_ratio", "temperature", "time_min"],
+                "required": ["recipe"],
             },
         },
     },
@@ -5683,12 +5676,13 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "reverse_design",
-            "description": "根据目标包封率和目标粒径上限，逆向给出若干推荐参数组合。",
+            "description": "按目标粒径范围和形态保守推荐处方；条件不足时不推荐，不支持包封率目标。",
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "target_ee_min": {"type": "number", "default": 80.0},
-                    "target_size_max": {"type": "number", "default": 120.0},
+                    "target_size_min": {"type": "number", "default": 0.0},
+                    "target_size_max": {"type": "number", "default": 40.0},
+                    "target_shape": {"type": "string", "enum": ["discoidal", "spherical", "core_shell_structure"]},
                     "top_k": {"type": "integer", "default": 5},
                 },
             },
@@ -5862,6 +5856,9 @@ def render_chat_message(role: str, content: str) -> None:
 
 
 def render_tool_result(tool_name: str, result: Dict[str, Any]) -> None:
+    if 'error' in result:
+        st.info(result['error'])
+        return
     if tool_name == "search_knowledge":
         hits = result.get("hits", [])
         if hits:
@@ -5882,9 +5879,8 @@ def render_tool_result(tool_name: str, result: Dict[str, Any]) -> None:
         pred_df = pd.DataFrame(
             [
                 {
-                    "预测包封率(%)": result.get("预测包封率(%)"),
                     "预测粒径(nm)": result.get("预测粒径(nm)"),
-                    "预测PDI": result.get("预测PDI"),
+                    "预测形态": result.get("预测形态"),
                     "说明": result.get("说明", ""),
                 }
             ]
@@ -5893,13 +5889,13 @@ def render_tool_result(tool_name: str, result: Dict[str, Any]) -> None:
 
     elif tool_name == "reverse_design":
         st.markdown(
-            f"**逆向推荐结果**（目标 EE ≥ {result.get('目标最低包封率(%)','-')}；目标粒径 ≤ {result.get('目标粒径上限(nm)','-')} nm）"
+            f"**逆向推荐结果**（粒径 {result.get('目标粒径下限(nm)','-')}–{result.get('目标粒径上限(nm)','-')} nm；形态 {result.get('目标形态','-')}）"
         )
         candidates = result.get("candidates", [])
         if candidates:
             safe_dataframe(pd.DataFrame(candidates), use_container_width=True)
         else:
-            st.info("当前条件下没有找到满足要求的候选方案。可以适当放宽目标粒径或目标包封率。")
+            st.info("当前目标没有候选通过保守筛选，本次不推荐。")
 
     elif tool_name == "query_formulation_database":
         if "error" in result:
@@ -6672,102 +6668,8 @@ def render_ranking_tab(df_main: Optional[pd.DataFrame]) -> None:
 
 
 def render_experiment_tab() -> None:
-    st.markdown(
-        """
-        <div class="section-head">
-            <div class="section-title">参数实验设计器</div>
-            <div class="section-sub">
-                这里目前接的是 demo 预测公式。后续接入真实模型后，可直接升级为实验推荐器与参数优化器。
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    top_tool_1, top_tool_2 = st.columns([1.2, 4.8], gap="large")
-    with top_tool_1:
-        st.markdown(
-            """
-            <div class="capture-box">
-                <div class="capture-title">页面工具</div>
-                <div class="capture-desc">可一键截取当前页面，方便汇报或记录实验设计结果。</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        render_capture_button()
-
-    with top_tool_2:
-        st.markdown(
-            """
-            <div class="soft-panel">
-                <div class="panel-title">设计思路</div>
-                <div class="panel-note">
-                    左侧用于设置输入参数，右侧用于设置逆向推荐目标。
-                    目标推荐会同时考虑：<b>包封率要高</b>、<b>粒径要小</b>、<b>PDI 要尽可能低</b>。
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    design_left, design_right = st.columns([1.25, 1.0], gap="large")
-    with design_left:
-        with st.container(border=True):
-            st.markdown("#### 输入参数设置")
-            lipid_ratio = st.slider("脂质比例 lipid_ratio", 1.0, 8.0, 4.5, 0.1, key="exp_lipid_ratio_slider")
-            protein_ratio = st.slider("蛋白比例 protein_ratio", 0.4, 2.5, 1.2, 0.1, key="exp_protein_ratio_slider")
-            temperature = st.slider("温度 temperature", 20.0, 45.0, 37.0, 0.5, key="exp_temperature_slider")
-            time_min = st.slider("时间 time_min", 5.0, 40.0, 20.0, 1.0, key="exp_time_slider")
-            pred = predict_formulation_impl(lipid_ratio, protein_ratio, temperature, time_min)
-
-            m1, m2, m3 = st.columns(3)
-            m1.metric("预测包封率(%)", pred["预测包封率(%)"])
-            m2.metric("预测粒径(nm)", pred["预测粒径(nm)"])
-            m3.metric("预测PDI", pred["预测PDI"])
-
-            if st.button("让 纳米制剂开发助手 分析这组参数", use_container_width=True, key="exp_explain_params_btn"):
-                queue_prompt(
-                    f"请分析这组参数的表现：lipid_ratio={lipid_ratio}, protein_ratio={protein_ratio}, temperature={temperature}, time_min={time_min}"
-                )
-
-        curve_df = pd.DataFrame(
-            [
-                {"指标": "包封率(%)", "数值": pred["预测包封率(%)"]},
-                {"指标": "粒径(nm)", "数值": pred["预测粒径(nm)"]},
-                {"指标": "PDI", "数值": pred["预测PDI"]},
-            ]
-        )
-        fig_curve = px.bar(curve_df, x="指标", y="数值", title="当前参数输出概览")
-        st.plotly_chart(style_plotly(fig_curve), use_container_width=True)
-
-    with design_right:
-        with st.container(border=True):
-            st.markdown("#### 当前参数快照")
-            design_df = pd.DataFrame(
-                [
-                    {
-                        "脂质比例": lipid_ratio,
-                        "蛋白比例": protein_ratio,
-                        "温度": temperature,
-                        "时间(min)": time_min,
-                        "预测包封率(%)": pred["预测包封率(%)"],
-                        "预测粒径(nm)": pred["预测粒径(nm)"],
-                        "预测PDI": pred["预测PDI"],
-                    }
-                ]
-            )
-            safe_dataframe(design_df, use_container_width=True, height=140)
-
-        with st.container(border=True):
-            st.markdown("#### 逆向推荐目标")
-            target_ee = st.slider("目标包封率阈值", 60.0, 95.0, 80.0, 1.0, key="exp_target_ee_slider")
-            target_size = st.slider("目标粒径上限 (nm)", 50.0, 220.0, 120.0, 1.0, key="exp_target_size_slider")
-            top_k = st.slider("推荐候选数", 3, 10, 5, 1, key="exp_topk_slider")
-
-            if st.button("生成候选参数方案", use_container_width=True, key="exp_generate_candidates_btn"):
-                result = reverse_design_impl(target_ee_min=target_ee, target_size_max=target_size, top_k=top_k)
-                render_tool_result("reverse_design", result)
+    """保留原实验入口，并替换其旧演示预测。"""
+    render_real_catboost_prediction_panel(get_active_df())
 
 
 
@@ -6782,6 +6684,8 @@ def _column_name_lc(col: Any) -> str:
 def _is_ml_output_column(col: str) -> bool:
     """识别产品结果/评价指标列，训练 X 时排除这些列，避免数据泄漏。"""
     lc = _column_name_lc(col)
+    if re.match(r'^(ee|dl)_?\d+_fraction$', lc):
+        return True
     if lc in {"size_mean_nm", "pdi", "zeta_mv", "shape_observed"}:
         return True
     if lc.startswith("ee") and ("percent" in lc or lc.endswith("_pct") or lc.endswith("_1") or lc.endswith("_2")):
@@ -6838,7 +6742,7 @@ def build_ml_modeling_frame(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, p
     for target_name, cols in target_sources.items():
         y_map[target_name] = _combine_numeric_target(work, cols)
 
-    excluded_names = {"ref_id", "formulation_name", "record_id", "source", "title", "doi", "journal", "year"}
+    excluded_names = {"ref_id", "formulation_id", "formulation_name", "record_id", "source", "title", "doi", "journal", "year"}
     feature_cols: List[str] = []
     for col in work.columns:
         lc = _column_name_lc(col)
@@ -6909,6 +6813,9 @@ def _fit_catboost_regressor(X_train: pd.DataFrame, y_train: pd.Series, cat_cols:
 
 def _catboost_predict(bundle: Dict[str, Any], X_candidate: pd.DataFrame) -> Dict[str, float]:
     """对单行候选或小批量候选进行预测；返回第一行预测。"""
+    if bundle.get('backend') == 'rhdl_portable_v1':
+        from rhdl_tier1.legacy_adapter import predict_candidates
+        return predict_candidates(X_candidate)
     pred_df = prepare_candidates_for_catboost(bundle, X_candidate)
     preds: Dict[str, float] = {}
     for target_name, model in bundle.get("models", {}).items():
@@ -7494,7 +7401,11 @@ def save_model_bundle(bundle: Dict[str, Any]) -> None:
     if not JOBLIB_AVAILABLE:
         raise RuntimeError("当前环境未安装 joblib，无法保存模型 bundle。")
     os.makedirs(MODEL_DIR, exist_ok=True)
-    joblib.dump(bundle, MODEL_BUNDLE_PATH)
+    payload = bundle
+    if bundle.get('backend') == 'rhdl_portable_v1':
+        payload = {'backend': 'rhdl_portable_v1', 'model_version': bundle['model_version'],
+                   'assets': 'rhdl_tier1/assets/manifest.json'}
+    joblib.dump(payload, MODEL_BUNDLE_PATH)
 
 
 def load_model_bundle() -> Optional[Dict[str, Any]]:
@@ -7506,6 +7417,9 @@ def load_model_bundle() -> Optional[Dict[str, Any]]:
         return None
     try:
         loaded = joblib.load(MODEL_BUNDLE_PATH)
+        if isinstance(loaded, dict) and loaded.get('backend') == 'rhdl_portable_v1':
+            from rhdl_tier1.legacy_adapter import model_bundle
+            loaded = model_bundle()
         if isinstance(loaded, dict) and "bundle" in loaded and isinstance(loaded["bundle"], dict):
             bundle = loaded["bundle"]
             bundle.setdefault("created_at", loaded.get("saved_at"))
@@ -7884,6 +7798,9 @@ def run_bayesian_recommendation(
     top_n: int,
 ) -> pd.DataFrame:
     """使用已训练 bundle 运行贝叶斯反向推荐，不重新训练模型。"""
+    if bundle.get('backend') == 'rhdl_portable_v1':
+        from rhdl_tier1.legacy_adapter import recommend
+        return recommend(targets, constraints, top_n)
     return recommend_with_optuna_bayesian(
         bundle,
         target_size_max=targets.get("Size_Mean_nm"),
@@ -7905,6 +7822,9 @@ def run_pareto_recommendation(
     top_n: int,
 ) -> pd.DataFrame:
     """使用已训练 bundle 运行 Pareto 推荐，不重新训练模型。"""
+    if bundle.get('backend') == 'rhdl_portable_v1':
+        from rhdl_tier1.legacy_adapter import recommend
+        return recommend(targets, constraints, top_n)
     return recommend_with_optuna_pareto(
         bundle,
         target_size_max=targets.get("Size_Mean_nm"),
@@ -7919,311 +7839,9 @@ def run_pareto_recommendation(
 
 
 def render_real_ml_recommender_panel(df_main: Optional[pd.DataFrame]) -> None:
-    st.markdown("---")
-    st.markdown("### CatBoost + Optuna 真实机器学习反向推荐")
-    st.caption("新增字段映射检查、数据质量检查、CatBoost交叉验证、适用域可信度、相似文献溯源和训练报告导出。")
-
-    has_data = df_main is not None and not df_main.empty
-    if not has_data and not isinstance(st.session_state.get("ml_bundle"), dict):
-        st.info("请先在左侧上传或加载 Excel 数据表；如果已有本地模型，也可以点击“重新加载模型”后直接推荐。")
-
-    missing_packages = []
-    if not SKLEARN_AVAILABLE:
-        missing_packages.append("scikit-learn")
-    if not CATBOOST_AVAILABLE:
-        missing_packages.append("catboost")
-    if not OPTUNA_AVAILABLE:
-        missing_packages.append("optuna")
-    if not JOBLIB_AVAILABLE:
-        missing_packages.append("joblib")
-    if missing_packages:
-        st.error("当前环境缺少依赖：" + ", ".join(missing_packages) + "。请更新 requirements.txt 后重新部署。")
-        st.code("streamlit\nopenai>=1.0\npython-dotenv\npandas\nplotly\nopenpyxl\nscikit-learn\njoblib\ncatboost\noptuna", language="text")
-        return
-
-    if has_data:
-        with st.expander("① 字段映射与数据质量检查", expanded=True):
-            try:
-                quality_report = build_field_mapping_quality_report(df_main)
-                st.session_state.ml_quality_report = quality_report
-                q_tabs = st.tabs(["输出目标映射", "输入特征映射", "数据质量提示"])
-                with q_tabs[0]:
-                    st.caption("系统会把 EE_1/EE_2、DL_1/DL_2 和多个 flux 字段按同类指标合并；输出Y缺失不填0，而是按目标分别训练。")
-                    safe_dataframe(quality_report.get("target_mapping", pd.DataFrame()), use_container_width=True, height=240)
-                with q_tabs[1]:
-                    st.caption("这里列出进入模型的配方组成与工艺参数字段。高缺失字段仍可参与训练，但会降低推荐可信度。")
-                    safe_dataframe(quality_report.get("input_features", pd.DataFrame()).head(120), use_container_width=True, height=320)
-                with q_tabs[2]:
-                    safe_dataframe(quality_report.get("issues", pd.DataFrame()), use_container_width=True, height=220)
-            except Exception as e:
-                st.warning(f"字段映射与数据质量检查失败：{e}")
-                quality_report = None
-    else:
-        st.info("当前未加载数据库，已跳过字段映射检查；已加载模型仍可用于推荐。")
-
-    bundle = st.session_state.get("ml_bundle") or st.session_state.get("ml_training_bundle")
-    status_label = get_model_status()
-    saved_exists = os.path.exists(MODEL_BUNDLE_PATH)
-    model_count = len(bundle.get("models", {})) if isinstance(bundle, dict) else 0
-    predict_targets = list(bundle.get("models", {}).keys()) if isinstance(bundle, dict) else []
-    model_version = bundle.get("model_version", "-") if isinstance(bundle, dict) else "-"
-    created_at = bundle.get("created_at", "-") if isinstance(bundle, dict) else "-"
-    st.markdown("#### 模型状态")
-    status_cards = [
-        ("当前模型状态", status_label),
-        ("已训练目标", str(model_count)),
-        ("模型版本", model_version),
-        ("模型文件", "已存在" if saved_exists else "不存在"),
-    ]
-    card_html = ['<div class="status-grid">']
-    for label, value in status_cards:
-        card_html.append(
-            f'<div class="status-card"><div class="label">{html.escape(str(label))}</div><div class="value">{html.escape(str(value))}</div></div>'
-        )
-    card_html.append("</div>")
-    st.markdown("".join(card_html), unsafe_allow_html=True)
-    st.caption(f"模型文件路径：{MODEL_BUNDLE_PATH}；创建时间：{created_at}；可预测目标：{', '.join(predict_targets) if predict_targets else '暂无'}")
-
-    st.markdown("#### 模型管理")
-    c_train, c_reload, c_delete = st.columns([1, 1, 1], gap="medium")
-    with c_train:
-        if st.button("训练并保存", use_container_width=True, key="real_ml_train_save_btn", disabled=not has_data):
-            try:
-                with st.spinner("正在训练 CatBoost，并进行 K 折交叉验证评价……"):
-                    bundle = train_real_ml_models(df_main)
-                    save_model_bundle(bundle)
-                _set_active_ml_bundle(bundle, "trained_and_saved")
-                st.session_state.ml_recommendation_df = None
-                st.session_state.ml_pareto_df = None
-                st.success(f"CatBoost 模型训练完成，并已保存到 {MODEL_BUNDLE_PATH}。")
-            except Exception as e:
-                _set_active_ml_bundle(None, "none")
-                st.error(f"训练失败：{e}")
-
-    with c_reload:
-        if st.button("重新加载", use_container_width=True, key="real_ml_reload_bundle_btn"):
-            bundle = load_model_bundle()
-            if isinstance(bundle, dict):
-                _set_active_ml_bundle(bundle, "local_file")
-                st.session_state.ml_recommendation_df = None
-                st.session_state.ml_pareto_df = None
-                st.success("已重新加载本地模型。")
-            else:
-                st.warning("未能加载本地模型，请先训练并保存模型。")
-    with c_delete:
-        if st.button("删除模型", use_container_width=True, key="real_ml_delete_bundle_btn"):
-            try:
-                deleted = delete_model_bundle()
-                if st.session_state.get("ml_bundle_source") == "local_file":
-                    _set_active_ml_bundle(None, "none")
-                    st.success("已删除本地模型文件，并清空当前从本地加载的 session 模型。")
-                else:
-                    st.success("已删除本地模型文件；当前会话中的模型仍保留，可继续使用到本次会话结束。" if deleted else "本地模型文件不存在；当前会话模型未变。")
-            except Exception as e:
-                st.error(f"删除模型失败：{e}")
-
-    st.markdown(
-        """
-        <div class="info-card">
-            <div class="info-card-title">模型说明</div>
-            <div class="info-card-body">
-                训练器：CatBoostRegressor<br>
-                优化器：Optuna TPE / Pareto 多目标<br>
-                评价方式：Holdout MAE/R² + K 折交叉验证<br>
-                推荐可信度：适用域距离 + 相似文献样本
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    summary = st.session_state.get("ml_training_summary")
-    if isinstance(summary, pd.DataFrame) and not summary.empty:
-        st.markdown("#### ② CatBoost 交叉验证评价")
-        safe_dataframe(summary, use_container_width=True, height=260)
-
-    bundle = st.session_state.get("ml_bundle") or st.session_state.get("ml_training_bundle")
-    if isinstance(bundle, dict) and bundle.get("feature_importance"):
-        with st.expander("查看 CatBoost 特征重要性", expanded=False):
-            targets = list(bundle["feature_importance"].keys())
-            if targets:
-                selected_target = st.selectbox("选择目标模型", targets, key="catboost_feature_importance_target")
-                fi_df = bundle["feature_importance"].get(selected_target)
-                if isinstance(fi_df, pd.DataFrame) and not fi_df.empty:
-                    safe_dataframe(fi_df, use_container_width=True, height=320)
-
-    if isinstance(bundle, dict):
-        report_text = generate_model_training_report(
-            bundle,
-            st.session_state.get("ml_quality_report"),
-            st.session_state.get("ml_recommendation_df"),
-            st.session_state.get("ml_pareto_df"),
-        )
-        st.download_button(
-            "下载模型训练报告 Markdown",
-            data=report_text.encode("utf-8-sig"),
-            file_name="rhdl_catboost_optuna_training_report.md",
-            mime="text/markdown",
-            use_container_width=True,
-            key="download_ml_training_report_btn",
-        )
-
-    st.markdown("#### ③ 优化目标设置")
-    st.caption("目标输入区始终可见；没有训练或加载模型时，下方推荐按钮会保持禁用。")
-    g1, g2, g3 = st.columns(3)
-    with g1:
-        target_size = st.number_input("粒径上限 nm", min_value=1.0, value=100.0, step=5.0, key="real_ml_target_size")
-    with g2:
-        target_pdi = st.number_input("PDI 上限", min_value=0.01, value=0.25, step=0.01, format="%.2f", key="real_ml_target_pdi")
-    with g3:
-        target_ee = st.number_input("EE 下限 %", min_value=0.0, value=80.0, step=5.0, key="real_ml_target_ee")
-
-    g4, g5, g6, g7 = st.columns(4)
-    with g4:
-        target_dl = st.number_input("DL 下限 %", min_value=0.0, value=5.0, step=1.0, key="real_ml_target_dl")
-    with g5:
-        target_flux = st.number_input("flux 下限", min_value=0.0, value=10.0, step=1.0, key="real_ml_target_flux")
-    with g6:
-        top_n = st.slider("推荐数", 3, 20, 8, 1, key="real_ml_top_n")
-    with g7:
-        n_trials = st.slider("Optuna 试验次数", 50, 1000, 250, 50, key="real_ml_trials")
-
-    g8, g9, g10 = st.columns(3)
-    with g8:
-        pareto_candidates = st.slider("Pareto 候选数量", 50, 1500, int(n_trials), 50, key="real_ml_pareto_candidates")
-    with g9:
-        use_dl = st.checkbox("启用 DL 目标", value=False, key="real_ml_use_dl")
-    with g10:
-        use_flux = st.checkbox("启用 flux 目标", value=False, key="real_ml_use_flux")
-
-    constraints: Dict[str, Any] = {}
-    cat_space = _get_candidate_categorical_space(bundle) if isinstance(bundle, dict) else {}
-    c_apo, c_method = st.columns(2)
-    with c_apo:
-        apo_options = ["不限"] + [str(v) for v in cat_space.get("apo_type", []) if str(v).strip()]
-        selected_apo = st.selectbox("可选 apo_type 约束", apo_options or ["不限"], key="real_ml_constraint_apo_type")
-        if selected_apo != "不限":
-            constraints["apo_type"] = selected_apo
-    with c_method:
-        method_options = ["不限"] + [str(v) for v in cat_space.get("method_assembly", []) if str(v).strip()]
-        selected_method = st.selectbox("可选 method_assembly 约束", method_options or ["不限"], key="real_ml_constraint_method_assembly")
-        if selected_method != "不限":
-            constraints["method_assembly"] = selected_method
-
-    has_bundle = isinstance(bundle, dict)
-    if not has_bundle:
-        st.info("请先训练并保存模型，或点击“重新加载模型”加载本地模型。目标可以先填写，模型可用后直接运行推荐。")
-
-    opt_tab, pareto_tab = st.tabs(["🔎 贝叶斯优化推荐", "🧬 多目标 Pareto 推荐"])
-
-    with opt_tab:
-        st.caption("将 Size、PDI、EE、DL、flux 等目标压成综合评分，使用 Optuna TPE 寻找高分候选处方。推荐结果会自动增加可信度、适用域距离、相似文献样本和推荐理由。")
-        if st.button("运行贝叶斯优化推荐", use_container_width=True, key="real_ml_bayesian_recommend_btn", disabled=not has_bundle):
-            try:
-                with st.spinner("Optuna TPE 正在搜索候选处方，并评估适用域可信度……"):
-                    targets = {
-                        "Size_Mean_nm": target_size,
-                        "PDI": target_pdi,
-                        "EE_Percent": target_ee,
-                        "DL_Percent": target_dl if use_dl else None,
-                        "flux": target_flux if use_flux else None,
-                    }
-                    rec_df = run_bayesian_recommendation(
-                        bundle,
-                        targets=targets,
-                        constraints=constraints,
-                        top_n=top_n,
-                        n_trials=n_trials,
-                    )
-                st.session_state.ml_recommendation_df = rec_df
-                record_usage_event("ml_recommendation", page_name=st.session_state.get("active_page", ""), detail={"mode": "bayesian"})
-            except Exception as e:
-                st.error(f"贝叶斯优化推荐失败：{e}")
-
-        rec_df = st.session_state.get("ml_recommendation_df")
-        if isinstance(rec_df, pd.DataFrame) and not rec_df.empty:
-            st.markdown("#### ④ 贝叶斯优化推荐结果：可信度 / 适用域 / 文献溯源")
-            safe_dataframe(rec_df, use_container_width=True, height=480)
-            st.caption("可信度来自推荐候选与历史训练样本的距离。可信度低代表外推风险较高，建议优先验证可信度高或中等的方案。")
-            if st.session_state.get("is_logged_in"):
-                save_targets = {
-                    "Size_Mean_nm": target_size,
-                    "PDI": target_pdi,
-                    "EE_Percent": target_ee,
-                    "DL_Percent": target_dl if use_dl else None,
-                    "flux": target_flux if use_flux else None,
-                    "constraints": constraints,
-                }
-                if st.button("保存到我的推荐历史", use_container_width=True, key="save_bayesian_recommendation_history_btn"):
-                    if save_recommendation_history("bayesian", save_targets, rec_df):
-                        st.success("已保存到我的推荐历史。")
-                    else:
-                        st.warning("保存失败，请检查登录状态或 Supabase 配置。")
-
-    with pareto_tab:
-        st.caption("同时优化多个目标：最小化 Size、最小化 PDI、最大化 EE；可选最大化 DL 和 flux。输出 Pareto 前沿候选，并增加适用域可信度和推荐理由。")
-        if st.button("运行 Pareto 多目标优化", use_container_width=True, key="real_ml_pareto_recommend_btn", disabled=not has_bundle):
-            try:
-                with st.spinner("Optuna 正在搜索 Pareto 前沿候选处方，并评估适用域可信度……"):
-                    targets = {
-                        "Size_Mean_nm": target_size,
-                        "PDI": target_pdi,
-                        "EE_Percent": target_ee,
-                        "DL_Percent": target_dl if use_dl else None,
-                        "flux": target_flux if use_flux else None,
-                    }
-                    pareto_df = run_pareto_recommendation(
-                        bundle,
-                        targets=targets,
-                        constraints=constraints,
-                        top_n=top_n,
-                        n_candidates=pareto_candidates,
-                    )
-                st.session_state.ml_pareto_df = pareto_df
-                record_usage_event("ml_recommendation", page_name=st.session_state.get("active_page", ""), detail={"mode": "pareto"})
-            except Exception as e:
-                st.error(f"Pareto 多目标优化失败：{e}")
-
-        pareto_df = st.session_state.get("ml_pareto_df")
-        if isinstance(pareto_df, pd.DataFrame) and not pareto_df.empty:
-            st.markdown("#### ④ Pareto 多目标推荐结果：可信度 / 适用域 / 文献溯源")
-            safe_dataframe(pareto_df, use_container_width=True, height=480)
-            st.caption("Pareto 结果代表不同目标之间的折中方案，不是单一唯一最优解。")
-            if st.session_state.get("is_logged_in"):
-                save_targets = {
-                    "Size_Mean_nm": target_size,
-                    "PDI": target_pdi,
-                    "EE_Percent": target_ee,
-                    "DL_Percent": target_dl if use_dl else None,
-                    "flux": target_flux if use_flux else None,
-                    "constraints": constraints,
-                }
-                if st.button("保存到我的 Pareto 推荐历史", use_container_width=True, key="save_pareto_recommendation_history_btn"):
-                    if save_recommendation_history("pareto", save_targets, pareto_df):
-                        st.success("已保存到我的推荐历史。")
-                    else:
-                        st.warning("保存失败，请检查登录状态或 Supabase 配置。")
-
-    if not has_bundle:
-        return
-
-    final_report_text = generate_model_training_report(
-        bundle,
-        st.session_state.get("ml_quality_report"),
-        st.session_state.get("ml_recommendation_df"),
-        st.session_state.get("ml_pareto_df"),
-    )
-    st.download_button(
-        "下载包含当前推荐结果的完整报告 Markdown",
-        data=final_report_text.encode("utf-8-sig"),
-        file_name="rhdl_catboost_optuna_full_report.md",
-        mime="text/markdown",
-        use_container_width=True,
-        key="download_ml_full_report_btn",
-    )
-
-    if st.button("让 纳米制剂开发助手 解读当前推荐结果", use_container_width=True, key="real_ml_explain_recommendation_btn"):
-        queue_prompt("请解读当前 CatBoost + Optuna 反向推荐结果，说明排名靠前处方的共同特征、可信度、相似文献样本、Pareto 权衡关系和需要实验验证的风险点。")
+    """替换旧推荐后端，保留原调用入口。"""
+    from rhdl_tier1.ui import render_inverse
+    render_inverse()
 
 def render_knowledge_tab(df_main: Optional[pd.DataFrame]) -> None:
     c1, c2 = st.columns([1.0, 1.0])
@@ -8341,8 +7959,8 @@ def render_home_page(df_main: Optional[pd.DataFrame]) -> None:
 
     cards = [
         ("📖", "文献解析中心", "文献阅读、重点提炼、知识库检索、字段解释，以及文献数据库可视化图表。", "文献解析中心"),
-        ("🧬", "rHDL纳米制剂处方设计", "根据目标包封率、目标粒径和PDI等约束，逆向生成候选处方与工艺参数。", "rHDL纳米制剂处方设计"),
-        ("📈", "rHDL纳米制剂处方预测", "输入脂质比例、蛋白比例、温度和时间，预测粒径、PDI和包封率。", "rHDL纳米制剂处方预测"),
+        ("🧬", "rHDL纳米制剂处方设计", "根据目标粒径范围和形态保守筛选处方，条件不足时不推荐。", "rHDL纳米制剂处方设计"),
+        ("📈", "rHDL纳米制剂处方预测", "输入完整配方与温度、时间等制备条件，预测粒径和形态。", "rHDL纳米制剂处方预测"),
         ("🧪", "实验小助手", "面向沉淀、粒径异常、PDI偏高、包封率低等实验问题，提供诊断与SOP辅助。", "实验小助手"),
     ]
 
@@ -8454,17 +8072,9 @@ def render_literature_page(df_main: Optional[pd.DataFrame]) -> None:
 
 
 def render_formulation_design_page() -> None:
-    """处方设计：直接展示真实机器学习反向推荐。"""
-    render_module_header(
-        "rHDL纳米制剂处方设计",
-        "从目标指标出发，使用真实Excel数据训练或加载模型，并进行处方/工艺参数反向推荐。",
-    )
-    tier1_tab, legacy_tab = st.tabs(['Tier 1 保守推荐', '原有 CatBoost / Optuna'])
-    with tier1_tab:
-        from rhdl_tier1.ui import render_inverse
-        render_inverse()
-    with legacy_tab:
-        render_real_ml_recommender_panel(get_active_df())
+    """在原处方设计入口使用更新后的模型。"""
+    render_module_header("rHDL纳米制剂处方设计", "根据目标粒径和形态筛选处方；证据不足时不推荐。")
+    render_real_ml_recommender_panel(get_active_df())
 
 
 def _candidate_defaults_from_bundle(bundle: Dict[str, Any]) -> Dict[str, Any]:
@@ -8494,183 +8104,15 @@ def _candidate_defaults_from_bundle(bundle: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def render_real_catboost_prediction_panel(df_main: Optional[pd.DataFrame]) -> None:
-    """使用已训练/已加载的 CatBoost bundle 对候选处方做正向预测。"""
-    bundle = st.session_state.get("ml_bundle") or st.session_state.get("ml_training_bundle")
-    if not isinstance(bundle, dict):
-        st.info("真实 CatBoost 预测需要先在“处方设计 → 真实ML反向推荐”中训练并保存模型，或重新加载本地模型。")
-        if st.button("尝试加载本地模型", use_container_width=True, key="predict_real_reload_bundle_btn"):
-            loaded = load_model_bundle()
-            if isinstance(loaded, dict):
-                _set_active_ml_bundle(loaded, "local_file")
-                st.success("已加载本地模型，请再次运行预测。")
-            else:
-                st.warning("未能加载本地模型。")
-        return
-
-    feature_cols: List[str] = bundle.get("feature_cols", [])
-    numeric_cols = set(bundle.get("numeric_cols", []))
-    categorical_cols = set(bundle.get("categorical_cols", []))
-    cat_values: Dict[str, List[str]] = bundle.get("cat_values", {})
-    if not feature_cols:
-        st.warning("当前模型 bundle 中没有可用特征字段。")
-        return
-
-    st.caption(f"当前模型状态：{get_model_status_label()}。可以只填写关键字段，未填写字段会使用训练数据的中位数或常见类别。")
-
-    preferred = [
-        "phos_1_type", "phos_1_ratio", "phos_2_type", "phos_2_ratio", "phos_3_type", "phos_3_ratio",
-        "chol_ratio", "apo_type", "apo_ratio", "cargo_1_type", "cargo_1_ratio",
-        "method_assembly", "ph_assembly", "temp_assembly", "temperature", "time_assembly", "time_min",
-    ]
-    default_fields = [c for c in preferred if c in feature_cols]
-    if not default_fields:
-        default_fields = feature_cols[: min(12, len(feature_cols))]
-
-    input_mode = st.radio(
-        "输入模式",
-        ["简化关键字段", "完整字段"],
-        horizontal=True,
-        key="predict_real_input_mode_radio",
-    )
-    selected_fields = feature_cols if input_mode == "完整字段" else st.multiselect(
-        "选择要手动填写的字段",
-        feature_cols,
-        default=default_fields,
-        key="predict_real_selected_fields",
-    )
-
-    defaults = _candidate_defaults_from_bundle(bundle)
-    candidate = defaults.copy()
-    cols = st.columns(3)
-    for idx, col in enumerate(selected_fields):
-        safe_name = re.sub(r"[^A-Za-z0-9_]+", "_", str(col))[:70]
-        with cols[idx % 3]:
-            if col in numeric_cols:
-                candidate[col] = st.number_input(
-                    str(col),
-                    value=float(defaults.get(col, 0.0)),
-                    step=0.1,
-                    key=f"predict_real_num_{idx}_{safe_name}",
-                )
-            elif col in categorical_cols:
-                options = [str(v) for v in cat_values.get(col, ["none"]) if str(v).strip()]
-                if not options:
-                    options = ["none"]
-                default_value = str(defaults.get(col, options[0]))
-                default_idx = options.index(default_value) if default_value in options else 0
-                candidate[col] = st.selectbox(
-                    str(col),
-                    options,
-                    index=default_idx,
-                    key=f"predict_real_cat_{idx}_{safe_name}",
-                )
-            else:
-                candidate[col] = st.text_input(
-                    str(col),
-                    value=str(defaults.get(col, "none")),
-                    key=f"predict_real_text_{idx}_{safe_name}",
-                )
-
-    if st.button("运行真实 CatBoost 正向预测", use_container_width=True, key="predict_real_run_btn"):
-        cand_df = pd.DataFrame([candidate])
-        try:
-            preds = _catboost_predict(bundle, cand_df)
-            if not preds:
-                st.warning("模型未返回有效预测结果。")
-                return
-            pred_table = pd.DataFrame([{"指标": k, "预测值": round(float(v), 4)} for k, v in preds.items()])
-            safe_dataframe(pred_table, use_container_width=True, height=220)
-
-            ad = assess_applicability_domain(bundle, cand_df, k=3)
-            c1, c2 = st.columns(2)
-            c1.metric("适用域可信度", ad.get("confidence", "未知"))
-            c2.metric("适用域距离", ad.get("distance", ""))
-            refs = ad.get("similar_refs", []) or []
-            if refs:
-                st.markdown("#### 相似历史样本")
-                safe_dataframe(pd.DataFrame({"相似样本": refs}), use_container_width=True, height=150)
-            if st.session_state.get("is_logged_in"):
-                if st.button("保存本次预测记录", use_container_width=True, key="predict_real_save_report_btn"):
-                    content = json.dumps({"candidate": candidate, "predictions": preds, "applicability": ad}, ensure_ascii=False, default=str)
-                    if save_user_report("真实 CatBoost 正向预测", "prediction", content):
-                        st.success("预测记录已保存到我的报告。")
-                    else:
-                        st.warning("保存失败，请检查 Supabase 配置。")
-        except Exception as e:
-            st.error(f"真实 CatBoost 预测失败：{e}")
+    """替换旧预测后端，保留原调用入口。"""
+    from rhdl_tier1.ui import render_forward
+    render_forward()
 
 
 def render_formulation_prediction_page(df_main: Optional[pd.DataFrame]) -> None:
-    """处方预测：输入参数，输出理化参数预测结果。"""
-    render_module_header(
-        "rHDL纳米制剂处方预测",
-        "输入候选处方/工艺参数，预测包封率、粒径和PDI，并可与数据库样本进行对照。",
-    )
-
-    pred_tabs = st.tabs(["Tier 1 粒径与形态", "🧪 Demo预测", "🤖 真实CatBoost预测"])
-    with pred_tabs[0]:
-        from rhdl_tier1.ui import render_forward
-        render_forward()
-    with pred_tabs[2]:
-        render_real_catboost_prediction_panel(df_main)
-    with pred_tabs[1]:
-
-        c1, c2 = st.columns([1.1, 1.0], gap="large")
-        with c1:
-            with st.container(border=True):
-                st.markdown("#### 参数输入")
-                lipid_ratio = st.slider("脂质比例 lipid_ratio", 1.0, 8.0, 4.5, 0.1, key="predict_lipid_ratio_slider")
-                protein_ratio = st.slider("蛋白比例 protein_ratio", 0.4, 2.5, 1.2, 0.1, key="predict_protein_ratio_slider")
-                temperature = st.slider("温度 temperature", 20.0, 45.0, 37.0, 0.5, key="predict_temperature_slider")
-                time_min = st.slider("时间 time_min", 5.0, 40.0, 20.0, 1.0, key="predict_time_slider")
-                pred = predict_formulation_impl(lipid_ratio, protein_ratio, temperature, time_min)
-
-            m1, m2, m3 = st.columns(3)
-            m1.metric("预测包封率(%)", pred["预测包封率(%)"])
-            m2.metric("预测粒径(nm)", pred["预测粒径(nm)"])
-            m3.metric("预测PDI", pred["预测PDI"])
-
-            if st.button("让 纳米制剂开发助手 解释预测结果", use_container_width=True, key="predict_explain_btn"):
-                queue_prompt(
-                    f"请解释这组处方预测结果，并提出优化建议：lipid_ratio={lipid_ratio}, protein_ratio={protein_ratio}, temperature={temperature}, time_min={time_min}。"
-                )
-
-        with c2:
-            result_df = pd.DataFrame(
-                [
-                    {"指标": "预测包封率(%)", "数值": pred["预测包封率(%)"]},
-                    {"指标": "预测粒径(nm)", "数值": pred["预测粒径(nm)"]},
-                    {"指标": "预测PDI", "数值": pred["预测PDI"]},
-                ]
-            )
-            fig = px.bar(result_df, x="指标", y="数值", title="当前处方预测输出")
-            st.plotly_chart(style_plotly(fig), use_container_width=True)
-
-            st.markdown("#### 当前参数快照")
-            snapshot = pd.DataFrame(
-                [
-                    {
-                        "脂质比例": lipid_ratio,
-                        "蛋白比例": protein_ratio,
-                        "温度": temperature,
-                        "时间(min)": time_min,
-                        "预测包封率(%)": pred["预测包封率(%)"],
-                        "预测粒径(nm)": pred["预测粒径(nm)"],
-                        "预测PDI": pred["预测PDI"],
-                    }
-                ]
-            )
-            safe_dataframe(snapshot, use_container_width=True, height=140)
-
-        if df_main is not None and not df_main.empty:
-            st.markdown("#### 数据库相似样本参考")
-            available_cols = [c for c in ["formulation_name", "phos_1_type", "apo_type", "method_assembly", "Size_Mean_nm", "PDI", "EE_Percent"] if c in df_main.columns]
-            if available_cols:
-                work = df_main[available_cols].copy()
-                if "Size_Mean_nm" in work.columns:
-                    work["与预测粒径差值"] = (pd.to_numeric(work["Size_Mean_nm"], errors="coerce") - pred["预测粒径(nm)"]).abs()
-                    work = work.sort_values("与预测粒径差值", na_position="last").head(12)
-                safe_dataframe(work, use_container_width=True, height=320)
+    """在原处方预测入口使用更新后的模型。"""
+    render_module_header("rHDL纳米制剂处方预测", "输入配方和制备条件，预测粒径与形态。")
+    render_real_catboost_prediction_panel(df_main)
 
 
 def render_lab_assistant_page(df_main: Optional[pd.DataFrame]) -> None:
@@ -8961,13 +8403,13 @@ ONBOARDING_STEPS: List[Dict[str, str]] = [
     },
     {
         "title": "处方设计",
-        "description": "输入期望的粒径、PDI、EE 等目标，由 CatBoost 正向模型结合 Optuna 或 Pareto 搜索候选处方。",
+        "description": "输入目标粒径范围与形态，按更新后的模型保守筛选处方；证据不足时不推荐。",
         "selector": ".st-key-main_nav_button_2 button",
         "page": "rHDL纳米制剂处方设计",
     },
     {
         "title": "处方预测",
-        "description": "当你已经有一套配方时，可在这里输入配方与工艺参数，预测 Size、PDI、EE、DL 和 flux。",
+        "description": "已有配方时，在这里输入材料、比例与工艺条件，使用更新后的模型预测粒径和形态。",
         "selector": ".st-key-main_nav_button_3 button",
         "page": "rHDL纳米制剂处方预测",
     },

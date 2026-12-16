@@ -51,14 +51,14 @@ def remote_prediction(sample):
 
 def render_forward():
     tool=runtime()
-    st.markdown('### Tier 1：粒径与形态预测')
+    st.markdown('### 粒径与形态预测')
     caption_metrics()
     st.caption('冻结组合：R² 0.7252，MAE 15.54nm。形态Macro-F1 0.921。本模块不预测EE/PDI/DL。')
     models=['冻结CatBoost＋ExtraTrees']
     if secret('RHDL_INFERENCE_URL') and secret('RHDL_INFERENCE_TOKEN'):models.append('TabPFN209独立推理服务')
-    model=st.selectbox('Tier1粒径模型',models,key='tier1-forward-model')
+    model=models[0] if len(models)==1 else st.selectbox('粒径预测模型',models,key='tier1-forward-model')
     options=[None]+[r['formulation_id'] for r in tool.rows]
-    template_id=st.selectbox('Tier1处方模板',options,index=options.index('F0058'),
+    template_id=st.selectbox('处方模板',options,index=options.index('F0058'),
         format_func=lambda x:x or '空白处方',key='tier1-template')
     template=next((r for r in tool.rows if r['formulation_id']==template_id),{})
     st.caption('Apo存在时全部配比归一化为Apo=1；磷脂/胆固醇用摩尔比，载荷/辅助脂质支持weight。明确不存在填none/比例0；未知留空。温度°C、时间h。')
@@ -83,13 +83,13 @@ def render_forward():
                         value='' if value is None else str(value),help=key,key=f'tier1-{template_id}-{key}')
         observed=st.number_input('可选：对应实测粒径（nm）',value=None,min_value=0.,key='tier1-measured-size')
         st.caption('实测值只用于结果对照，不传入模型。')
-        submitted=st.form_submit_button('运行Tier1预测',type='primary')
+        submitted=st.form_submit_button('运行预测',type='primary')
     if submitted:
         try:
             sample=clean_recipe(values,tool.numeric)
             with st.spinner('正在预测…'):
                 result=remote_prediction(sample) if model.startswith('TabPFN') else tool.predict([sample]).iloc[0]
-            st.metric('Tier1预测粒径',f'{result.predicted_size_nm:.2f} nm')
+            st.metric('预测粒径',f'{result.predicted_size_nm:.2f} nm')
             st.dataframe(pd.DataFrame({'形态':[SHAPES[s] for s in SHAPES],
                 '模型分数':[result['p_'+s] for s in SHAPES]}),hide_index=True)
             st.caption('形态分数未校准为实验成功率。')
@@ -107,10 +107,10 @@ def render_forward():
             computed=tool.builder.row_features(sample)
             unmatched=[k for k,flag in tool.builder.identities.items() if present_name(sample.get(k)) and computed[flag]==0]
             if unmatched:st.info('以下材料未匹配字典，预测依据有限：'+ '、'.join(unmatched))
-            st.download_button('下载Tier1处方和预测',pd.DataFrame([export]).to_csv(index=False).encode('utf-8-sig'),
+            st.download_button('下载处方和预测',pd.DataFrame([export]).to_csv(index=False).encode('utf-8-sig'),
                 file_name='rhdl_tier1_forward.csv',mime='text/csv',key='tier1-forward-download')
         except Exception as exc:
-            st.error('Tier1预测未完成：'+str(exc) if isinstance(exc,ValueError) else 'Tier1预测未完成，请检查模型文件或推理服务连接。')
+            st.error('预测未完成：'+str(exc) if isinstance(exc,ValueError) else '预测未完成，请检查模型文件或推理服务连接。')
 
 
 def present_name(v):
@@ -119,23 +119,23 @@ def present_name(v):
 
 def render_inverse():
     tool=runtime()
-    st.markdown('### Tier 1：TabPFN保守反向推荐')
+    st.markdown('### 处方反向推荐')
     caption_metrics()
     st.caption('来自534条队列的289条历史处方及46条未实测插值候选。只评价粒径和形态。')
     columns=st.columns(2)
     low=columns[0].number_input('目标最小粒径（nm）',value=10.,min_value=0.,key='tier1-low')
     high=columns[1].number_input('目标最大粒径（nm）',value=15.,min_value=0.,key='tier1-high')
-    shape=st.selectbox('Tier1目标形态',list(SHAPES),format_func=SHAPES.get,key='tier1-shape')
-    source=st.selectbox('Tier1候选来源',['interpolated','historical','all'],
+    shape=st.selectbox('目标形态',list(SHAPES),format_func=SHAPES.get,key='tier1-shape')
+    source=st.selectbox('候选来源',['interpolated','historical','all'],
         format_func=lambda v:{'interpolated':'新插值候选（未实测）','historical':'文献历史处方','all':'全部'}[v],key='tier1-source')
     cargos=[None]+sorted({r[2].get('cargo_primary_type') for r in tool.library})
-    cargo=st.selectbox('Tier1主载荷',cargos,format_func=lambda v:'不限' if v is None else '无载荷' if v=='none' else v,key='tier1-cargo')
+    cargo=st.selectbox('主载荷',cargos,format_func=lambda v:'不限' if v is None else '无载荷' if v=='none' else v,key='tier1-cargo')
     limit=st.selectbox('最多返回数量',[3,5,10,20],index=1,key='tier1-limit')
     strict=st.checkbox('保守筛选：证据不足时不推荐',value=True,key='tier1-strict')
     st.caption('门槛：粒径区间分数≥0.8、目标形态分数≥0.8，且预测均值在区间内（左闭右开）。0.8不是成功率，不足数量不补齐。')
     if high<=low:
         st.error('最大粒径须大于最小粒径。');return
-    if st.button('运行Tier1反向筛选',key='tier1-inverse-run',type='primary'):
+    if st.button('生成推荐处方',key='tier1-inverse-run',type='primary'):
         result=tool.recommend(low,high,shape,limit,source,cargo,strict)
         if result.empty:
             st.info('当前目标没有候选通过保守筛选，本次不推荐。' if strict else '当前条件没有候选。');return
@@ -146,7 +146,7 @@ def render_inverse():
         complete=tool.export(result)
         complete['target_low_nm']=low;complete['target_high_nm']=high;complete['target_shape']=shape
         st.dataframe(complete,hide_index=True)
-        st.download_button('下载Tier1候选与完整输入',complete.to_csv(index=False).encode('utf-8-sig'),
+        st.download_button('下载候选与完整输入',complete.to_csv(index=False).encode('utf-8-sig'),
             file_name='rhdl_tier1_candidates.csv',mime='text/csv',key='tier1-inverse-download')
     with st.expander('当前验证结果与适用限制'):
         st.write('普通TabPFN排序：第一条达标46.7%，前5条平均达标32.3%。保守筛选：75个历史查询中仅15个返回推荐；39次推荐37次达标、2次未达标。')

@@ -58,16 +58,16 @@ def main():
         assert not list(at.error),[e.value for e in at.error]
     at=AppTest.from_string('from rhdl_tier1.ui import render_forward\nrender_forward()',default_timeout=60).run();check(at)
     assert len(at.text_input)==54
-    next(b for b in at.button if b.label=='运行Tier1预测').click().run();check(at)
-    assert next(m for m in at.metric if m.label=='Tier1预测粒径').value=='12.32 nm'
+    next(b for b in at.button if b.label=='运行预测').click().run();check(at)
+    assert next(m for m in at.metric if m.label=='预测粒径').value=='12.32 nm'
     at=AppTest.from_string('from rhdl_tier1.ui import render_inverse\nrender_inverse()',default_timeout=60).run();check(at)
-    next(b for b in at.button if b.label=='运行Tier1反向筛选').click().run();check(at)
+    next(b for b in at.button if b.label=='生成推荐处方').click().run();check(at)
     shown=next(x.value for x in at.dataframe if '候选编号' in x.value.columns)
     expected=cloud.recommend(10,15,'discoidal',source='interpolated')
     assert shown['候选编号'].tolist()==expected.candidate_id.tolist()
     next(w for w in at.number_input if w.label=='目标最小粒径（nm）').set_value(200)
     next(w for w in at.number_input if w.label=='目标最大粒径（nm）').set_value(300)
-    next(b for b in at.button if b.label=='运行Tier1反向筛选').click().run();check(at)
+    next(b for b in at.button if b.label=='生成推荐处方').click().run();check(at)
     assert any('本次不推荐' in x.value for x in at.info)
     result=dict(status='PASS',original_recipes_checked=len(rows),max_forward_absolute_difference=errors,
         interval_score_max_absolute_difference=gaps,ranking_configurations_checked=144,

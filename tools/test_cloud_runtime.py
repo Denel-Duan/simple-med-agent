@@ -33,8 +33,8 @@ def main():
             try:remote_prediction(sample)
             except ValueError:pass
             else:raise AssertionError('Different remote model was accepted')
-    tests=[('forward','from rhdl_tier1.ui import render_forward\nrender_forward()', '运行Tier1预测'),
-           ('inverse','from rhdl_tier1.ui import render_inverse\nrender_inverse()', '运行Tier1反向筛选')]
+    tests=[('forward','from rhdl_tier1.ui import render_forward\nrender_forward()', '运行预测'),
+           ('inverse','from rhdl_tier1.ui import render_inverse\nrender_inverse()', '生成推荐处方')]
     for name,code,button in tests:
         at=AppTest.from_string(code,default_timeout=60).run()
         assert not list(at.exception),[x.message for x in at.exception]

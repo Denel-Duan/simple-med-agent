@@ -1,13 +1,13 @@
 # 仿生 rHDL 纳米制剂开发助手
 
-保留现有智能体、知识库、账号、数据分析及 CatBoost/Optuna 功能。新增 Tier 1 粒径/形态预测和 TabPFN 保守反向筛选，分别位于“处方预测”和“处方设计”的第一个标签页。
+保留现有智能体、知识库、账号、数据分析和导航入口。直接更新原“处方预测”和“处方设计”使用的模型、数据和调用逻辑，不新增Tier 1/旧模型两套标签页。旧数据Excel及旧模型入口文件均已替换。
 
 ```powershell
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-新增模块在未配置大语言模型、Supabase 或推理服务器时也能本地计算，不调用聊天模型猜测性质。
+更新后的预测在未配置大语言模型、Supabase 或推理服务器时也能本地计算，不调用聊天模型猜测性质。
 
 ## 当前模型
 
@@ -18,7 +18,7 @@ streamlit run app.py
 | 反向筛选，默认 | TabPFN209列预计算的完整粒径分布＋形态分数；可改目标区间、形态和载荷，在固定335条候选库内重新排序 |
 | 任意新配方的TabPFN正向推断，可选 | 须连接独立PFN209服务；未连接时不显示该选项，不以其他模型冒充 |
 
-云端资源为可移植CatBoost模型、ExtraTrees树数组及预处理参数、材料字典、原始处方和预计算分布，合计约11.5MB。不需要加载Python训练pickle，也不需要Torch或下载TabPFN权重。原有 `models/rhdl_model_bundle.pkl` 只由旧标签页使用，不覆盖。
+云端资源为可移植CatBoost模型、ExtraTrees树数组及预处理参数、材料字典、原始处方和预计算分布，合计约11.5MB。不需要加载Python训练pickle，也不需要Torch或下载TabPFN权重。原有 `models/rhdl_model_bundle.pkl` 已替换为新版模型指针，由原加载函数解析后调用可移植模型；不再加载旧版回归器。`data/rHDL脂质组成表最新版.xlsx` 已直接替换为1206版610条记录，文件名和原数据库加载入口保持不变。
 
 ## 保守推荐及效果
 
@@ -57,7 +57,10 @@ RHDL_INFERENCE_TOKEN = "your-private-access-token"
 
 - `rhdl_tier1/assets/manifest.json`：来源模型和全部运行资源SHA256，加载时核对。
 - `tools/export_tier1.py --tier1 <原Tier1目录>`：从已验证本地模型重新导出资源，无重训。
+- 原 `python train_model_bundle.py` 命令现用于核对最新版610条数据并刷新已验证模型入口；需要重新训练时应先在研究环境完成验证，再导出模型，避免网页环境误覆盖冻结版本。
+- `tools/test_existing_entrypoints.py`：核对原数据库/模型路径、610条记录和563个粒径标签、none语义、原正反向函数，以及没有重复标签页。
 - `tools/verify_tier1.py --tier1 <原Tier1目录>`：对全部610条原始处方验证冻结正向/形态一致性；核对预设/自定义区间CDF及144种排序配置，检查输入校验与页面拒绝推荐。
 - `docs/tier1/verification.json`：导出与页面一致性结果，属于实现检查，未新增模型验证准确率。
+- `docs/tier1/replacement_verification.json`：原数据、原模型、原正反向页面和同名聊天工具的替换检查。初次移植审计`EXPERIMENT_AUDIT`对应提交cbd86bb；按原入口替换后的增量审计见`REPLACEMENT_AUDIT`。
 
 大文件TabPFN拟合对象含预训练权重和训练上下文，不上传仓库；原始本地模型、冻结指针及研究结果不更改。
