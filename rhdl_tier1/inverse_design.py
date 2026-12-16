@@ -10,6 +10,7 @@ from catboost import Pool
 from scipy.optimize import differential_evolution
 
 from .runtime import Tier1, clean_recipe, SHAPES
+from .inverse_constraints import constrain_family
 
 PROCESS = {'temp_pre_primary_c', 'temp_pre_dispersion_c', 'time_pre_h',
            'ph_assembly', 'temp_assembly_high_c', 'temp_assembly_low_c', 'time_assembly_h'}
@@ -71,6 +72,8 @@ class InverseDesigner:
                                   'anchors':matrix, 'reference_ids':[x[1] for x in entries],
                                   'anchor_reference_ids':[[i for r,i,_ in entries if recipe_key(r,t.fields)==key]
                                                           for key in unique],
+                                  'anchor_reference_papers':[[p for r,_,p in entries if recipe_key(r,t.fields)==key]
+                                                             for key in unique],
                                   'reference_papers':sorted({x[2] for x in entries}),
                                   'bounds':{k:[float(matrix[:,j].min()), float(matrix[:,j].max())]
                                             for j,k in enumerate(varying)}})
@@ -80,6 +83,7 @@ class InverseDesigner:
                 'families':[{k:v for k,v in f.items() if k not in ('base','anchors')} for f in self.families]}
 
     def validate_query(self, query):
+        if not isinstance(query,dict): raise ValueError('Query must be an object.')
         allowed = {'low', 'high', 'shape', 'limit', 'seed', 'generations', 'population',
                    'min_papers', 'fixed', 'bounds'}
         if set(query) - allowed:
@@ -91,7 +95,7 @@ class InverseDesigner:
         for key in ('low','high'):
             if isinstance(q[key], bool) or not isinstance(q[key], (int,float)) or not np.isfinite(q[key]):
                 raise ValueError('Size bounds must be finite numbers.')
-        if not 0 <= q['low'] < q['high'] or q['shape'] not in SHAPES:
+        if not 0 <= q['low'] < q['high'] or not isinstance(q['shape'],str) or q['shape'] not in SHAPES:
             raise ValueError('Invalid size interval or shape.')
         for key, low, high in [('limit',1,20), ('seed',0,2**32-1), ('generations',1,100),
                                ('population',5,256), ('min_papers',1,200)]:
@@ -115,12 +119,17 @@ class InverseDesigner:
                 raise ValueError(f'{k}: bounds must be two increasing finite numeric values.')
         return q
 
-    def _families_for(self, q):
+    def _families_for(self, q, diagnostics=False):
         selected=[]
+        excluded=[]
         for f in self.families:
             if len(f['reference_papers']) < q['min_papers']:
+                excluded.append({'family_id':f['family_id'],'code':'insufficient_paper_support',
+                                 'paper_count':len(f['reference_papers'])})
                 continue
-            if any(k in f['variables'] or f['base'].get(k)!=v for k,v in q['fixed'].items()):
+            mismatch=[k for k,v in q['fixed'].items() if k not in f['variables'] and f['base'].get(k)!=v]
+            if mismatch:
+                excluded.append({'family_id':f['family_id'],'code':'fixed_context_mismatch','fields':mismatch})
                 continue
             valid=True
             for k,(low,high) in q['bounds'].items():
@@ -130,17 +139,34 @@ class InverseDesigner:
                 else:
                     value=f['base'].get(k)
                     valid &= value is not None and low <= value <= high
-            if valid: selected.append(f)
-        return selected
+            if not valid:
+                excluded.append({'family_id':f['family_id'],'code':'bounds_outside_supported_range'})
+                continue
+            constrained,reason=constrain_family(f,q,precision)
+            if constrained is None:
+                excluded.append({'family_id':f['family_id'],**reason})
+            else:
+                active=constrained['search_vertices'].max(axis=0)>1e-8
+                papers=sorted({p for use,ps in zip(active,f['anchor_reference_papers']) if use for p in ps})
+                refs=sorted({i for use,ids in zip(active,f['anchor_reference_ids']) if use for i in ids})
+                if len(papers)<q['min_papers']:
+                    excluded.append({'family_id':f['family_id'],'code':'insufficient_feasible_paper_support',
+                                     'feasible_reference_papers':papers})
+                else:
+                    selected.append({**constrained,'feasible_reference_papers':papers,'feasible_reference_ids':refs})
+        return (selected,excluded) if diagnostics else selected
 
-    def _recipe(self, f, weights):
+    def _recipe(self, f, weights, query=None):
         weights=np.maximum(weights,0)
         weights=weights/weights.sum() if weights.sum()>0 else np.full(len(weights),1/len(weights))
         row=dict(f['base'])
         for k, value in zip(f['variables'],weights@f['anchors']):
+            if query is not None and k in query['fixed']:
+                row[k]=query['fixed'][k]
+                continue
             # Quantize first; evaluate and export exactly this recipe.
             scale=10**precision(k)
-            lo,hi=f['bounds'][k]
+            lo,hi=f.get('output_bounds',f['bounds'])[k]
             row[k]=float(np.clip(round(float(value),precision(k)),
                                 np.ceil(lo*scale)/scale,np.floor(hi*scale)/scale))
         return clean_recipe(row,self.tool.numeric), weights
@@ -186,7 +212,7 @@ class InverseDesigner:
 
     def generate(self, query):
         q=self.validate_query(query)
-        families=self._families_for(q)
+        families,excluded=self._families_for(q,diagnostics=True)
         pool={}
         evaluations=0
         for f in families:
@@ -194,7 +220,11 @@ class InverseDesigner:
             def objective(x):
                 nonlocal evaluations
                 vectors=np.atleast_2d(x.T if x.ndim==2 else x)
-                pairs=[self._recipe(f,w) for w in vectors]
+                pairs=[]
+                for w in vectors:
+                    w=np.maximum(w,0)
+                    w=w/w.sum() if w.sum()>0 else np.full(len(w),1/len(w))
+                    pairs.append(self._recipe(f,w@f['search_vertices'],q))
                 predictions=self._predict([r for r,_ in pairs])
                 evaluations+=len(pairs)
                 losses=[]
@@ -206,8 +236,11 @@ class InverseDesigner:
                     if key not in self.known and loss<1e6:
                         pool.setdefault(key,{'recipe':row,'weights':w,'prediction':p,'loss':loss,'family':f})
                 return np.asarray(losses) if x.ndim==2 else losses[0]
-            differential_evolution(objective,[(0.,1.)]*len(f['anchors']),
-                                   init=rng.uniform(.01,1.,size=(q['population'],len(f['anchors']))),
+            if len(f['search_vertices'])==1:
+                objective(np.ones((1,1)))
+                continue
+            differential_evolution(objective,[(0.,1.)]*len(f['search_vertices']),
+                                   init=rng.uniform(.01,1.,size=(q['population'],len(f['search_vertices']))),
                                    rng=rng, maxiter=q['generations'],polish=False,
                                    vectorized=True, updating='deferred',tol=0,atol=0)
         ordered=sorted(pool.values(),key=lambda x:(x['loss'],recipe_key(x['recipe'],self.tool.fields)))
@@ -231,8 +264,7 @@ class InverseDesigner:
                    np.linalg.norm(self._vector(c['recipe'],f)-normalized)<.1 for c in candidates):
                 rejected['diversity']+=1
                 continue
-            perturbations=[self._recipe(f,.98*item['weights']+.02*np.eye(len(f['anchors']))[i])[0]
-                           for i in range(len(f['anchors']))]
+            perturbations=[self._recipe(f,.98*item['weights']+.02*v,q)[0] for v in f['search_vertices']]
             local=self._predict(perturbations)
             evaluations+=len(perturbations);checks+=1
             passed=sum(self._gate(p,q) and self._constraints_hold(r,q) for r,p in zip(perturbations,local))
@@ -244,8 +276,11 @@ class InverseDesigner:
             candidates.append({'candidate_id':f'G{len(candidates)+1:04d}', 'recipe':item['recipe'],
                                'prediction':item['prediction'], 'search_loss':item['loss'],
                                'reference_ids':f['reference_ids'], 'reference_papers':f['reference_papers'],
+                               'feasible_reference_ids':f['feasible_reference_ids'],
+                               'feasible_reference_papers':f['feasible_reference_papers'],
                                'family_id':f['family_id'], 'search_bounds':f['bounds'],
                                'weights':item['weights'].tolist(), 'anchor_reference_ids':f['anchor_reference_ids'],
+                               'feasible_search_vertex_count':len(f['search_vertices']),
                                'nearest_reference_distance':nearest,
                                'local_check':{'passed':int(passed),'total':len(local),
                                               'size_min_nm':min(p['predicted_size_nm'] for p in local),
@@ -255,7 +290,8 @@ class InverseDesigner:
                                'risk_flags':risks, 'experiment_ready':False})
         status='computational_candidates' if candidates else 'abstained'
         reason=None if candidates else ('no_supported_context' if not families else 'no_candidate_passed_within_budget')
-        return {'schema_version':'inverse-design-v1', 'status':status, 'abstention_reason':reason, 'query':q,
+        return {'schema_version':'inverse-design-v2', 'status':status, 'abstention_reason':reason, 'query':q,
+                'excluded_families':excluded,
                 'model_version':self.tool.manifest['version'], 'eligible_families':len(families),
                 'model_files':self.tool.manifest['files'],
                 'forward_evaluations':evaluations,'novel_recipes_evaluated':len(pool),
@@ -263,7 +299,9 @@ class InverseDesigner:
                 'policy':{'min_shape_score':.8,'size_gate':'both_models_in_half_open_target_interval',
                           'local_weight_shift':.02,'min_reference_distance':.05,'min_output_distance':.1,
                           'uncertainty':'not_calibrated','experimental_hit_rate':None},
-                'searched_families':[{k:f[k] for k in ('family_id','reference_ids','reference_papers','bounds')} for f in families],
+                'searched_families':[{**{k:f[k] for k in ('family_id','reference_ids','reference_papers','bounds','output_bounds',
+                                                         'feasible_reference_papers','feasible_reference_ids')},
+                                      'feasible_weight_vertices':f['search_vertices'].tolist()} for f in families],
                 'candidates':candidates}
 
 
