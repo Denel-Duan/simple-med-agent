@@ -9,3 +9,5 @@
 数据真值、文献无交叉、所有OOF覆盖、全局基线匹配、固定混合公式、原始指标及风险计数均复算通过。C04在.30阈值无负例，零误推荐不代表模型能识别高PDI。新拟合仅用于诊断，未保存/部署最终局部模型。
 
 按experiment-audit做fresh原生、请求ultra审阅；项目无reviewer覆盖，辅助reviewer_route.py已确认缺失，按宿主继承，不虚构版本。结果标记same-family/provisional。
+
+审阅完成：总体WARN，A/B/C/D/F通过，E因小样本和重复使用开发折保留范围限制；没有新增数值或代码修正项。独立复算1284条OOF、70份折划分、60行指标及120行风险通过。审阅原文和结构化结论见 `docs/pdi-local/EXPERIMENT_AUDIT.md` / `.json`。这不是实验有效性或上线批准。
