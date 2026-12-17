@@ -1,0 +1,11 @@
+{
+  "status": "DONE",
+  "cohorts": 5,
+  "records": 107,
+  "training_scope": "local_only",
+  "selection_rule": "known_input_group_n>=15_and_papers>=5",
+  "external_validation": false,
+  "reused_development": true,
+  "prospective_experiments": 0,
+  "seconds": 248.63893246650696
+}

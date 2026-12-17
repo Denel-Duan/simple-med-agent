@@ -1,0 +1,6 @@
+cohort_id,apo_type,phos_primary_type,method_assembly,records,papers,local_vs_global_mae_delta,local_mae_better_repeats,blend_mae_better_repeats
+C01,22A_peptide,DMPC,thermal_cycling,16,6,0.027488111994967174,0,0
+C02,apoA_I,EPC,cholate_dialysis,25,13,0.05134625304814466,0,0
+C03,apoA_I,EPC,co_incubation,25,8,0.01254103234988918,0,1
+C04,apoA_I,SPC,co_incubation,16,12,-0.01188518320052416,3,3
+C05,apoE3,DMPC,co_incubation,25,9,0.002105377852858928,0,0

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cohorts": 5,
+  "evaluation_records": 107,
+  "main_dataset_records": 229,
+  "original_labels_preserved": true,
+  "paper_disjoint": true,
+  "all_oof_records_present": true,
+  "global_oof_matches_prior": true,
+  "metrics_and_risk_recomputed": true,
+  "external_validation": false,
+  "prospective_experiments": 0,
+  "development_only": true
+}
