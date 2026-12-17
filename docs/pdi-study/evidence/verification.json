@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source": "measured_excel_PDI_labels",
+  "outer_group_disjoint": true,
+  "inner_group_disjoint": true,
+  "all_oof_records_present": true,
+  "output_poison_feature_invariance": true,
+  "model_serialization_exact": true,
+  "frozen_assets_unchanged": true,
+  "external_validation": false,
+  "prospective_experiments": 0,
+  "distinct_primary_records": 229,
+  "distinct_primary_papers": 74,
+  "repeat_seeds": [
+    17,
+    42,
+    83
+  ]
+}

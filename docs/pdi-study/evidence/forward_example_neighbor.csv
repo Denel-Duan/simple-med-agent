@@ -1,0 +1,6 @@
+predicted_pdi,empirical_screening_upper,route,model_version,status,requested_pdi_max,passes_empirical_screen,neighbor_formulations,neighbor_papers,nearest_input_distance
+0.17,0.34357038977091514,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0001|F0003|F0002|F0087|F0531,001|001|001|015|191,0.0
+0.17,0.34357038977091514,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0002|F0001|F0003|F0087|F0531,001|001|001|015|191,0.0
+0.17,0.34357038977091514,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0001|F0003|F0002|F0087|F0531,001|001|001|015|191,0.0
+0.1942995128643925,0.3678699026353076,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0001|F0003|F0002|F0087|F0011,001|001|001|015|002,0.4996560342967875
+0.17,0.34357038977091514,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0001|F0003|F0002|F0087|F0531,001|001|001|015|191,0.0

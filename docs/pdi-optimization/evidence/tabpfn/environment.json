@@ -1,0 +1,12 @@
+{
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "tabpfn": "10.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "catboost": "1.2.10"
+  },
+  "elapsed_seconds": 80.82004976272583,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]"
+}

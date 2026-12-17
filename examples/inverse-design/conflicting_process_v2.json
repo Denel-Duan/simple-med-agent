@@ -1,0 +1,15 @@
+{
+  "low": 10,
+  "high": 15,
+  "shape": "discoidal",
+  "fixed": {
+    "apo_type": "22A_peptide",
+    "temp_assembly_low_c": 24,
+    "time_assembly_h": 0.8
+  },
+  "min_papers": 2,
+  "seed": 17,
+  "generations": 8,
+  "population": 24,
+  "limit": 3
+}

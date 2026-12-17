@@ -1,0 +1,11 @@
+{
+  "example_raw_dtypes_match_training": true,
+  "warning_messages": [
+    "Column(s) [53] have a dtype at predict time that differs from fit time; only the fit-time dtype is treated as correct, so they are coerced to it and values that don't match a fitted category are treated as unseen or missing. This usually indicates an inconsistent feature pipeline between fit and predict."
+  ],
+  "mixed_reference_warning_messages": [],
+  "all_missing_example_numeric_column": "neutral_lipid_weighted_net_charge",
+  "example_values_missing": true,
+  "mixed_batch_prediction_max_difference": 0.0,
+  "interpretation": "TabPFN internal categorical dtype alignment on an all-missing query column; raw dtype is already consistent. Warning is recorded, not hidden; missing values remain missing."
+}

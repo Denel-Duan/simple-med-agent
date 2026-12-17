@@ -1,0 +1,217 @@
+{
+  "schema_version": "inverse-design-v2",
+  "status": "abstained",
+  "abstention_reason": "no_supported_context",
+  "query": {
+    "limit": 3,
+    "seed": 17,
+    "generations": 8,
+    "population": 24,
+    "min_papers": 2,
+    "fixed": {
+      "apo_type": "22A_peptide",
+      "temp_assembly_low_c": 24,
+      "time_assembly_h": 0.8
+    },
+    "bounds": {},
+    "available_materials": {},
+    "low": 10,
+    "high": 15,
+    "shape": "discoidal"
+  },
+  "excluded_families": [
+    {
+      "family_id": "F0012",
+      "code": "joint_constraints_infeasible_in_supported_hull",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    {
+      "family_id": "F0026",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0047",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0057",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0068",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0078",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0088",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0141",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0188",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0213",
+      "code": "fixed_context_mismatch",
+      "fields": [
+        "apo_type",
+        "temp_assembly_low_c",
+        "time_assembly_h"
+      ]
+    },
+    {
+      "family_id": "F0231",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0299",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0317",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0323",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0346",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0370",
+      "code": "fixed_context_mismatch",
+      "fields": [
+        "apo_type",
+        "temp_assembly_low_c",
+        "time_assembly_h"
+      ]
+    },
+    {
+      "family_id": "F0381",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0384",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0432",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0435",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0477",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0501",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0532",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    },
+    {
+      "family_id": "F0601",
+      "code": "insufficient_paper_support",
+      "paper_count": 1
+    }
+  ],
+  "exclusion_reason_counts": {
+    "joint_constraints_infeasible_in_supported_hull": 1,
+    "insufficient_paper_support": 21,
+    "fixed_context_mismatch": 2
+  },
+  "prediction_gate_failure_counts": {},
+  "abstention_details": [
+    {
+      "code": "joint_constraints_infeasible_in_supported_hull",
+      "count": 1,
+      "message": "在已有数据支持的组合范围内无法同时满足这些条件"
+    },
+    {
+      "code": "insufficient_paper_support",
+      "count": 21,
+      "message": "该系列的文献支持数量不足"
+    },
+    {
+      "code": "fixed_context_mismatch",
+      "count": 2,
+      "message": "已有系列的固定材料或工艺与请求不一致"
+    }
+  ],
+  "diagnostic_counting": "first_blocker_per_family; prediction_failure_counts_may_overlap",
+  "model_version": "rhdl-tier1-20261216",
+  "eligible_families": 0,
+  "model_files": {
+    "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+    "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+    "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+    "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+    "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+    "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+    "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+    "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+    "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+    "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+    "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+  },
+  "forward_evaluations": 0,
+  "novel_recipes_evaluated": 0,
+  "local_recipes_checked": 0,
+  "local_check_budget": 100,
+  "rejected": {
+    "base_model_gate": 0,
+    "near_reference": 0,
+    "diversity": 0,
+    "local_stability": 0
+  },
+  "policy": {
+    "min_shape_score": 0.8,
+    "size_gate": "both_models_in_half_open_target_interval",
+    "local_weight_shift": 0.02,
+    "min_reference_distance": 0.05,
+    "min_output_distance": 0.1,
+    "uncertainty": "not_calibrated",
+    "experimental_hit_rate": null
+  },
+  "experiment_policy": {
+    "independent_preparations_per_formulation": 3,
+    "formulation_hit_requires_all_batches": true
+  },
+  "searched_families": [],
+  "candidates": []
+}

@@ -1,0 +1,461 @@
+{
+  "schema_version": "inverse-design-v1",
+  "status": "computational_candidates",
+  "abstention_reason": null,
+  "query": {
+    "limit": 3,
+    "seed": 17,
+    "generations": 8,
+    "population": 24,
+    "min_papers": 2,
+    "fixed": {
+      "apo_type": "apoA_I",
+      "phos_primary_type": "DPPC"
+    },
+    "bounds": {},
+    "low": 12,
+    "high": 20,
+    "shape": "core_shell_structure"
+  },
+  "model_version": "rhdl-tier1-20261216",
+  "eligible_families": 1,
+  "model_files": {
+    "candidate_predictions.csv": "225afc6ffd1266e8096fff0632496c3de9fce90e4a2c77d5a58ed8f19ee4f158",
+    "config.json": "b7d81cb895a2d0f9e20fbba124e27d9386f41ee73a1444a79183b0970bb9e3d6",
+    "dictionary.json": "0b04b2de00fcbf7359912a3b518882f326a89629a83f4e951170ab0aa61cbbd9",
+    "extra_trees.npz": "0e6dd4dbf81ae97fafe065569b47c27e395094b2db763aef6f7e4bbba0a5cae4",
+    "library.json": "6694b0d49215735c503cc61591ab786d1e5fc6ebacdfd625e67e7fc342d8bcec",
+    "metrics.json": "809dd59f473ad14fc6e199b2f60d882f3bfd1a3eb6b55631b1d5051abf7accf4",
+    "pfn_distribution.npz": "9c73e0dc91f4b71f96073db987d13813639c4114fec10189262866dee535bfd6",
+    "recipes.json": "806b05bf56e24a87fced43540050a9f242710cb5ed496c43d02f575493fb2783",
+    "shape.cbm": "3dfb7a056c8788fede3ccf56d85d2083499a0b2f139f487ad9225d0fa1e40894",
+    "size_catboost.cbm": "4a9df8654c92123d955a874e0c8834099e3cc8a498c974ffeecdc7500d51ff26",
+    "size_oof.csv": "068dac9d29f4f5c25d361420104f206b55d66da161b7bb69c3b8ab260ab8da55"
+  },
+  "forward_evaluations": 225,
+  "novel_recipes_evaluated": 216,
+  "local_recipes_checked": 3,
+  "local_check_budget": 100,
+  "rejected": {
+    "base_model_gate": 0,
+    "near_reference": 49,
+    "diversity": 44,
+    "local_stability": 0
+  },
+  "policy": {
+    "min_shape_score": 0.8,
+    "size_gate": "both_models_in_half_open_target_interval",
+    "local_weight_shift": 0.02,
+    "min_reference_distance": 0.05,
+    "min_output_distance": 0.1,
+    "uncertainty": "not_calibrated",
+    "experimental_hit_rate": null
+  },
+  "searched_families": [
+    {
+      "family_id": "F0213",
+      "reference_ids": [
+        "F0213",
+        "F0220",
+        "F0222",
+        "F0223"
+      ],
+      "reference_papers": [
+        "059",
+        "063",
+        "066",
+        "067"
+      ],
+      "bounds": {
+        "helper_lipid_primary_ratio": [
+          20.0,
+          50.0
+        ],
+        "phos_primary_ratio": [
+          20.0,
+          50.0
+        ]
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "G0001",
+      "recipe": {
+        "phos_primary_type": "DPPC",
+        "phos_primary_ratio": 21.548343,
+        "phos_secondary_type": "none",
+        "phos_secondary_ratio": 0.0,
+        "phos_tertiary_type": "none",
+        "phos_tertiary_ratio": 0.0,
+        "phos_count": 1,
+        "chol_ratio": 0.0,
+        "neutral_lipid_primary_type": "none",
+        "neutral_lipid_primary_ratio": 0.0,
+        "neutral_lipid_secondary_type": "none",
+        "neutral_lipid_secondary_ratio": 0.0,
+        "neutral_lipid_count": 0,
+        "helper_lipid_primary_type": "PDP_PE",
+        "helper_lipid_primary_ratio": 21.548343,
+        "helper_lipid_primary_ratio_basis": "molar",
+        "helper_lipid_secondary_type": "none",
+        "helper_lipid_secondary_ratio": 0.0,
+        "helper_lipid_count": 1,
+        "surface_ligand_type": "none",
+        "surface_ligand_ratio": 0.0,
+        "ligand_attachment_phase": "none",
+        "apo_type": "apoA_I",
+        "apo_ratio": 1.0,
+        "cargo_primary_type": "Au_NP_5nm",
+        "cargo_primary_ratio": 0.2,
+        "cargo_primary_ratio_basis": "molar",
+        "cargo_secondary_type": "none",
+        "cargo_secondary_ratio": 0.0,
+        "cargo_secondary_ratio_basis": "none",
+        "cargo_tertiary_type": "none",
+        "cargo_tertiary_ratio": 0.0,
+        "cargo_tertiary_ratio_basis": "none",
+        "cargo_count": 1,
+        "has_particulate_cargo": 1.0,
+        "has_detergent": 0.0,
+        "detergent_ratio": 0.0,
+        "method_lipid_pre": "ethanol_injection",
+        "solvent_primary_type": "ethanol",
+        "solvent_primary_pct": 100.0,
+        "solvent_secondary_type": "none",
+        "solvent_secondary_pct": 0.0,
+        "solvent_count": 1.0,
+        "temp_pre_primary_c": null,
+        "temp_pre_dispersion_c": 25.0,
+        "time_pre_h": 4.0,
+        "method_assembly": "co_incubation",
+        "buffer_assembly_type": "PBS",
+        "ph_assembly": null,
+        "temp_assembly_high_c": 25.0,
+        "temp_assembly_low_c": 25.0,
+        "num_thermal_cycles": 0.0,
+        "time_assembly_h": 12.0,
+        "method_post": "ultracentrifugation"
+      },
+      "prediction": {
+        "predicted_size_nm": 15.905490299382897,
+        "p_discoidal": 0.03184322913720674,
+        "p_spherical": 0.022646621594531784,
+        "p_core_shell_structure": 0.9455101492682616,
+        "catboost_size_nm": 16.212454487654664,
+        "extra_trees_size_nm": 15.598526111111132
+      },
+      "search_loss": 0.15916393757458536,
+      "reference_ids": [
+        "F0213",
+        "F0220",
+        "F0222",
+        "F0223"
+      ],
+      "reference_papers": [
+        "059",
+        "063",
+        "066",
+        "067"
+      ],
+      "family_id": "F0213",
+      "search_bounds": {
+        "helper_lipid_primary_ratio": [
+          20.0,
+          50.0
+        ],
+        "phos_primary_ratio": [
+          20.0,
+          50.0
+        ]
+      },
+      "weights": [
+        0.020458911309592816,
+        0.7926260302717791,
+        0.186915058418628
+      ],
+      "anchor_reference_ids": [
+        [
+          "F0213",
+          "F0220"
+        ],
+        [
+          "F0222"
+        ],
+        [
+          "F0223"
+        ]
+      ],
+      "nearest_reference_distance": 0.07298958899351479,
+      "local_check": {
+        "passed": 3,
+        "total": 3,
+        "size_min_nm": 15.882121410494008,
+        "size_max_nm": 15.905490299382897,
+        "target_shape_score_min": 0.9455101492682616
+      },
+      "missing_input_fields": [
+        "temp_pre_primary_c",
+        "ph_assembly"
+      ],
+      "risk_flags": [
+        "unmeasured_formulation",
+        "heuristic_gates_not_calibrated",
+        "protocol_review_required"
+      ],
+      "experiment_ready": false
+    },
+    {
+      "candidate_id": "G0002",
+      "recipe": {
+        "phos_primary_type": "DPPC",
+        "phos_primary_ratio": 23.678124,
+        "phos_secondary_type": "none",
+        "phos_secondary_ratio": 0.0,
+        "phos_tertiary_type": "none",
+        "phos_tertiary_ratio": 0.0,
+        "phos_count": 1,
+        "chol_ratio": 0.0,
+        "neutral_lipid_primary_type": "none",
+        "neutral_lipid_primary_ratio": 0.0,
+        "neutral_lipid_secondary_type": "none",
+        "neutral_lipid_secondary_ratio": 0.0,
+        "neutral_lipid_count": 0,
+        "helper_lipid_primary_type": "PDP_PE",
+        "helper_lipid_primary_ratio": 23.678124,
+        "helper_lipid_primary_ratio_basis": "molar",
+        "helper_lipid_secondary_type": "none",
+        "helper_lipid_secondary_ratio": 0.0,
+        "helper_lipid_count": 1,
+        "surface_ligand_type": "none",
+        "surface_ligand_ratio": 0.0,
+        "ligand_attachment_phase": "none",
+        "apo_type": "apoA_I",
+        "apo_ratio": 1.0,
+        "cargo_primary_type": "Au_NP_5nm",
+        "cargo_primary_ratio": 0.2,
+        "cargo_primary_ratio_basis": "molar",
+        "cargo_secondary_type": "none",
+        "cargo_secondary_ratio": 0.0,
+        "cargo_secondary_ratio_basis": "none",
+        "cargo_tertiary_type": "none",
+        "cargo_tertiary_ratio": 0.0,
+        "cargo_tertiary_ratio_basis": "none",
+        "cargo_count": 1,
+        "has_particulate_cargo": 1.0,
+        "has_detergent": 0.0,
+        "detergent_ratio": 0.0,
+        "method_lipid_pre": "ethanol_injection",
+        "solvent_primary_type": "ethanol",
+        "solvent_primary_pct": 100.0,
+        "solvent_secondary_type": "none",
+        "solvent_secondary_pct": 0.0,
+        "solvent_count": 1.0,
+        "temp_pre_primary_c": null,
+        "temp_pre_dispersion_c": 25.0,
+        "time_pre_h": 4.0,
+        "method_assembly": "co_incubation",
+        "buffer_assembly_type": "PBS",
+        "ph_assembly": null,
+        "temp_assembly_high_c": 25.0,
+        "temp_assembly_low_c": 25.0,
+        "num_thermal_cycles": 0.0,
+        "time_assembly_h": 12.0,
+        "method_post": "ultracentrifugation"
+      },
+      "prediction": {
+        "predicted_size_nm": 15.83193116649796,
+        "p_discoidal": 0.03184322913720674,
+        "p_spherical": 0.022646621594531784,
+        "p_core_shell_structure": 0.9455101492682616,
+        "catboost_size_nm": 16.19691288855146,
+        "extra_trees_size_nm": 15.46694944444446
+      },
+      "search_loss": 0.17561102090791936,
+      "reference_ids": [
+        "F0213",
+        "F0220",
+        "F0222",
+        "F0223"
+      ],
+      "reference_papers": [
+        "059",
+        "063",
+        "066",
+        "067"
+      ],
+      "family_id": "F0213",
+      "search_bounds": {
+        "helper_lipid_primary_ratio": [
+          20.0,
+          50.0
+        ],
+        "phos_primary_ratio": [
+          20.0,
+          50.0
+        ]
+      },
+      "weights": [
+        0.06348402595713683,
+        0.5817952906326924,
+        0.3547206834101707
+      ],
+      "anchor_reference_ids": [
+        [
+          "F0213",
+          "F0220"
+        ],
+        [
+          "F0222"
+        ],
+        [
+          "F0223"
+        ]
+      ],
+      "nearest_reference_distance": 0.06231383223251654,
+      "local_check": {
+        "passed": 3,
+        "total": 3,
+        "size_min_nm": 15.794636444275739,
+        "size_max_nm": 15.83193116649796,
+        "target_shape_score_min": 0.9455101492682616
+      },
+      "missing_input_fields": [
+        "temp_pre_primary_c",
+        "ph_assembly"
+      ],
+      "risk_flags": [
+        "unmeasured_formulation",
+        "heuristic_gates_not_calibrated",
+        "protocol_review_required"
+      ],
+      "experiment_ready": false
+    },
+    {
+      "candidate_id": "G0003",
+      "recipe": {
+        "phos_primary_type": "DPPC",
+        "phos_primary_ratio": 26.153791,
+        "phos_secondary_type": "none",
+        "phos_secondary_ratio": 0.0,
+        "phos_tertiary_type": "none",
+        "phos_tertiary_ratio": 0.0,
+        "phos_count": 1,
+        "chol_ratio": 0.0,
+        "neutral_lipid_primary_type": "none",
+        "neutral_lipid_primary_ratio": 0.0,
+        "neutral_lipid_secondary_type": "none",
+        "neutral_lipid_secondary_ratio": 0.0,
+        "neutral_lipid_count": 0,
+        "helper_lipid_primary_type": "PDP_PE",
+        "helper_lipid_primary_ratio": 26.153791,
+        "helper_lipid_primary_ratio_basis": "molar",
+        "helper_lipid_secondary_type": "none",
+        "helper_lipid_secondary_ratio": 0.0,
+        "helper_lipid_count": 1,
+        "surface_ligand_type": "none",
+        "surface_ligand_ratio": 0.0,
+        "ligand_attachment_phase": "none",
+        "apo_type": "apoA_I",
+        "apo_ratio": 1.0,
+        "cargo_primary_type": "Au_NP_5nm",
+        "cargo_primary_ratio": 0.2,
+        "cargo_primary_ratio_basis": "molar",
+        "cargo_secondary_type": "none",
+        "cargo_secondary_ratio": 0.0,
+        "cargo_secondary_ratio_basis": "none",
+        "cargo_tertiary_type": "none",
+        "cargo_tertiary_ratio": 0.0,
+        "cargo_tertiary_ratio_basis": "none",
+        "cargo_count": 1,
+        "has_particulate_cargo": 1.0,
+        "has_detergent": 0.0,
+        "detergent_ratio": 0.0,
+        "method_lipid_pre": "ethanol_injection",
+        "solvent_primary_type": "ethanol",
+        "solvent_primary_pct": 100.0,
+        "solvent_secondary_type": "none",
+        "solvent_secondary_pct": 0.0,
+        "solvent_count": 1.0,
+        "temp_pre_primary_c": null,
+        "temp_pre_dispersion_c": 25.0,
+        "time_pre_h": 4.0,
+        "method_assembly": "co_incubation",
+        "buffer_assembly_type": "PBS",
+        "ph_assembly": null,
+        "temp_assembly_high_c": 25.0,
+        "temp_assembly_low_c": 25.0,
+        "num_thermal_cycles": 0.0,
+        "time_assembly_h": 12.0,
+        "method_post": "ultracentrifugation"
+      },
+      "prediction": {
+        "predicted_size_nm": 15.660185999571683,
+        "p_discoidal": 0.03184322913720674,
+        "p_spherical": 0.022646621594531784,
+        "p_core_shell_structure": 0.9455101492682616,
+        "catboost_size_nm": 16.012704221365574,
+        "extra_trees_size_nm": 15.307667777777791
+      },
+      "search_loss": 0.19552122924125293,
+      "reference_ids": [
+        "F0213",
+        "F0220",
+        "F0222",
+        "F0223"
+      ],
+      "reference_papers": [
+        "059",
+        "063",
+        "066",
+        "067"
+      ],
+      "family_id": "F0213",
+      "search_bounds": {
+        "helper_lipid_primary_ratio": [
+          20.0,
+          50.0
+        ],
+        "phos_primary_ratio": [
+          20.0,
+          50.0
+        ]
+      },
+      "weights": [
+        0.13145245044695986,
+        0.4265039602085552,
+        0.4420435893444849
+      ],
+      "anchor_reference_ids": [
+        [
+          "F0213",
+          "F0220"
+        ],
+        [
+          "F0222"
+        ],
+        [
+          "F0223"
+        ]
+      ],
+      "nearest_reference_distance": 0.054390229344800464,
+      "local_check": {
+        "passed": 3,
+        "total": 3,
+        "size_min_nm": 15.656108221793907,
+        "size_max_nm": 15.660185999571683,
+        "target_shape_score_min": 0.9455101492682616
+      },
+      "missing_input_fields": [
+        "temp_pre_primary_c",
+        "ph_assembly"
+      ],
+      "risk_flags": [
+        "unmeasured_formulation",
+        "heuristic_gates_not_calibrated",
+        "protocol_review_required"
+      ],
+      "experiment_ready": false
+    }
+  ]
+}

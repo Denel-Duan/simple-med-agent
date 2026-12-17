@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all_229_labels_preserved_and_identical_paper_folds_metrics_recomputed",
+    "all_fixed_margin_risk_counts_recomputed_without_fake_intervals",
+    "float64_normalization_rerun_preserves_all_687_initial_oof_predictions",
+    "all_15_feature_schemas_reproduce_from_training_inputs_only",
+    "poisoned_final_outputs_and_ids_do_not_change_any_input_feature",
+    "fresh_local_model_load_and_generated_examples_reproduce"
+  ],
+  "initial_v3_to_v3b_oof_max_difference": 0.0,
+  "input_dtype_warning_disclosed": true,
+  "external_validation": false,
+  "reused_development_folds": true,
+  "prospective_experiments": 0,
+  "distinct_records": 229,
+  "distinct_papers": 74
+}

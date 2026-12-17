@@ -1,0 +1,3 @@
+﻿predicted_pdi,empirical_screening_upper,route,model_version,status,requested_pdi_max,passes_empirical_screen,neighbor_formulations,neighbor_papers,nearest_input_distance
+0.10133062828783507,0.27490101805875017,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0012|F0013|F0011|F0072|F0014,002|002|002|011|002,0.025936332793416426
+0.10153651056628615,0.27510690033720125,Neighbor,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False,F0012|F0013|F0011|F0072|F0014,002|002|002|011|002,0.025960719734933885

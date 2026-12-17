@@ -1,0 +1,11 @@
+{
+  "low": 12,
+  "high": 20,
+  "shape": "core_shell_structure",
+  "fixed": {"apo_type": "apoA_I", "phos_primary_type": "DPPC"},
+  "min_papers": 2,
+  "seed": 17,
+  "generations": 8,
+  "population": 24,
+  "limit": 3
+}

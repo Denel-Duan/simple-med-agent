@@ -1,0 +1,24 @@
+{
+  "low": 10,
+  "high": 15,
+  "shape": "discoidal",
+  "fixed": {
+    "apo_type": "22A_peptide",
+    "temp_assembly_low_c": 24,
+    "time_assembly_h": 0.6
+  },
+  "available_materials": {
+    "apo": ["22A_peptide"],
+    "phos": ["eSM"],
+    "cargo": ["docetaxel"],
+    "helper_lipid": [],
+    "neutral_lipid": [],
+    "surface_ligand": [],
+    "solvent": ["acetic_acid"]
+  },
+  "min_papers": 2,
+  "seed": 17,
+  "generations": 8,
+  "population": 24,
+  "limit": 3
+}

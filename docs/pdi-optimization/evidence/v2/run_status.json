@@ -1,0 +1,15 @@
+{
+  "status": "DONE",
+  "seeds": [
+    17,
+    42,
+    83
+  ],
+  "distinct_records": 229,
+  "distinct_papers": 74,
+  "candidate_configs": 19,
+  "prospective_experiments": 0,
+  "external_validation": false,
+  "reused_development_folds": true,
+  "elapsed_seconds": 96.32988357543945
+}

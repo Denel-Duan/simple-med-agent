@@ -1,0 +1,38 @@
+{
+  "seeds": [17, 42, 83],
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "selection_metric": "RMSE",
+  "minimum_feature_coverage": 0.2,
+  "thresholds": [0.2, 0.3],
+  "fixed_margins": [0.0, 0.03, 0.05],
+  "residual_quantile": 0.9,
+  "final_seed": 17,
+  "families": {
+    "PaperNeighbor": [
+      {"algorithm":"PaperNeighbor","view":"compact","k":3,"prior":0},
+      {"algorithm":"PaperNeighbor","view":"compact","k":3,"prior":3},
+      {"algorithm":"PaperNeighbor","view":"compact","k":7,"prior":0},
+      {"algorithm":"PaperNeighbor","view":"compact","k":7,"prior":3}
+    ],
+    "SmallSample": [
+      {"algorithm":"SVR","view":"compact","C":0.1,"gamma":0.25,"epsilon":0.03},
+      {"algorithm":"SVR","view":"compact","C":0.1,"gamma":1.0,"epsilon":0.03},
+      {"algorithm":"SVR","view":"compact","C":1.0,"gamma":0.25,"epsilon":0.03},
+      {"algorithm":"SVR","view":"compact","C":1.0,"gamma":1.0,"epsilon":0.03},
+      {"algorithm":"SVR","view":"compact","C":10.0,"gamma":0.25,"epsilon":0.03},
+      {"algorithm":"SVR","view":"compact","C":10.0,"gamma":1.0,"epsilon":0.03},
+      {"algorithm":"Ridge","view":"compact","alpha":1.0},
+      {"algorithm":"Ridge","view":"compact","alpha":10.0},
+      {"algorithm":"Ridge","view":"compact","alpha":100.0}
+    ],
+    "RobustTree": [
+      {"algorithm":"CatBoost","view":"raw","loss":"RMSE","paper_weighted":false},
+      {"algorithm":"CatBoost","view":"compact","loss":"RMSE","paper_weighted":false},
+      {"algorithm":"CatBoost","view":"compact","loss":"Huber:delta=0.1","paper_weighted":false},
+      {"algorithm":"CatBoost","view":"raw","loss":"MAE","paper_weighted":false},
+      {"algorithm":"CatBoost","view":"raw","loss":"RMSE","paper_weighted":true},
+      {"algorithm":"CatBoost","view":"compact","loss":"Huber:delta=0.1","paper_weighted":true}
+    ]
+  }
+}

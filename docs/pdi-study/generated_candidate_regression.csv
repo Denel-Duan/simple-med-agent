@@ -1,0 +1,3 @@
+﻿predicted_pdi,empirical_screening_upper,route,model_version,status,requested_pdi_max,passes_empirical_screen
+0.1708561576579048,0.30235232298228437,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False
+0.1708561576579048,0.30235232298228437,Regression,rhdl-pdi-exploratory-20261217,research_only_not_experimentally_validated,0.2,False

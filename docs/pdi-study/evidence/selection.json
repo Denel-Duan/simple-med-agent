@@ -1,0 +1,2576 @@
+[
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 1,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.1426528592450373,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.09649972337108824
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.0947722211543614
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09111799257968448
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 1,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.12149332677682334,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07939319178867216
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07801683244019121
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09056276221200892
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08569465475165146
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 2,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.196424213476745,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.14205357691366466
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.12041318595357575
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.11053273083919951
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 2,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.1398919014811773,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09124589182107876
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09143001473231936
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.1189012476243819
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.10654352369024665
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 3,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 3
+    },
+    "empirical_margin90": 0.17198619017687242,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.11228488372093025
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10895822684941052
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.1132496917887619
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 3,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14818062256637132,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.087801672219882
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08776812458700464
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09688572122631357
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.1158888611500877
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 4,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.17552767191378027,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10618329492990851
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10140010551867641
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09699735408289054
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 4,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.12259205891396127,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08350300755806579
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08553844572140831
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08921660674228951
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09652419921218842
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 5,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.1540592511323513,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.11369056402490753
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09679033113454563
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.0942391005272413
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 17,
+    "outer_fold": 5,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14143647418961752,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08123718979711217
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.0828359530396264
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09574939664164464
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0952409918036453
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 1,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.14063105007926224,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.0906730172538785
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.08803267867017352
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.08613323487173209
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 1,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.11648235602771226,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.0740553684190966
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07235760575187732
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08932424690331663
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08241394833232585
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 2,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.1807989726054457,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.1047559895568224
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10244628007625348
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09881724492782142
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 2,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.1346587096821803,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08609141126871855
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08641404836520211
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09419939321403438
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.10062159931743864
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 3,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 3
+    },
+    "empirical_margin90": 0.15148575834957315,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10515204678362575
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10061834028150865
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.10194119538228108
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 3,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.12752951078283659,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08278408157352357
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.0809064738262068
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09028398641279126
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08150024173526545
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 4,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.17361956198439754,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10118426474435246
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09586324521844447
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09167390356244368
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 4,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.11481710087373764,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07706023025615166
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07859543684390095
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08397820603983269
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08185535135416676
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 5,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.1540592511323513,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.11369056402490753
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09679033113454563
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.0942391005272413
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 17,
+    "outer_fold": 5,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14143647418961752,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08123718979711217
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.0828359530396264
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09574939664164464
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0952409918036453
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 1,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.16778446937108474,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10204494382022472
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10684929768996122
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09707937878517917
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 1,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.12399539609286475,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08135891579179236
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08183572370458295
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0888173976725521
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09771775816619913
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 2,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.16231042740669813,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10150981740151944
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09563040130436166
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09153476649503721
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 2,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.13519799929818868,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08547085625874223
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08323845893244318
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08533410039075041
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08695713028965361
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 3,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.15512485248207836,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10804185046354339
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10170897539505369
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09994787899329934
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 3,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.12490010624377074,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08717024073827419
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08523222772481139
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.11202240498194173
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.1079657470934972
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 4,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.14955289168749328,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10365216776585198
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09541205037293524
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.08765493810728395
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 4,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.136107329780655,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08089569567446615
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08223122043177322
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09523790632699312
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09171653081588509
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 5,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 1
+    },
+    "empirical_margin90": 0.14199999999999996,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.08933139464823675
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09485573916043602
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09258549758933358
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 42,
+    "outer_fold": 5,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.13888132923256624,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08263261316563636
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08101896164369737
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0925785886289271
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0969641887388804
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 1,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.16762884358590396,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10094350282485874
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10204263862998046
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09205884661869246
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 1,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.13163453883782084,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07372055292787368
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07394086439734186
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08270603168998293
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.07857636426224164
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 2,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.14286445091219238,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.0922368974955817
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.08977145578547377
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.08601473789409958
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 2,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "ExtraTrees",
+      "min_samples_leaf": 6,
+      "n_estimators": 240
+    },
+    "empirical_margin90": 0.13085782437469914,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08161543827637831
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08058818111601306
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08203965921371649
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.07608545642997755
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 3,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.15263768741282677,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.1032786346058205
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09597323432843843
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09447237946856538
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 3,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.12509784590433462,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08399621910648845
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08248850307453914
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08863325192264296
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08374624128280156
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 4,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.14955289168749328,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10365216776585198
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09541205037293524
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.08765493810728395
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 4,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.136107329780655,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08089569567446615
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08223122043177322
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09523790632699312
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09171653081588509
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 5,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 1
+    },
+    "empirical_margin90": 0.13999999999999999,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.08383045271889729
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.08907434032412517
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.08728848180473955
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 42,
+    "outer_fold": 5,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.13617167676165287,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07913120558488909
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07992739386994352
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08586194808031121
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08198986336565899
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 1,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.18380000000000005,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10302345096726744
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10218284047643542
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09914813342204713
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 1,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14936448153681384,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09542677961260661
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09722358534293847
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.10521110927020123
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09903130601304132
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 2,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.17321516375847518,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10160867066296943
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09862885795781642
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09265309321160471
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 2,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14900008646629714,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08345923312694445
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08440266876689538
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09519010426101661
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0980119257346962
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 3,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.17202657322517462,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.11894936429068008
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10304679930045542
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.095649166180817
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 3,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.1418886357660648,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08383256532111351
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08605582842028763
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09498538472628927
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.10244088959241818
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 4,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.14752538535460813,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.09816071428571428
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09653459675157962
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.0909489340926285
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 4,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.10439618811320087,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07432426917451317
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07432077780511745
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08064604072184423
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08267242966978465
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 5,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.1755001419142811,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.1167762284602316
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.10726942662977035
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.10498936143111913
+      }
+    ]
+  },
+  {
+    "scope": "full_229",
+    "seed": 83,
+    "outer_fold": 5,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "ExtraTrees",
+      "min_samples_leaf": 6,
+      "n_estimators": 240
+    },
+    "empirical_margin90": 0.14829786676286721,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09783436147704609
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09715759648992517
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.10495989741043595
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09531176937083932
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 1,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.17580667120297358,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.09823711477438862
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09760863927675889
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.0938203607950087
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 1,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.13676859255397664,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08899572296029588
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08690429290995251
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.103106120165897
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09233807369010827
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 2,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.15029233478802262,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.09626929163818639
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09256246720225107
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.08728710706391939
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 2,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14762289583816415,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07840945074284156
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08056875865409176
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0837925658999252
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.0840637974330831
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 3,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.16958808432326508,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.11363467029217843
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09849700864202296
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09089371813562239
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 3,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 3,
+      "iterations": 200,
+      "l2_leaf_reg": 8,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.14653874678596734,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.0827669633043239
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.08410631275157832
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09176672938883455
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09024794415247162
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 4,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.14752538535460813,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.09816071428571428
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09653459675157962
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.0909489340926285
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 4,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "CatBoost",
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 12,
+      "learning_rate": 0.04
+    },
+    "empirical_margin90": 0.10439618811320087,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07432426917451317
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.07432077780511745
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08064604072184423
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08267242966978465
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 5,
+    "route": "Neighbor",
+    "selected": {
+      "algorithm": "Neighbor",
+      "k": 5
+    },
+    "empirical_margin90": 0.17533043748319413,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 1
+        },
+        "inner_mae": 0.10075314774143505
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 3
+        },
+        "inner_mae": 0.09933555502048445
+      },
+      {
+        "params": {
+          "algorithm": "Neighbor",
+          "k": 5
+        },
+        "inner_mae": 0.09756781576051773
+      }
+    ]
+  },
+  {
+    "scope": "without_flagged_228",
+    "seed": 83,
+    "outer_fold": 5,
+    "route": "Regression",
+    "selected": {
+      "algorithm": "ExtraTrees",
+      "min_samples_leaf": 6,
+      "n_estimators": 240
+    },
+    "empirical_margin90": 0.13678771103896098,
+    "inner_candidates": [
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 3,
+          "iterations": 200,
+          "l2_leaf_reg": 8,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09477174990244698
+      },
+      {
+        "params": {
+          "algorithm": "CatBoost",
+          "depth": 5,
+          "iterations": 350,
+          "l2_leaf_reg": 12,
+          "learning_rate": 0.04
+        },
+        "inner_mae": 0.09432268848123734
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 3,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.09785571101823644
+      },
+      {
+        "params": {
+          "algorithm": "ExtraTrees",
+          "min_samples_leaf": 6,
+          "n_estimators": 240
+        },
+        "inner_mae": 0.08957359286891056
+      }
+    ]
+  }
+]

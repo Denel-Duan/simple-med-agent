@@ -1,0 +1,7 @@
+﻿candidate_id,batch_number,status,observed_size_nm,observed_shape,failure_reason,notes
+G0001,1,pending,,,,
+G0001,2,pending,,,,
+G0001,3,pending,,,,
+G0002,1,pending,,,,
+G0002,2,pending,,,,
+G0002,3,pending,,,,

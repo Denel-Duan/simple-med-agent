@@ -1,0 +1,19 @@
+{
+  "undeclared": [],
+  "stale_rows": [
+    {
+      "row": "A-006",
+      "site": "implement-stage/ASSUMPTIONS.md:11; rhdl_tier1/inverse_design.py:139; docs/inverse-design/README.md:30",
+      "decision": "Only varying fields are rounded. Fixed numeric fields retain their historical precision, while recipe_key rounds both fixed and varying fields for duplicate detection.",
+      "why_it_matters": "A-006 promises six-decimal output ratios, but example_10_15/run.json:86 exports phos_primary_ratio=7.39644970414201. Exact fixed matching at inverse_design.py:123 also distinguishes this value from 7.39645. Clarify the precision policy to distinguish preserved fixed inputs from quantized varying inputs; A-016 already makes this distinction.",
+      "class": "semantic"
+    }
+  ],
+  "semantic_undeclared": 0,
+  "verdict": "gaps",
+  "actual_model_identity": "unknown",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "scope": "Assumption audit only; no scientific validation verdict.",
+  "checks": "Read current primary artifacts and implementation diff. Confirmed recorded package versions against the supplied Python 3.11.9 interpreter. No files modified."
+}
